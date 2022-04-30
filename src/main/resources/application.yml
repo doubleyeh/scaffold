@@ -1,0 +1,30 @@
+spring:
+  profiles:
+    active: "@profiles.active@"
+  application:
+    name: scaffold
+  # 关闭的缓冲时间
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+server:
+  servlet:
+    context-path: /scaffold/v1
+
+logging:
+  config: classpath:logback-spring.xml
+management:
+  endpoint:
+    health:
+      show-details: always
+      enabled: true
+    # actuator 暴露 /actuator/shutdown 接口用于关闭（由于这里开启了优雅关闭所以其实是优雅关闭）
+    shutdown:
+      enabled: true
+  endpoints:
+    jmx:
+      exposure:
+        exclude: '*'
+    web:
+      base-path: /actuator
+      exposure:
+        include: '*'
