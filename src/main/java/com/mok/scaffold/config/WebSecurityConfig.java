@@ -1,6 +1,6 @@
 package com.mok.scaffold.config;
 
-import com.mok.scaffold.common.JwtTokenUtils;
+import com.mok.scaffold.common.AuthUtil;
 import com.mok.scaffold.common.security.*;
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Configuration;
@@ -26,7 +26,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
   /** 登录处理 */
   private final ScaffoldUserDetailsService userDetailsService;
 
-  private final JwtTokenUtils jwtTokenUtils;
+  private final AuthUtil authUtil;
 
   private final RedisTemplate<String, Object> redisTemplate;
 
@@ -49,16 +49,14 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         .anyRequest()
         .authenticated()
         .and()
-        .addFilter(
-            new JWTAuthenticationFilter(authenticationManager(), jwtTokenUtils, redisTemplate))
-        .addFilter(
-            new JWTAuthorizationFilter(authenticationManager(), jwtTokenUtils, redisTemplate))
+        .addFilter(new JWTAuthenticationFilter(authenticationManager(), authUtil, redisTemplate))
+        .addFilter(new JWTAuthorizationFilter(authenticationManager(), authUtil, redisTemplate))
         .exceptionHandling()
         .authenticationEntryPoint(new JWTAuthenticationEntryPoint())
         .accessDeniedHandler(new JWTAccessDeineHandler())
         .and()
         .logout() // 退出
-        .addLogoutHandler(new CustomizeLogoutHandler(redisTemplate, jwtTokenUtils))
+        .addLogoutHandler(new CustomizeLogoutHandler(redisTemplate, authUtil))
         .permitAll() // 允许所有用户
         .logoutSuccessHandler(new CustomizeLogoutSuccessHandler()); // 退出成功处理逻辑
 

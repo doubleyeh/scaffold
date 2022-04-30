@@ -9,12 +9,13 @@ import lombok.Data;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.Date;
 
 @Data
 @Component
 @AllArgsConstructor
-public class JwtTokenUtils {
+public class AuthUtil {
 
   private final JwtProperties properties;
   private final Environment env;
@@ -65,5 +66,10 @@ public class JwtTokenUtils {
    */
   public long getExpiredSecond() {
     return this.properties.getExpired() * 60;
+  }
+
+  public String getUsername(HttpServletRequest request) {
+    String tokenHeader = request.getHeader(getProperties().getHeader());
+    return getUsername(tokenHeader.replace(getProperties().getPrefix(), ""));
   }
 }

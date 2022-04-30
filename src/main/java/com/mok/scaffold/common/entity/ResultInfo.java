@@ -20,9 +20,9 @@ public class ResultInfo implements Serializable {
 
   private int code;
 
-  private String msg;
+  private String message;
 
-  private Object body;
+  private Object data;
 
   @JsonDeserialize(using = LocalDateTimeDeserializer.class)
   @JsonSerialize(using = LocalDateTimeSerializer.class)
@@ -54,7 +54,7 @@ public class ResultInfo implements Serializable {
 
   public ResultInfo(int code, String msg, Object body) {
     this.code = code;
-    this.msg = msg;
-    this.body = body;
+    this.message = msg;
+    this.data = body;
   }
 }

@@ -1,6 +1,6 @@
 package com.mok.scaffold.common.security;
 
-import com.mok.scaffold.common.JwtTokenUtils;
+import com.mok.scaffold.common.AuthUtil;
 import com.mok.scaffold.common.RedisConstant;
 import lombok.AllArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
@@ -17,15 +17,14 @@ import java.util.concurrent.TimeUnit;
 public class CustomizeLogoutHandler implements LogoutHandler {
 
   private final RedisTemplate<String, Object> redisTemplate;
-  private final JwtTokenUtils jwtTokenUtils;
+  private final AuthUtil authUtil;
 
   @Override
   public void logout(
       HttpServletRequest request, HttpServletResponse response, Authentication authentication) {
-    String tokenHeader = request.getHeader(jwtTokenUtils.getProperties().getHeader());
+    String tokenHeader = request.getHeader(authUtil.getProperties().getHeader());
     String userName =
-        jwtTokenUtils.getUsername(
-            tokenHeader.replace(jwtTokenUtils.getProperties().getPrefix(), ""));
+        authUtil.getUsername(tokenHeader.replace(authUtil.getProperties().getPrefix(), ""));
 
     if (StringUtils.isNotBlank(userName)) {
       redisTemplate

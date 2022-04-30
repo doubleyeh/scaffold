@@ -1,7 +1,7 @@
 package com.mok.scaffold.common.security;
 
+import com.mok.scaffold.common.AuthUtil;
 import com.mok.scaffold.common.JwtProperties;
-import com.mok.scaffold.common.JwtTokenUtils;
 import com.mok.scaffold.common.RedisConstant;
 import com.mok.scaffold.common.entity.ResultInfo;
 import org.apache.commons.lang3.StringUtils;
@@ -28,15 +28,15 @@ import java.util.stream.Collectors;
 @SuppressWarnings("unchecked")
 public class JWTAuthorizationFilter extends BasicAuthenticationFilter {
 
-  private final JwtTokenUtils jwtTokenUtils;
+  private final AuthUtil authUtil;
   private final RedisTemplate<String, Object> redisTemplate;
 
   public JWTAuthorizationFilter(
       AuthenticationManager authenticationManager,
-      JwtTokenUtils jwtTokenUtils,
+      AuthUtil authUtil,
       RedisTemplate<String, Object> redisTemplate) {
     super(authenticationManager);
-    this.jwtTokenUtils = jwtTokenUtils;
+    this.authUtil = authUtil;
     this.redisTemplate = redisTemplate;
   }
 
@@ -44,7 +44,7 @@ public class JWTAuthorizationFilter extends BasicAuthenticationFilter {
   protected void doFilterInternal(
       HttpServletRequest request, HttpServletResponse response, FilterChain chain)
       throws IOException, ServletException {
-    JwtProperties jwtProperties = jwtTokenUtils.getProperties();
+    JwtProperties jwtProperties = authUtil.getProperties();
     String tokenHeader = request.getHeader(jwtProperties.getHeader());
     // 如果请求头中没有Authorization信息则直接放行了
     if (tokenHeader == null || !tokenHeader.startsWith(jwtProperties.getPrefix())) {
@@ -53,10 +53,10 @@ public class JWTAuthorizationFilter extends BasicAuthenticationFilter {
     }
 
     String token = tokenHeader.replace(jwtProperties.getPrefix(), "");
-    String username = jwtTokenUtils.getUsername(token);
+    String username = authUtil.getUsername(token);
     String redisToken =
         (String) redisTemplate.opsForValue().get(RedisConstant.LOGIN_TOKEN + username);
-    boolean expired1 = jwtTokenUtils.isExpiration(token);
+    boolean expired1 = authUtil.isExpiration(token);
     boolean expired2 = Objects.isNull(redisToken);
     if ((expired1 || expired2) && !token.equals(redisToken)) {
       ServletUtils.render(

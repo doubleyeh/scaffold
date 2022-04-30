@@ -41,8 +41,16 @@ public class Authority extends BaseEntity implements GrantedAuthority {
   @Column(length = 50)
   private String path;
 
+  /** 类型： 0菜单，1按钮 */
+  @Column(length = 2)
+  private Integer type = 0;
+
   /** 禁用 启用 */
   private Boolean disabled;
+
+  /** asc */
+  @Column(length = 4)
+  private Integer sort = 0;
 
   // 循环引用
   //  @ManyToMany(fetch = FetchType.LAZY)

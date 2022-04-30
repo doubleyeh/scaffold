@@ -19,4 +19,13 @@ public interface Constant {
 
   /** Redis key generator */
   String REDIS_KEY_GENERATOR = "redisKey";
+
+  /** 超级管理员 */
+  String SUPER_ADMIN = "administrator";
+
+  /** DEV 环境 */
+  String ENV_DEV = "dev";
+
+  /** PROD 环境 */
+  String ENV_PROD = "prod";
 }

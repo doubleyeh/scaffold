@@ -1,5 +1,6 @@
 package com.mok.scaffold.common.security;
 
+import com.mok.scaffold.common.Constant;
 import com.mok.scaffold.modules.sys.entity.Role;
 import lombok.Data;
 import lombok.experimental.Accessors;
@@ -25,4 +26,8 @@ public class LoginUser implements Serializable {
   private Integer state = 1;
 
   private List<Role> roles;
+
+  public boolean isSuperAdmin() {
+    return Constant.SUPER_ADMIN.equalsIgnoreCase(this.userName);
+  }
 }

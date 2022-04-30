@@ -3,6 +3,7 @@ package com.mok.scaffold.config;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.mok.scaffold.common.Constant;
 import lombok.AllArgsConstructor;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.cache.concurrent.ConcurrentMapCacheManager;
@@ -75,7 +76,7 @@ public class RedisConfig {
     jackson2JsonRedisSerializer.setObjectMapper(om);
 
     String prefixStr = env.getProperty("spring.application.name") + ":";
-    if (!"prod".equals(env.getActiveProfiles()[0])) {
+    if (!Constant.ENV_PROD.equals(env.getActiveProfiles()[0])) {
       prefixStr += env.getActiveProfiles()[0] + ":";
     }
 

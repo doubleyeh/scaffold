@@ -1,7 +1,7 @@
 package com.mok.scaffold.common.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.mok.scaffold.common.JwtTokenUtils;
+import com.mok.scaffold.common.AuthUtil;
 import com.mok.scaffold.common.RedisConstant;
 import com.mok.scaffold.common.entity.ResultInfo;
 import com.mok.scaffold.common.entity.TokenBean;
@@ -27,7 +27,7 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
 
   private final AuthenticationManager authenticationManager;
 
-  private final JwtTokenUtils jwtTokenUtils;
+  private final AuthUtil authUtil;
 
   private final RedisTemplate<String, Object> redisTemplate;
 
@@ -62,11 +62,11 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
     // 所以就是JwtUser啦
     AuthUser jwtUser = (AuthUser) authResult.getPrincipal();
 
-    String token = jwtTokenUtils.generateToken(jwtUser.getUsername());
+    String token = authUtil.generateToken(jwtUser.getUsername());
     TokenBean tokenBean =
         new TokenBean()
             .setToken(token)
-            .setExpirationTime(LocalDateTime.now().minusSeconds(jwtTokenUtils.getExpiredSecond()));
+            .setExpirationTime(LocalDateTime.now().minusSeconds(authUtil.getExpiredSecond()));
 
     // 返回创建成功的token
     // 但是这里创建的token只是单纯的token
@@ -80,14 +80,14 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
         .set(
             RedisConstant.LOGIN_TOKEN + jwtUser.getUsername(),
             token,
-            jwtTokenUtils.getExpiredSecond(),
+            authUtil.getExpiredSecond(),
             TimeUnit.SECONDS);
     redisTemplate
         .opsForValue()
         .set(
             RedisConstant.LOGIN_AUTHORITIES + jwtUser.getUsername(),
             jwtUser.getAuthorities(),
-            jwtTokenUtils.getExpiredSecond(),
+            authUtil.getExpiredSecond(),
             TimeUnit.SECONDS);
   }
 
