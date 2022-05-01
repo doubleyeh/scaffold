@@ -21,12 +21,12 @@
  
  */
 
-import { computed } from 'vue';
-import { useStore } from 'vuex';
+import { computed } from 'vue'
+import { useStore } from 'vuex'
 
 export const useUserinfo = () => {
-  const store = useStore();
-  const userinfo = computed(() => store.state.account.userinfo);
+  const store = useStore()
+  const userinfo = computed(() => store.state.account.userinfo)
 
-  return { userinfo };
-};
+  return { userinfo }
+}

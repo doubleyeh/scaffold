@@ -6,8 +6,8 @@
  * @Author: huzhushan@126.com
  
  */
-const Layout = () => import('@/layout/index.vue');
-const Redirect = () => import('@/views/redirect/index.vue');
+const Layout = () => import('@/layout/index.vue')
+const Redirect = () => import('@/views/redirect/index.vue')
 
 export default [
   {
@@ -20,4 +20,4 @@ export default [
       },
     ],
   },
-];
+]

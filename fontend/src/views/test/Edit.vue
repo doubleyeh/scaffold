@@ -37,15 +37,15 @@
   <el-button type="warning" @click="closeTag({ f5: true })"> 关闭当前页面，刷新上级页面（浏览器刷新） </el-button>
 </template>
 <script>
-import { defineComponent } from 'vue';
-import useCloseTag from '@/hooks/useCloseTag';
+import { defineComponent } from 'vue'
+import useCloseTag from '@/hooks/useCloseTag'
 
 export default defineComponent({
   setup() {
-    const { closeTag } = useCloseTag();
+    const { closeTag } = useCloseTag()
     return {
       closeTag,
-    };
+    }
   },
-});
+})
 </script>

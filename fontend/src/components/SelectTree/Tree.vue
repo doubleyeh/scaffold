@@ -37,7 +37,7 @@
   ></el-tree>
 </template>
 <script>
-import { defineComponent, reactive, ref, toRefs, watch } from 'vue';
+import { defineComponent, reactive, ref, toRefs, watch } from 'vue'
 
 export default defineComponent({
   props: {
@@ -48,65 +48,65 @@ export default defineComponent({
     data: {
       type: Array,
       default() {
-        return [];
+        return []
       },
     },
     multiple: {
       type: Boolean,
       default() {
-        return false;
+        return false
       },
     },
     treeProps: {
       type: Object,
       default() {
-        return {};
+        return {}
       },
     },
   },
   setup(props, { emit }) {
-    const { multiple, treeProps } = props;
+    const { multiple, treeProps } = props
     const state = reactive({
       nodeKey: treeProps['node-key'] || 'id',
       tree: ref(null),
       handleNodeClick(node) {
         if (!multiple) {
-          state.tree.setCheckedKeys([node[state.nodeKey]]);
-          state.hanelEmit();
-          emit('close');
+          state.tree.setCheckedKeys([node[state.nodeKey]])
+          state.hanelEmit()
+          emit('close')
         }
       },
       handleCheckChange() {
         if (!multiple) {
-          return;
+          return
         }
-        state.hanelEmit();
+        state.hanelEmit()
       },
       hanelEmit() {
-        const res = state.tree.getCheckedKeys();
-        emit('tree-change', multiple ? res : res[0] || '');
+        const res = state.tree.getCheckedKeys()
+        emit('tree-change', multiple ? res : res[0] || '')
       },
       updateValue(value) {
         if (state.tree) {
-          state.tree.setCheckedKeys(value);
+          state.tree.setCheckedKeys(value)
           // state.hanelEmit()
         }
       },
-    });
+    })
 
     watch(
       () => props.value,
       (v) => {
-        state.updateValue(v);
+        state.updateValue(v)
       },
       {
         immediate: true,
       },
-    );
+    )
 
-    return toRefs(state);
+    return toRefs(state)
   },
-});
+})
 </script>
 <style lang="scss" scoped>
 .common-tree {

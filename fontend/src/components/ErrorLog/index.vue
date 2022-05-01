@@ -96,27 +96,27 @@
 </template>
 
 <script>
-import { defineComponent, ref, computed } from 'vue';
-import { useStore } from 'vuex';
+import { defineComponent, ref, computed } from 'vue'
+import { useStore } from 'vuex'
 
 export default defineComponent({
   name: 'ErrorLog',
   setup() {
-    const dialogTableVisible = ref(false);
-    const store = useStore();
-    const errorLogs = computed(() => store.state.errorLog.logs);
+    const dialogTableVisible = ref(false)
+    const store = useStore()
+    const errorLogs = computed(() => store.state.errorLog.logs)
     const clearAll = () => {
-      dialogTableVisible.value = false;
-      store.dispatch('errorLog/clearErrorLog');
-    };
+      dialogTableVisible.value = false
+      store.dispatch('errorLog/clearErrorLog')
+    }
 
     return {
       dialogTableVisible,
       errorLogs,
       clearAll,
-    };
+    }
   },
-});
+})
 </script>
 
 <style scoped>

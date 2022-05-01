@@ -1,4 +1,4 @@
-import request from '@/utils/request';
+import request from '@/utils/request'
 
 // 获取菜单
 export const GetMenus = (params) => {
@@ -6,5 +6,5 @@ export const GetMenus = (params) => {
     url: '/api/menus',
     method: 'get',
     params,
-  });
-};
+  })
+}

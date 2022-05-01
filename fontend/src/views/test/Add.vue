@@ -28,7 +28,7 @@
 </template>
 
 <script>
-import { defineComponent, reactive, toRefs } from 'vue';
+import { defineComponent, reactive, toRefs } from 'vue'
 
 export default defineComponent({
   setup() {
@@ -111,12 +111,12 @@ export default defineComponent({
         },
       },
       handleChange(v) {
-        console.log('你选择了:', v);
+        console.log('你选择了:', v)
       },
-    });
+    })
     return {
       ...toRefs(state),
-    };
+    }
   },
-});
+})
 </script>

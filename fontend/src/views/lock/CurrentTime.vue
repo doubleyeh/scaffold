@@ -34,29 +34,29 @@
 </template>
 
 <script>
-import { defineComponent, onMounted, ref } from 'vue';
-import { parseTime } from '@/utils';
+import { defineComponent, onMounted, ref } from 'vue'
+import { parseTime } from '@/utils'
 
 export default defineComponent({
   setup() {
-    const currentTime = ref(null);
+    const currentTime = ref(null)
     const getTime = () => {
       currentTime.value = parseTime(
         new Date(),
         '<div class="time">{h}:{i}:{s}</div><div class="date">{y}-{m}-{d} 周{a}</div>',
-      );
-      requestAnimationFrame(getTime);
-    };
+      )
+      requestAnimationFrame(getTime)
+    }
 
     onMounted(() => {
-      requestAnimationFrame(getTime);
-    });
+      requestAnimationFrame(getTime)
+    })
 
     return {
       currentTime,
-    };
+    }
   },
-});
+})
 </script>
 <style lang="scss" scoped>
 .current-time {

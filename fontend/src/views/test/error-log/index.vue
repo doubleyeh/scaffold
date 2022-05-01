@@ -18,20 +18,20 @@
 </template>
 
 <script>
-import { defineComponent, onMounted } from 'vue';
-import ErrorA from './components/ErrorTestA.vue';
-import ErrorB from './components/ErrorTestB.vue';
-import { TestError } from '@/api/test';
+import { defineComponent, onMounted } from 'vue'
+import ErrorA from './components/ErrorTestA.vue'
+import ErrorB from './components/ErrorTestB.vue'
+import { TestError } from '@/api/test'
 
 export default defineComponent({
   name: 'test-error-log',
   components: { ErrorA, ErrorB },
   setup() {
     onMounted(async () => {
-      await TestError(); // 该接口抛出500错误
-    });
+      await TestError() // 该接口抛出500错误
+    })
   },
-});
+})
 </script>
 
 <style scoped>

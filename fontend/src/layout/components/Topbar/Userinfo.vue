@@ -21,40 +21,40 @@
   </el-dropdown>
 </template>
 <script>
-import { defineComponent } from 'vue';
-import { useStore } from 'vuex';
-import { useRouter } from 'vue-router';
-import { useUserinfo } from '@/components/Avatar/hooks/useUserinfo';
-import LockModal from './LockModal.vue';
-import { Logout as signOut } from '@/api/login';
+import { defineComponent } from 'vue'
+import { useStore } from 'vuex'
+import { useRouter } from 'vue-router'
+import { useUserinfo } from '@/components/Avatar/hooks/useUserinfo'
+import LockModal from './LockModal.vue'
+import { Logout as signOut } from '@/api/login'
 
 export default defineComponent({
   components: {
     LockModal,
   },
   setup() {
-    const store = useStore();
-    const router = useRouter();
+    const store = useStore()
+    const router = useRouter()
 
-    const { userinfo } = useUserinfo();
+    const { userinfo } = useUserinfo()
 
     // 退出
     const logout = () => {
       signOut().then((res) => {
         if (res && res.code == 200) {
           // 清除token
-          store.dispatch('app/clearToken');
-          router.push('/login');
+          store.dispatch('app/clearToken')
+          router.push('/login')
         }
-      });
-    };
+      })
+    }
 
     return {
       userinfo,
       logout,
-    };
+    }
   },
-});
+})
 </script>
 
 <style lang="scss" scoped>

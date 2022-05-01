@@ -8,16 +8,16 @@
  */
 const state = {
   logs: [],
-};
+}
 
 const mutations = {
   ADD_ERROR_LOG: (state, log) => {
-    state.logs.push(log);
+    state.logs.push(log)
   },
   CLEAR_ERROR_LOG: (state) => {
-    state.logs.splice(0);
+    state.logs.splice(0)
   },
-};
+}
 
 const actions = {
   addErrorLog({ commit }, log) {
@@ -25,16 +25,16 @@ const actions = {
     // ....code.......
 
     // 触发mutations
-    commit('ADD_ERROR_LOG', log);
+    commit('ADD_ERROR_LOG', log)
   },
   clearErrorLog({ commit }) {
-    commit('CLEAR_ERROR_LOG');
+    commit('CLEAR_ERROR_LOG')
   },
-};
+}
 
 export default {
   namespaced: true,
   state,
   mutations,
   actions,
-};
+}

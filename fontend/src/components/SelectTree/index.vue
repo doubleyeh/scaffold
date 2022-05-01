@@ -54,10 +54,10 @@
 </template>
 
 <script>
-import { defineComponent, reactive, ref, toRefs, onMounted, provide } from 'vue';
+import { defineComponent, reactive, ref, toRefs, onMounted, provide } from 'vue'
 
-import Tree from './Tree.vue';
-import CustomSelect from './Select.vue';
+import Tree from './Tree.vue'
+import CustomSelect from './Select.vue'
 
 export default defineComponent({
   name: 'el-select-tree',
@@ -78,25 +78,25 @@ export default defineComponent({
     data: {
       type: Array,
       default() {
-        return [];
+        return []
       },
     },
     multiple: {
       type: Boolean,
       default() {
-        return false;
+        return false
       },
     },
     treeProps: {
       type: Object,
       default() {
-        return {};
+        return {}
       },
     },
   },
   setup(props, { emit }) {
-    provide('placeholder', props.placeholder);
-    const { treeProps, multiple } = props;
+    provide('placeholder', props.placeholder)
+    const { treeProps, multiple } = props
     const state = reactive({
       popover: ref(null),
       visible: false,
@@ -107,27 +107,27 @@ export default defineComponent({
       children: treeProps.props && treeProps.props.children ? treeProps.props.children : 'children',
       nodeKey: treeProps['node-key'] || 'id',
       handleTreeChange(value) {
-        emit('update:modelValue', value);
-        emit('change', value);
+        emit('update:modelValue', value)
+        emit('change', value)
       },
       handleSelectChange(value) {
         // state.tree.updateValue(value)
-        emit('update:modelValue', value);
-        emit('change', value);
+        emit('update:modelValue', value)
+        emit('change', value)
       },
       initPopoverStyle(width) {
-        state.popover.popperRef.style.minWidth = width;
-        state.popover.popperRef.style.boxSizing = 'border-box';
-        state.popover.popperRef.style.maxHeight = '400px';
-        state.popover.popperRef.style.overflow = 'auto';
+        state.popover.popperRef.style.minWidth = width
+        state.popover.popperRef.style.boxSizing = 'border-box'
+        state.popover.popperRef.style.maxHeight = '400px'
+        state.popover.popperRef.style.overflow = 'auto'
       },
-    });
+    })
 
     onMounted(() => {
-      state.initPopoverStyle(state.select.select.selectWrapper.offsetWidth + 'px');
-    });
+      state.initPopoverStyle(state.select.select.selectWrapper.offsetWidth + 'px')
+    })
 
-    return toRefs(state);
+    return toRefs(state)
   },
-});
+})
 </script>

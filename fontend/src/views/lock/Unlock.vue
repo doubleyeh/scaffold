@@ -78,52 +78,52 @@
   </div>
 </template>
 <script>
-import { defineComponent, ref, reactive, getCurrentInstance } from 'vue';
-import Avatar from '@/components/Avatar/index.vue';
-import { AesEncryption } from '@/utils/encrypt';
-import { useRoute, useRouter } from 'vue-router';
-import { useStore } from 'vuex';
-import { Login } from '@/api/login';
+import { defineComponent, ref, reactive, getCurrentInstance } from 'vue'
+import Avatar from '@/components/Avatar/index.vue'
+import { AesEncryption } from '@/utils/encrypt'
+import { useRoute, useRouter } from 'vue-router'
+import { useStore } from 'vuex'
+import { Login } from '@/api/login'
 
 export default defineComponent({
   components: {
     Avatar,
   },
   setup() {
-    const { proxy: ctx } = getCurrentInstance();
-    const store = useStore();
-    const router = useRouter();
-    const route = useRoute();
-    const showModal = ref(false);
-    const lockForm = ref(null);
+    const { proxy: ctx } = getCurrentInstance()
+    const store = useStore()
+    const router = useRouter()
+    const route = useRoute()
+    const showModal = ref(false)
+    const lockForm = ref(null)
     const lockModel = reactive({
       password: '',
-    });
-    const loading = ref(false);
+    })
+    const loading = ref(false)
 
     const checkPwd = async (rule, value, callback) => {
-      const { authorization } = store.state.app;
-      const cipher = authorization && authorization.screenCode;
+      const { authorization } = store.state.app
+      const cipher = authorization && authorization.screenCode
       if (!cipher) {
-        return callback();
+        return callback()
       }
-      const pwd = new AesEncryption().decryptByAES(cipher);
+      const pwd = new AesEncryption().decryptByAES(cipher)
       if (pwd === value) {
-        return callback();
+        return callback()
       } else {
         // 尝试登录
-        loading.value = true;
+        loading.value = true
         const { code } = await Login({
           username: store.state.account.userinfo.name,
           password: value,
-        });
-        loading.value = false;
+        })
+        loading.value = false
         if (+code === 200) {
-          return callback();
+          return callback()
         }
       }
-      return callback(new Error(rule.message));
-    };
+      return callback(new Error(rule.message))
+    }
 
     const lockRules = reactive({
       password: [
@@ -134,44 +134,44 @@ export default defineComponent({
           trigger: 'none',
         },
       ],
-    });
+    })
 
     const handleUnlock = () => {
       // 判断当前是否登录
-      const { authorization } = store.state.app;
+      const { authorization } = store.state.app
       if (authorization) {
-        showModal.value = true;
+        showModal.value = true
         // 尝试获取用户信息
-        !store.state.account.userinfo && store.dispatch('account/getUserinfo');
+        !store.state.account.userinfo && store.dispatch('account/getUserinfo')
       } else {
-        ctx.$message('您的账号已退出，请直接登录');
-        reLogin();
+        ctx.$message('您的账号已退出，请直接登录')
+        reLogin()
       }
-    };
+    }
 
     const submitForm = () => {
       lockForm.value.validate(async (valid) => {
         if (!valid) {
-          return false;
+          return false
         }
 
         // 返回锁屏前的页面
-        router.push({ path: route.query.redirect || '/', replace: true });
+        router.push({ path: route.query.redirect || '/', replace: true })
         // 清除锁屏密码
-        store.dispatch('app/setScreenCode', '');
-      });
-    };
+        store.dispatch('app/setScreenCode', '')
+      })
+    }
 
     const cancel = () => {
-      lockForm.value.resetFields();
-      showModal.value = false;
-    };
+      lockForm.value.resetFields()
+      showModal.value = false
+    }
 
     const reLogin = () => {
-      router.push('/login?redirect=' + (route.query.redirect || '/'));
+      router.push('/login?redirect=' + (route.query.redirect || '/'))
       // 清除token
-      store.dispatch('app/clearToken');
-    };
+      store.dispatch('app/clearToken')
+    }
 
     return {
       showModal,
@@ -183,9 +183,9 @@ export default defineComponent({
       loading,
       cancel,
       reLogin,
-    };
+    }
   },
-});
+})
 </script>
 
 <style lang="scss" scoped>
