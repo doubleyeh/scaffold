@@ -77,10 +77,7 @@ public class AuthApi {
   private List<MenuVo> turnToTreeList(List<MenuVo> list) {
     Map<Long, List<MenuVo>> groupMap =
         list.stream().collect(Collectors.groupingBy(MenuVo::getParentId));
-    list.forEach(
-        menu -> {
-          menu.setChildren(groupMap.get(menu.getId()));
-        });
+    list.forEach(menu -> menu.setChildren(groupMap.get(menu.getId())));
     return list.stream().filter(menu -> menu.getParentId().equals(0L)).collect(Collectors.toList());
   }
 }

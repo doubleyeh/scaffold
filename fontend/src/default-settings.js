@@ -71,4 +71,4 @@ export default {
     // 是否流式布局
     isFluid: true,
   },
-}
+};

@@ -18,17 +18,12 @@
 
 <template>
   <div class="tags-container" :class="{ hide: !isTagsbarShow }">
-    <el-scrollbar
-      ref="scrollContainer"
-      :vertical="false"
-      class="scroll-container"
-      @wheel.prevent="onScroll"
-    >
+    <el-scrollbar ref="scrollContainer" :vertical="false" class="scroll-container" @wheel.prevent="onScroll">
       <router-link
         v-for="(tag, i) in tagList"
         :key="tag.fullPath"
         :to="tag"
-        :ref="el => setItemRef(i, el)"
+        :ref="(el) => setItemRef(i, el)"
         custom
         v-slot="{ navigate, isExactActive }"
       >
@@ -40,20 +35,12 @@
           @contextmenu.prevent="openMenu(tag, $event)"
         >
           <span class="title">{{ tag.title }}</span>
-          <span
-            v-if="!isAffix(tag)"
-            class="el-icon-close"
-            @click.prevent.stop="closeTag(tag)"
-          />
+          <span v-if="!isAffix(tag)" class="el-icon-close" @click.prevent.stop="closeTag(tag)" />
         </div>
       </router-link>
     </el-scrollbar>
   </div>
-  <ul
-    v-show="visible"
-    :style="{ left: left + 'px', top: top + 'px' }"
-    class="contextmenu"
-  >
+  <ul v-show="visible" :style="{ left: left + 'px', top: top + 'px' }" class="contextmenu">
     <li @click="refreshSelectedTag(selectedTag)">刷新</li>
     <li v-if="!isAffix(selectedTag)" @click="closeTag(selectedTag)">关闭</li>
     <li @click="closeOtherTags">关闭其他</li>
@@ -64,38 +51,38 @@
 </template>
 
 <script>
-import { defineComponent, computed, getCurrentInstance } from 'vue'
-import { useTags } from './hooks/useTags'
-import { useContextMenu } from './hooks/useContextMenu'
-import { useStore } from 'vuex'
+import { defineComponent, computed, getCurrentInstance } from 'vue';
+import { useTags } from './hooks/useTags';
+import { useContextMenu } from './hooks/useContextMenu';
+import { useStore } from 'vuex';
 
 export default defineComponent({
   name: 'Tagsbar',
   mounted() {
-    const instance = getCurrentInstance()
-    instance.appContext.config.globalProperties.$tagsbar = this
+    const instance = getCurrentInstance();
+    instance.appContext.config.globalProperties.$tagsbar = this;
   },
   setup() {
-    const store = useStore()
-    const defaultSettings = computed(() => store.state.layoutSettings)
-    const isTagsbarShow = computed(() => defaultSettings.value.tagsbar.isShow)
+    const store = useStore();
+    const defaultSettings = computed(() => store.state.layoutSettings);
+    const isTagsbarShow = computed(() => defaultSettings.value.tagsbar.isShow);
 
-    const tags = useTags()
-    const contextMenu = useContextMenu(tags.tagList)
+    const tags = useTags();
+    const contextMenu = useContextMenu(tags.tagList);
 
-    const onScroll = e => {
-      tags.handleScroll(e)
-      contextMenu.closeMenu.value()
-    }
+    const onScroll = (e) => {
+      tags.handleScroll(e);
+      contextMenu.closeMenu.value();
+    };
 
     return {
       isTagsbarShow,
       onScroll,
       ...tags,
       ...contextMenu,
-    }
+    };
   },
-})
+});
 </script>
 
 <style lang="scss" scoped>

@@ -1,0 +1,1 @@
+prettier --single-quote --write "src/**/*.{js,vue,json,css}"

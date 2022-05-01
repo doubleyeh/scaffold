@@ -41,6 +41,10 @@ public class Authority extends BaseEntity implements GrantedAuthority {
   @Column(length = 50)
   private String path;
 
+  /** 图标 */
+  @Column(length = 200)
+  private String icon;
+
   /** 类型： 0菜单，1按钮 */
   @Column(length = 2)
   private Integer type = 0;

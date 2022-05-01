@@ -23,8 +23,7 @@ public class MenuVo implements Serializable, Comparable<MenuVo> {
 
   private Long parentId = 0L;
 
-  /** 权限编码 唯一 */
-  private String code;
+  private String icon;
 
   private String path;
 

@@ -39,10 +39,10 @@
 </template>
 
 <script>
-import { defineComponent } from 'vue'
-import Unlock from './Unlock.vue'
-import Clock from './Clock.vue'
-import CurrentTime from './CurrentTime.vue'
+import { defineComponent } from 'vue';
+import Unlock from './Unlock.vue';
+import Clock from './Clock.vue';
+import CurrentTime from './CurrentTime.vue';
 
 export default defineComponent({
   name: 'lock',
@@ -52,7 +52,7 @@ export default defineComponent({
     CurrentTime,
   },
   setup() {},
-})
+});
 </script>
 
 <style lang="scss" scoped>

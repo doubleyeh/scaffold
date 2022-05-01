@@ -31,7 +31,7 @@
  
  */
 
-const Lock = () => import('@/views/lock/index.vue')
+const Lock = () => import('@/views/lock/index.vue');
 
 export default [
   {
@@ -42,4 +42,4 @@ export default [
       title: '屏幕已锁定',
     },
   },
-]
+];

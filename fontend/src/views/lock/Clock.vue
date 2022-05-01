@@ -81,7 +81,7 @@
 </template>
 
 <script>
-import { defineComponent, onBeforeMount, reactive, toRefs } from 'vue'
+import { defineComponent, onBeforeMount, reactive, toRefs } from 'vue';
 
 export default defineComponent({
   setup() {
@@ -89,28 +89,27 @@ export default defineComponent({
       h: '',
       m: '',
       s: '',
-    })
+    });
 
     const getDeg = () => {
-      var oDate = new Date()
-      var h = oDate.getHours()
-      var m = oDate.getMinutes()
-      var s = oDate.getSeconds()
-      var ms = oDate.getMilliseconds()
+      var oDate = new Date();
+      var h = oDate.getHours();
+      var m = oDate.getMinutes();
+      var s = oDate.getSeconds();
+      var ms = oDate.getMilliseconds();
 
-      rotate.h =
-        'rotate(' + (h + m / 60 + s / 3600 + ms / 3600000) * 30 + 'deg)'
-      rotate.m = 'rotate(' + (m + s / 60 + ms / 60000) * 6 + 'deg)'
-      rotate.s = 'rotate(' + Math.ceil(s + ms / 1000 + 2) * 6 + 'deg)'
-    }
+      rotate.h = 'rotate(' + (h + m / 60 + s / 3600 + ms / 3600000) * 30 + 'deg)';
+      rotate.m = 'rotate(' + (m + s / 60 + ms / 60000) * 6 + 'deg)';
+      rotate.s = 'rotate(' + Math.ceil(s + ms / 1000 + 2) * 6 + 'deg)';
+    };
 
     onBeforeMount(() => {
-      getDeg()
-    })
+      getDeg();
+    });
 
-    return toRefs(rotate)
+    return toRefs(rotate);
   },
-})
+});
 </script>
 
 <style lang="scss">

@@ -10,35 +10,19 @@
   >
     <!-- 工具栏 -->
     <template #toolbar>
-      <el-button type="primary" icon="el-icon-delete" @click="batchDelete">
-        批量删除
-      </el-button>
-      <el-button
-        type="primary"
-        icon="el-icon-plus"
-        @click="$router.push('/test/add')"
-      >
-        添加一条
-      </el-button>
-      <el-button type="primary" icon="el-icon-refresh" @click="refresh">
-        刷新
-      </el-button>
+      <el-button type="primary" icon="el-icon-delete" @click="batchDelete"> 批量删除 </el-button>
+      <el-button type="primary" icon="el-icon-plus" @click="$router.push('/test/add')"> 添加一条 </el-button>
+      <el-button type="primary" icon="el-icon-refresh" @click="refresh"> 刷新 </el-button>
     </template>
     <template #operate="scope">
-      <el-button
-        size="mini"
-        type="primary"
-        @click="$router.push(`/test/edit/${scope.row.id}`)"
-      >
-        编辑
-      </el-button>
+      <el-button size="mini" type="primary" @click="$router.push(`/test/edit/${scope.row.id}`)"> 编辑 </el-button>
       <el-button size="mini" type="danger">删除</el-button>
     </template>
   </pro-table>
 </template>
 
 <script>
-import { defineComponent, reactive, ref, toRefs } from 'vue'
+import { defineComponent, reactive, ref, toRefs } from 'vue';
 
 export default defineComponent({
   name: 'testList',
@@ -170,7 +154,7 @@ export default defineComponent({
                 value: '葡萄',
               },
             ],
-            transform: val => val.join(','),
+            transform: (val) => val.join(','),
           },
           {
             label: '日期',
@@ -215,17 +199,17 @@ export default defineComponent({
       },
       selectedItems: [],
       batchDelete() {
-        console.log(state.selectedItems)
+        console.log(state.selectedItems);
       },
       // 选择
       handleSelectionChange(arr) {
-        state.selectedItems = arr
+        state.selectedItems = arr;
       },
       // 请求函数
       async getList(params) {
-        console.log(params)
+        console.log(params);
         // params是从组件接收的，包含分页和搜索字段。
-        const { data } = await new Promise(rs => {
+        const { data } = await new Promise((rs) => {
           setTimeout(() => {
             rs({
               code: 200,
@@ -244,23 +228,23 @@ export default defineComponent({
                 ],
                 total: 100,
               },
-            })
-          }, 3000)
-        })
+            });
+          }, 3000);
+        });
 
         // 必须要返回一个对象，包含data数组和total总数
         return {
           data: data.list,
           total: +data.total,
-        }
+        };
       },
-    })
-    const table = ref(null)
+    });
+    const table = ref(null);
     const refresh = () => {
-      table.value.refresh()
-    }
+      table.value.refresh();
+    };
 
-    return { ...toRefs(state), refresh, table }
+    return { ...toRefs(state), refresh, table };
   },
-})
+});
 </script>

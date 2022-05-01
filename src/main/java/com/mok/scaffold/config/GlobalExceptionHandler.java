@@ -1,7 +1,9 @@
 package com.mok.scaffold.config;
 
 import com.mok.scaffold.common.entity.ErrorInfo;
+import io.jsonwebtoken.ExpiredJwtException;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -49,6 +51,13 @@ public class GlobalExceptionHandler {
   public ErrorInfo missArgHandler(MethodArgumentTypeMismatchException e) {
     log.error("参数错误:{}", e.getLocalizedMessage());
     return new ErrorInfo().setMsg("参数错误");
+  }
+
+  @ExceptionHandler(value = ExpiredJwtException.class)
+  @ResponseBody
+  public ErrorInfo expiredJwtExceptionHandler(ExpiredJwtException e) {
+    log.error("Validated验证失败异常:", e);
+    return new ErrorInfo().setCode(HttpStatus.UNAUTHORIZED.value()).setMsg("登录已超时,请重新登录");
   }
 
   /**

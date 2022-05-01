@@ -6,18 +6,18 @@
  * @Author: huzhushan@126.com
  
  */
-import store from '@/store'
+import store from '@/store';
 
 const checkUserinfo = (code, fullPath) => {
-  const userinfo = store.state.account.userinfo
+  const userinfo = store.state.account.userinfo;
   if (userinfo) {
-    return `/error/${code === '404' ? fullPath : code}`
+    return `/error/${code === '404' ? fullPath : code}`;
   }
-  return true
-}
+  return true;
+};
 
-const Layout = () => import('@/layout/index.vue')
-const Error = () => import('@/views/error/index.vue')
+const Layout = () => import('@/layout/index.vue');
+const Error = () => import('@/views/error/index.vue');
 
 export default [
   {
@@ -61,7 +61,7 @@ export default [
       error: '403',
     },
     beforeEnter() {
-      return checkUserinfo('403')
+      return checkUserinfo('403');
     },
   },
   {
@@ -72,7 +72,7 @@ export default [
       error: '500',
     },
     beforeEnter() {
-      return checkUserinfo('500')
+      return checkUserinfo('500');
     },
   },
   {
@@ -83,7 +83,7 @@ export default [
       error: '404',
     },
     beforeEnter(to) {
-      return checkUserinfo('404', to.fullPath.replace('/', ''))
+      return checkUserinfo('404', to.fullPath.replace('/', ''));
     },
   },
-]
+];

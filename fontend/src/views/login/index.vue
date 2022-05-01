@@ -22,12 +22,7 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button
-          :loading="loading"
-          type="primary"
-          class="btn"
-          @click="submit"
-        >
+        <el-button :loading="loading" type="primary" class="btn" @click="submit">
           {{ btnText }}
         </el-button>
       </el-form-item>
@@ -36,35 +31,26 @@
 </template>
 
 <script>
-import {
-  defineComponent,
-  getCurrentInstance,
-  reactive,
-  toRefs,
-  ref,
-  computed,
-} from 'vue'
-import { Login } from '@/api/login'
-import { useStore } from 'vuex'
-import { useRouter, useRoute } from 'vue-router'
-import md5 from 'js-md5'
+import { defineComponent, getCurrentInstance, reactive, toRefs, ref, computed } from 'vue';
+import { Login } from '@/api/login';
+import { useStore } from 'vuex';
+import { useRouter, useRoute } from 'vue-router';
+import md5 from 'js-md5';
 
 export default defineComponent({
   name: 'login',
   setup() {
-    const { proxy: ctx } = getCurrentInstance() // 可以把ctx当成vue2中的this
-    const store = useStore()
-    const router = useRouter()
-    const route = useRoute()
+    const { proxy: ctx } = getCurrentInstance(); // 可以把ctx当成vue2中的this
+    const store = useStore();
+    const router = useRouter();
+    const route = useRoute();
     const state = reactive({
       model: {
         username: 'admin',
         password: '123456',
       },
       rules: {
-        username: [
-          { required: true, message: '请输入用户名', trigger: 'blur' },
-        ],
+        username: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
         password: [
           { required: true, message: '请输入密码', trigger: 'blur' },
           {
@@ -80,48 +66,48 @@ export default defineComponent({
       loginForm: ref(null),
       submit: () => {
         if (state.loading) {
-          return
+          return;
         }
-        state.loginForm.validate(async valid => {
+        state.loginForm.validate(async (valid) => {
           if (valid) {
-            state.loading = true
+            state.loading = true;
             const loginData = {
               username: state.model.username,
               password: md5(state.model.password),
-            }
-            const { code, data, message } = await Login(loginData)
+            };
+            const { code, data, message } = await Login(loginData);
             if (+code === 200) {
               ctx.$message.success({
                 message: '登录成功',
                 duration: 1000,
-              })
+              });
 
-              const targetPath = decodeURIComponent(route.query.redirect)
+              const targetPath = decodeURIComponent(route.query.redirect);
               if (targetPath.startsWith('http')) {
                 // 如果是一个url地址
-                window.location.href = targetPath
+                window.location.href = targetPath;
               } else if (targetPath.startsWith('/')) {
                 // 如果是内部路由地址
-                router.push(targetPath)
+                router.push(targetPath);
               } else {
-                router.push('/')
+                router.push('/');
               }
 
-              store.dispatch('app/setToken', data)
+              store.dispatch('app/setToken', data);
             } else {
-              ctx.$message.error(message)
+              ctx.$message.error(message);
             }
-            state.loading = false
+            state.loading = false;
           }
-        })
+        });
       },
-    })
+    });
 
     return {
       ...toRefs(state),
-    }
+    };
   },
-})
+});
 </script>
 
 <style lang="scss" scoped>

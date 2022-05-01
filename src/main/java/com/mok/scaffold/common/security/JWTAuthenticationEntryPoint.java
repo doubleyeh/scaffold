@@ -1,6 +1,7 @@
 package com.mok.scaffold.common.security;
 
 import com.mok.scaffold.common.entity.ResultInfo;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 
@@ -17,6 +18,7 @@ public class JWTAuthenticationEntryPoint implements AuthenticationEntryPoint {
       AuthenticationException authException)
       throws IOException {
 
-    ServletUtils.render(request, response, ResultInfo.fail("您还未登录，没有权限操作"));
+    ServletUtils.render(
+        request, response, ResultInfo.fail(HttpStatus.UNAUTHORIZED, "您还未登录或登录已超时，请先登录"));
   }
 }

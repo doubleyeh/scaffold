@@ -12,16 +12,16 @@
 </template>
 
 <script>
-import { defineComponent } from 'vue'
-import { useUserinfo } from './hooks/useUserinfo'
+import { defineComponent } from 'vue';
+import { useUserinfo } from './hooks/useUserinfo';
 
 export default defineComponent({
   setup() {
-    const { userinfo } = useUserinfo()
+    const { userinfo } = useUserinfo();
 
-    return { userinfo }
+    return { userinfo };
   },
-})
+});
 </script>
 <style lang="scss" scoped>
 .userinfo {

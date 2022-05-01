@@ -57,7 +57,7 @@
   <el-select
     ref="select"
     class="select"
-    style="width:100%"
+    style="width: 100%"
     clearable
     :multiple="multiple"
     v-model="selectValue"
@@ -69,24 +69,11 @@
     collapse-tags
     :placeholder="placeholder"
   >
-    <el-option
-      v-for="(item, index) in selectOptions"
-      :key="index"
-      :label="item[treeProps.label]"
-      :value="item"
-    />
+    <el-option v-for="(item, index) in selectOptions" :key="index" :label="item[treeProps.label]" :value="item" />
   </el-select>
 </template>
 <script>
-import {
-  defineComponent,
-  onBeforeMount,
-  reactive,
-  ref,
-  watch,
-  toRefs,
-  inject,
-} from 'vue'
+import { defineComponent, onBeforeMount, reactive, ref, watch, toRefs, inject } from 'vue';
 
 export default defineComponent({
   props: {
@@ -94,19 +81,19 @@ export default defineComponent({
     data: {
       type: Array,
       default() {
-        return []
+        return [];
       },
     },
     multiple: {
       type: Boolean,
       default() {
-        return false
+        return false;
       },
     },
     treeProps: {
       type: Object,
       default() {
-        return {}
+        return {};
       },
     },
   },
@@ -114,7 +101,7 @@ export default defineComponent({
     const {
       multiple,
       treeProps: { label, children, nodeKey },
-    } = props
+    } = props;
     const state = reactive({
       select: ref(null),
       newValue: null,
@@ -123,70 +110,65 @@ export default defineComponent({
       placeholder: inject('placeholder'),
       updateSelectValue(values) {
         if (!values || state.selectOptions.length <= 0) {
-          return
+          return;
         }
         state.selectValue = multiple
-          ? state.selectOptions.filter(item => values.includes(item[nodeKey]))
-          : state.selectOptions.find(item => values === item[nodeKey]) || {}
+          ? state.selectOptions.filter((item) => values.includes(item[nodeKey]))
+          : state.selectOptions.find((item) => values === item[nodeKey]) || {};
       },
       updateSelectOptions(data) {
-        state.selectOptions = state.flatTree(data)
+        state.selectOptions = state.flatTree(data);
       },
       flatTree(tree) {
-        const res = []
-        tree.forEach(item => {
+        const res = [];
+        tree.forEach((item) => {
           res.push({
             [nodeKey]: item[nodeKey],
             [label]: item[label],
-          })
+          });
           if (item[children] && item[children].length > 0) {
-            res.push(...state.flatTree(item[children]))
+            res.push(...state.flatTree(item[children]));
           }
-        })
-        return res
+        });
+        return res;
       },
       handleRemove() {
-        emit(
-          'select-change',
-          multiple
-            ? state.selectValue.map(item => item[nodeKey])
-            : state.selectValue[nodeKey]
-        )
+        emit('select-change', multiple ? state.selectValue.map((item) => item[nodeKey]) : state.selectValue[nodeKey]);
       },
       handleClear() {
-        emit('select-change', multiple ? [] : '')
+        emit('select-change', multiple ? [] : '');
       },
-    })
+    });
 
     watch(
       () => props.data,
-      v => {
-        state.updateSelectOptions(v)
-        state.updateSelectValue(state.newValue)
+      (v) => {
+        state.updateSelectOptions(v);
+        state.updateSelectValue(state.newValue);
       },
       {
         immediate: true,
-      }
-    )
+      },
+    );
 
     watch(
       () => props.value,
-      v => {
-        state.newValue = v
-        state.updateSelectValue(state.newValue)
+      (v) => {
+        state.newValue = v;
+        state.updateSelectValue(state.newValue);
       },
       {
         immediate: true,
-      }
-    )
+      },
+    );
 
     onBeforeMount(() => {
-      state.updateSelectOptions(props.data)
-    })
+      state.updateSelectOptions(props.data);
+    });
 
-    return toRefs(state)
+    return toRefs(state);
   },
-})
+});
 </script>
 
 <style lang="scss" scoped>
