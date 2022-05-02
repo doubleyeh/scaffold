@@ -10,7 +10,7 @@ const flag = true // 为了演示，默认开启错误监控。如果你的项�
 
 export default (app) => {
   if (flag) {
-    app.config.errorHandler = function(err, vm, info) {
+    app.config.errorHandler = function (err, vm, info) {
       nextTick(() => {
         store.dispatch('errorLog/addErrorLog', {
           err,

@@ -1,6 +1,6 @@
-import { fixedRoutes, asyncRoutes } from '@/router'
-import { GetMenus } from '@/api/menu'
-import router from '@/router'
+import { fixedRoutes, asyncRoutes } from '@/router';
+import { GetMenus } from '@/api/menu';
+import router from '@/router';
 
 // const hasPermission = (role, route) => {
 //   if (!!route.meta && !!route.meta.roles && !route.meta.roles.includes(role)) {
@@ -10,34 +10,34 @@ import router from '@/router'
 // }
 
 const generateUrl = (path, parentPath) => {
-  return path.startsWith('/') ? path : path ? `${parentPath}/${path}` : parentPath
-}
+  return path.startsWith('/') ? path : path ? `${parentPath}/${path}` : parentPath;
+};
 
 const getFilterRoutes = (targetRoutes, ajaxRoutes) => {
-  const filterRoutes = []
+  const filterRoutes = [];
 
   ajaxRoutes.forEach((item) => {
-    const target = targetRoutes.find((target) => target.name === item.name)
+    const target = targetRoutes.find((target) => target.name === item.name);
 
     if (target) {
-      const { children: targetChildren, ...rest } = target
+      const { children: targetChildren, ...rest } = target;
       const route = {
         ...rest,
-      }
+      };
 
       if (item.children) {
-        route.children = getFilterRoutes(targetChildren, item.children)
+        route.children = getFilterRoutes(targetChildren, item.children);
       }
 
-      filterRoutes.push(route)
+      filterRoutes.push(route);
     }
-  })
+  });
 
-  return filterRoutes
-}
+  return filterRoutes;
+};
 
 const getFilterMenus = (arr, parentPath = '') => {
-  const menus = []
+  const menus = [];
 
   arr.forEach((item) => {
     if (!item.hidden) {
@@ -45,30 +45,30 @@ const getFilterMenus = (arr, parentPath = '') => {
         url: generateUrl(item.path, parentPath),
         title: item.meta.title,
         icon: item.icon,
-      }
+      };
       if (item.children) {
         if (item.children.filter((child) => !child.hidden).length <= 1) {
-          menu.url = generateUrl(item.children[0].path, menu.url)
+          menu.url = generateUrl(item.children[0].path, menu.url);
         } else {
-          menu.children = getFilterMenus(item.children, menu.url)
+          menu.children = getFilterMenus(item.children, menu.url);
         }
       }
-      menus.push(menu)
+      menus.push(menu);
     }
-  })
+  });
 
-  return menus
-}
+  return menus;
+};
 
 /**
  * 后台数据转前台菜单
  * @param {后台数据} list
  */
 const turnToMenus = (list = []) => {
-  const menus = []
+  const menus = [];
 
   list.forEach((item) => {
-    let name = item.path.substring(item.path.lastIndexOf('/') + 1)
+    let name = item.path.substring(item.path.lastIndexOf('/') + 1);
     let menu = {
       path: item.path,
       name: name,
@@ -87,18 +87,25 @@ const turnToMenus = (list = []) => {
           },
         },
       ],
-    }
+    };
+
+    router.addRoute({
+      path: menu.path,
+      icon: menu.icon,
+      meta: menu.meta,
+      component: () => import(`${menu.component}`)
+    })
 
     if (item.children && item.children.length > 0) {
-      const subMenus = turnToMenus(item.children)
-      menu.children = menu.children.concat(subMenus)
+      const subMenus = turnToMenus(item.children);
+      menu.children = menu.children.concat(subMenus);
     }
 
-    menus.push(menu)
-  })
+    menus.push(menu);
+  });
 
-  return menus
-}
+  return menus;
+};
 
 export default {
   namespaced: true,
@@ -107,7 +114,7 @@ export default {
   },
   mutations: {
     SET_MENUS(state, data) {
-      state.menus = data
+      state.menus = data;
     },
   },
   actions: {
@@ -118,20 +125,20 @@ export default {
 
       // 方式二：有动态菜单
       // 从后台获取菜单
-      const { code, data } = await GetMenus({})
+      const { code, data } = await GetMenus({});
 
       if (+code === 200) {
+        const authorityMenus = turnToMenus(data);
+
         // 过滤出需要添加的动态路由
-        const filterRoutes = getFilterRoutes(asyncRoutes, data)
-        filterRoutes.forEach((route) => router.addRoute(route))
-        // const authorityMenus = turnToMenus(data);
+        // const filterRoutes = getFilterRoutes(asyncRoutes, data)
+        authorityMenus.forEach(route => router.addRoute(route))
 
         // 生成菜单
-        const menus = getFilterMenus([...fixedRoutes, ...filterRoutes])
-        // const menus = fixedRoutes.concat(authorityMenus);
-        console.log(menus)
-        commit('SET_MENUS', menus)
+        const menus = getFilterMenus([...fixedRoutes, ...authorityMenus])
+        // const menus = fixedRoutes.concat(authorityMenzus);
+        commit('SET_MENUS', menus);
       }
     },
   },
-}
+};

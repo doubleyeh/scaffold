@@ -35,7 +35,7 @@ import { defineComponent, getCurrentInstance, reactive, toRefs, ref, computed } 
 import { Login } from '@/api/login'
 import { useStore } from 'vuex'
 import { useRouter, useRoute } from 'vue-router'
-import encryptByMd5 from '@/utils/encrypt'
+import { encryptByMd5 } from '@/utils/encrypt'
 
 export default defineComponent({
   name: 'login',
