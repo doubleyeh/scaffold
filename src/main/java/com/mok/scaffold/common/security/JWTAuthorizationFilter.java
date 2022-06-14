@@ -52,7 +52,7 @@ public class JWTAuthorizationFilter extends BasicAuthenticationFilter {
       return;
     }
 
-    String token = tokenHeader.replace(jwtProperties.getPrefix(), "");
+    String token = StringUtils.trim(tokenHeader.replace(jwtProperties.getPrefix(), ""));
     String username = authUtil.getUsername(token);
     String redisToken =
         (String) redisTemplate.opsForValue().get(RedisConstant.LOGIN_TOKEN + username);
@@ -80,7 +80,7 @@ public class JWTAuthorizationFilter extends BasicAuthenticationFilter {
       Collection<LinkedHashMap<String, String>> authorities =
           (Collection<LinkedHashMap<String, String>>)
               redisTemplate.opsForValue().get(RedisConstant.LOGIN_AUTHORITIES + username);
-      if (Objects.isNull(authorities) || authorities.isEmpty()) {
+      if (Objects.isNull(authorities)) {
         return null;
       }
       List<GrantedAuthority> grantedAuthorities =

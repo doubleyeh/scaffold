@@ -66,7 +66,7 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
     TokenBean tokenBean =
         new TokenBean()
             .setToken(token)
-            .setExpirationTime(LocalDateTime.now().minusSeconds(authUtil.getExpiredSecond()));
+            .setExpirationTime(LocalDateTime.now().plusSeconds(authUtil.getExpiredSecond()));
 
     // 返回创建成功的token
     // 但是这里创建的token只是单纯的token
