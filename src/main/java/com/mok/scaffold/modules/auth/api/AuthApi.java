@@ -5,10 +5,10 @@ import com.mok.scaffold.common.Constant;
 import com.mok.scaffold.common.entity.ResultInfo;
 import com.mok.scaffold.common.security.LoginUser;
 import com.mok.scaffold.modules.auth.entity.MenuVo;
-import com.mok.scaffold.modules.sys.convert.AuthorityConver;
-import com.mok.scaffold.modules.sys.entity.Authority;
+import com.mok.scaffold.modules.sys.convert.MenuConvert;
+import com.mok.scaffold.modules.sys.entity.Menu;
 import com.mok.scaffold.modules.sys.entity.Role;
-import com.mok.scaffold.modules.sys.service.AuthorityService;
+import com.mok.scaffold.modules.sys.service.MenuService;
 import com.mok.scaffold.modules.sys.service.UserService;
 import lombok.AllArgsConstructor;
 import org.springframework.core.env.Environment;
@@ -25,9 +25,9 @@ public class AuthApi {
 
   private final UserService userService;
   private final AuthUtil authUtil;
-  private final AuthorityConver authorityConver;
+  private final MenuConvert menuConvert;
   private final Environment env;
-  private final AuthorityService authorityService;
+  private final MenuService menuService;
 
   @GetMapping("/userinfo")
   public ResultInfo userinfo(HttpServletRequest request) {
@@ -51,14 +51,14 @@ public class AuthApi {
     // 管理员开发环境查看全部
     List<MenuVo> allList = new ArrayList<>();
     if (!Constant.ENV_DEV.equals(env.getActiveProfiles()[0]) && user.isSuperAdmin()) {
-      List<Authority> list = authorityService.findNotDisabledList();
-      allList = list.stream().map(authorityConver::convert).sorted().collect(Collectors.toList());
+      List<Menu> list = menuService.findNotDisabledList();
+      allList = list.stream().map(menuConvert::convert).sorted().collect(Collectors.toList());
     } else {
       List<Role> list = user.getRoles();
       for (Role role : list) {
-        for (Authority au : role.getAuthorities()) {
+        for (Menu au : role.getAuthorities()) {
           if (!au.getDisabled()) {
-            allList.add(authorityConver.convert(au));
+            allList.add(menuConvert.convert(au));
           }
         }
       }

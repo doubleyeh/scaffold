@@ -35,7 +35,7 @@ account: **admin/admin test/test**
 
 `admin` account is used to simulate the control permission of the server, and render whatever the server returns
 
-`test` account is used to simulate the front-end control authority. The server only returns the menu key to be displayed, and the front-end performs matching rendering
+`test` account is used to simulate the front-end control menu. The server only returns the menu key to be displayed, and the front-end performs matching rendering
 
 ## Documentation
 

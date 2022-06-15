@@ -2,7 +2,7 @@ package com.mok.scaffold.modules.sys.service;
 
 import com.mok.scaffold.common.security.LoginUser;
 import com.mok.scaffold.common.service.CurdServiceImpl;
-import com.mok.scaffold.modules.sys.convert.UserConver;
+import com.mok.scaffold.modules.sys.convert.UserConvert;
 import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.repository.UserRepository;
 import lombok.AllArgsConstructor;
@@ -18,7 +18,7 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
 
   private final UserRepository userRepository;
 
-  private final UserConver userConver;
+  private final UserConvert userConvert;
 
   /**
    * 根据用户名查找用户信息
@@ -35,7 +35,7 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
   public Optional<LoginUser> loadByUserName(@NonNull String userName) {
     Optional<User> opt = this.findByUserName(userName);
     if (opt.isPresent()) {
-      LoginUser loginUser = userConver.convert(opt.get());
+      LoginUser loginUser = userConvert.convert(opt.get());
       return Optional.of(loginUser);
     }
     return Optional.empty();

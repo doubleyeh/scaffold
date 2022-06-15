@@ -33,8 +33,8 @@ public class Role extends BaseEntity {
 
   @ManyToMany(fetch = FetchType.LAZY)
   @JoinTable(
-      name = "sys_role_authority",
+      name = "sys_role_menu",
       joinColumns = {@JoinColumn(name = "role_id")},
-      inverseJoinColumns = {@JoinColumn(name = "authority_id")})
-  private List<Authority> authorities;
+      inverseJoinColumns = {@JoinColumn(name = "menu_id")})
+  private List<Menu> authorities;
 }

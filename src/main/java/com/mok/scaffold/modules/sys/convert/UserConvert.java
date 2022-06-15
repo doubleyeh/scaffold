@@ -5,7 +5,7 @@ import com.mok.scaffold.modules.sys.entity.User;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
-public interface UserConver {
+public interface UserConvert {
 
   LoginUser convert(User user);
 }

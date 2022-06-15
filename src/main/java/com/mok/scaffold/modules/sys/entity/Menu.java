@@ -20,11 +20,11 @@ import javax.validation.constraints.NotBlank;
 @Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = Authority.TABLE_NAME)
+@Table(name = Menu.TABLE_NAME)
 @Where(clause = Constant.JPA_WHERE_CLAUSE)
 @Entity
-public class Authority extends BaseEntity implements GrantedAuthority {
-  protected static final String TABLE_NAME = "sys_authority";
+public class Menu extends BaseEntity implements GrantedAuthority {
+  protected static final String TABLE_NAME = "sys_menu";
 
   @Column(length = 20)
   @Length(max = 20, message = "{sys.authority.max.length}")
@@ -59,8 +59,8 @@ public class Authority extends BaseEntity implements GrantedAuthority {
   // 循环引用
   //  @ManyToMany(fetch = FetchType.LAZY)
   //  @JoinTable(
-  //      name = "sys_role_authority",
-  //      joinColumns = {@JoinColumn(name = "authority_id")},
+  //      name = "sys_role_menu",
+  //      joinColumns = {@JoinColumn(name = "menu_id")},
   //      inverseJoinColumns = {@JoinColumn(name = "role_id")})
   //  private List<Role> roles;
 
