@@ -32,12 +32,12 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
   /** 配置认证方式等 */
   @Override
-  protected void configure(AuthenticationManagerBuilder auth) throws Exception {
+  protected void configure(final AuthenticationManagerBuilder auth) throws Exception {
     auth.userDetailsService(userDetailsService).passwordEncoder(new BCryptPasswordEncoder());
   }
 
   @Override
-  protected void configure(HttpSecurity http) throws Exception {
+  protected void configure(final HttpSecurity http) throws Exception {
     http.cors().and().csrf().disable();
     http.authorizeRequests()
         // 放行接口
@@ -50,7 +50,9 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         .authenticated()
         .and()
         .addFilter(new JWTAuthenticationFilter(authenticationManager(), authUtil, redisTemplate))
-        .addFilter(new JWTAuthorizationFilter(authenticationManager(), authUtil, redisTemplate))
+        .addFilter(
+            new JWTAuthorizationFilter(
+                authenticationManager(), authUtil, redisTemplate, userDetailsService))
         .exceptionHandling()
         .authenticationEntryPoint(new JWTAuthenticationEntryPoint())
         .accessDeniedHandler(new JWTAccessDeineHandler())
