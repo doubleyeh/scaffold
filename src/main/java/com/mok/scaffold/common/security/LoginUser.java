@@ -1,5 +1,6 @@
 package com.mok.scaffold.common.security;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.mok.scaffold.common.Constant;
 import com.mok.scaffold.modules.sys.entity.Role;
 import lombok.Data;
@@ -27,7 +28,8 @@ public class LoginUser implements Serializable {
 
   private List<Role> roles;
 
+  @JsonIgnore
   public boolean isSuperAdmin() {
-    return Constant.SUPER_ADMIN.equalsIgnoreCase(this.userName);
+    return Constant.SUPER_ADMIN.equalsIgnoreCase(userName);
   }
 }

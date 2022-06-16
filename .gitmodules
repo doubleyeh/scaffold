@@ -1,0 +1,3 @@
+[submodule "scaffold-frontend"]
+	path = scaffold-frontend
+	url = https://gitee.com/double/scaffold-frontend.git

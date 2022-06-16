@@ -27,8 +27,8 @@ public class Menu extends BaseEntity implements GrantedAuthority {
   protected static final String TABLE_NAME = "sys_menu";
 
   @Column(length = 20)
-  @Length(max = 20, message = "{sys.authority.max.length}")
-  @NotBlank(message = "{sys.authority.not_empty}")
+  @Length(max = 20, message = "{sys.menu.max.length}")
+  @NotBlank(message = "{sys.menu.not_empty}")
   private String name;
 
   @Column(nullable = false)
@@ -41,9 +41,19 @@ public class Menu extends BaseEntity implements GrantedAuthority {
   @Column(length = 50)
   private String path;
 
+  @Column(length = 50)
+  private String component;
+
   /** 图标 */
   @Column(length = 200)
-  private String icon;
+  private String metaIcon;
+
+  /** 显示名称 */
+  @Column(length = 30)
+  private String metaTitle;
+
+  /** 是否缓存 */
+  private Boolean cache;
 
   /** 类型： 0菜单，1按钮 */
   @Column(length = 2)

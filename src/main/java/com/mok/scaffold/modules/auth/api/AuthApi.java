@@ -30,8 +30,8 @@ public class AuthApi {
   private final MenuService menuService;
 
   @GetMapping("/userinfo")
-  public ResultInfo userinfo(HttpServletRequest request) {
-    LoginUser user = getLoginUser(request);
+  public ResultInfo userinfo(final HttpServletRequest request) {
+    final LoginUser user = getLoginUser(request);
     if (Objects.isNull(user)) {
       return ResultInfo.fail("用户不存在");
     }
@@ -42,8 +42,8 @@ public class AuthApi {
   }
 
   @GetMapping("/menus")
-  public ResultInfo menus(HttpServletRequest request) {
-    LoginUser user = getLoginUser(request);
+  public ResultInfo menus(final HttpServletRequest request) {
+    final LoginUser user = getLoginUser(request);
     if (Objects.isNull(user)) {
       return ResultInfo.fail("用户不存在");
     }
@@ -51,12 +51,15 @@ public class AuthApi {
     // 管理员开发环境查看全部
     List<MenuVo> allList = new ArrayList<>();
     if (!Constant.ENV_DEV.equals(env.getActiveProfiles()[0]) && user.isSuperAdmin()) {
-      List<Menu> list = menuService.findNotDisabledList();
+      final List<Menu> list = menuService.findNotDisabledList();
       allList = list.stream().map(menuConvert::convert).sorted().collect(Collectors.toList());
     } else {
-      List<Role> list = user.getRoles();
-      for (Role role : list) {
-        for (Menu au : role.getAuthorities()) {
+      final List<Role> list = user.getRoles();
+      for (final Role role : list) {
+        List<Menu> menus = role.getAuthorities();
+        menus =
+            menus.stream().filter(x -> Objects.equals(x.getType(), 0)).collect(Collectors.toList());
+        for (final Menu au : menus) {
           if (!au.getDisabled()) {
             allList.add(menuConvert.convert(au));
           }
@@ -68,16 +71,19 @@ public class AuthApi {
     return ResultInfo.ok(turnToTreeList(allList));
   }
 
-  private LoginUser getLoginUser(HttpServletRequest request) {
-    String userName = authUtil.getUsername(request);
-    Optional<LoginUser> user = userService.loadByUserName(userName);
+  private LoginUser getLoginUser(final HttpServletRequest request) {
+    final String userName = authUtil.getUsername(request);
+    final Optional<LoginUser> user = userService.loadByUserName(userName);
     return user.orElse(null);
   }
 
-  private List<MenuVo> turnToTreeList(List<MenuVo> list) {
-    Map<Long, List<MenuVo>> groupMap =
+  private List<MenuVo> turnToTreeList(final List<MenuVo> list) {
+    final Map<Long, List<MenuVo>> groupMap =
         list.stream().collect(Collectors.groupingBy(MenuVo::getParentId));
     list.forEach(menu -> menu.setChildren(groupMap.get(menu.getId())));
-    return list.stream().filter(menu -> menu.getParentId().equals(0L)).collect(Collectors.toList());
+    return list.stream()
+        .filter(menu -> menu.getParentId().equals(0L))
+        .map(m -> m.setNoCache(!m.getCache()))
+        .collect(Collectors.toList());
   }
 }
