@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.6.6</version>
+        <version>2.7.5</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.mok</groupId>
@@ -14,11 +14,11 @@
     <name>scaffold</name>
     <description>Scaffold for Spring Boot</description>
     <properties>
-        <java.version>1.8</java.version>
+        <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <spring-boot-admin.version>2.6.5</spring-boot-admin.version>
-        <mapstruct.version>1.4.2.Final</mapstruct.version>
+        <spring-boot-admin.version>2.7.5</spring-boot-admin.version>
+        <mapstruct.version>1.5.3.Final</mapstruct.version>
         <skipTests>true</skipTests>
     </properties>
     <dependencies>

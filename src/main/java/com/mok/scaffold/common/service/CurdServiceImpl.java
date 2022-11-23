@@ -9,7 +9,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import javax.persistence.EntityNotFoundException;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Optional;
@@ -124,17 +123,7 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
    */
   @Override
   public Optional<T> get(ID id) {
-    T t;
-    try {
-      t = repository.getById(id);
-      // 在此处调用，捕获异常处理
-      t.toString();
-      return Optional.of(t);
-    } catch (EntityNotFoundException e) {
-      log.error("查询异常:", e);
-    }
-
-    return Optional.empty();
+    return repository.findById(id);
   }
 
   /**

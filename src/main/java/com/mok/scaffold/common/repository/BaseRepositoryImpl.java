@@ -21,6 +21,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import javax.persistence.Query;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaDelete;
+import javax.persistence.criteria.Root;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.Objects;
@@ -68,7 +71,7 @@ public class BaseRepositoryImpl<T, ID extends Serializable> extends SimpleJpaRep
   @Modifying
   @Transactional
   public boolean updateDeletedById(ID id, Integer deleted) {
-    BaseEntity t = (BaseEntity) this.getById(id);
+    BaseEntity t = (BaseEntity) this.getReferenceById(id);
     t.setDeleted(deleted);
     this.saveAndFlush((T) t);
     return true;
@@ -78,8 +81,11 @@ public class BaseRepositoryImpl<T, ID extends Serializable> extends SimpleJpaRep
   @Modifying
   @Transactional
   public boolean realDelete(ID id) {
-    Query query = this.em.createQuery("DELETE from " + domainClass.getName() + " WHERE id = ?1");
-    query.setParameter(1, id);
+    CriteriaBuilder cb = this.em.getCriteriaBuilder();
+    CriteriaDelete<T> delete = cb.createCriteriaDelete(domainClass);
+    Root<T> e = delete.from(domainClass);
+    delete.where(cb.equal(e.get("id"), id));
+    Query query = em.createQuery(delete);
     return query.executeUpdate() == 1;
   }
 
@@ -93,8 +99,11 @@ public class BaseRepositoryImpl<T, ID extends Serializable> extends SimpleJpaRep
   @Modifying
   @Transactional
   public boolean realDelete(Iterable<ID> ids) {
-    Query query = this.em.createQuery("DELETE from " + domainClass.getName() + " WHERE id in ?1");
-    query.setParameter(1, ids);
+    CriteriaBuilder cb = this.em.getCriteriaBuilder();
+    CriteriaDelete<T> delete = cb.createCriteriaDelete(domainClass);
+    Root<T> e = delete.from(domainClass);
+    delete.where(cb.in(e.get("id")).value(ids));
+    Query query = em.createQuery(delete);
     return query.executeUpdate() == ((Collection<ID>) ids).size();
   }
 
@@ -107,7 +116,9 @@ public class BaseRepositoryImpl<T, ID extends Serializable> extends SimpleJpaRep
   @Modifying
   @Transactional
   public boolean realDeleteAll() {
-    Query query = this.em.createQuery("DELETE from " + domainClass.getName());
+    CriteriaDelete<T> delete = this.em.getCriteriaBuilder().createCriteriaDelete(domainClass);
+    delete.from(domainClass);
+    Query query = em.createQuery(delete);
     return query.executeUpdate() > 0;
   }
 

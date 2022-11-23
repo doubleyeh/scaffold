@@ -2,9 +2,9 @@ package com.mok.scaffold.modules.design.chain;
 
 public abstract class Handler<T> {
 
-  protected Handler next;
+  protected Handler<T> next;
 
-  private void next(final Handler next) {
+  private void next(final Handler<T> next) {
     this.next = next;
   }
 
@@ -14,7 +14,7 @@ public abstract class Handler<T> {
     private Handler<T> head;
     private Handler<T> tail;
 
-    public Builder<T> addHandler(final Handler handler) {
+    public Builder<T> addHandler(final Handler<T> handler) {
       if (head == null) {
         head = tail = handler;
         return this;
