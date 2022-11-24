@@ -1,6 +1,5 @@
 package com.mok.scaffold.modules.sys.service;
 
-import com.mok.scaffold.common.security.LoginUser;
 import com.mok.scaffold.common.service.CurdServiceImpl;
 import com.mok.scaffold.modules.sys.convert.UserConvert;
 import com.mok.scaffold.modules.sys.entity.User;
@@ -29,16 +28,6 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
   @Override
   public Optional<User> findByUserName(@NonNull String userName) {
     return userRepository.findByUserNameEquals(userName);
-  }
-
-  @Override
-  public Optional<LoginUser> loadByUserName(@NonNull String userName) {
-    Optional<User> opt = this.findByUserName(userName);
-    if (opt.isPresent()) {
-      LoginUser loginUser = userConvert.convert(opt.get());
-      return Optional.of(loginUser);
-    }
-    return Optional.empty();
   }
 
   /**

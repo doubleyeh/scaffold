@@ -6,7 +6,6 @@ import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.Where;
 import org.hibernate.validator.constraints.Length;
-import org.springframework.security.core.GrantedAuthority;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -23,7 +22,7 @@ import javax.validation.constraints.NotBlank;
 @Table(name = Menu.TABLE_NAME)
 @Where(clause = Constant.JPA_WHERE_CLAUSE)
 @Entity
-public class Menu extends BaseEntity implements GrantedAuthority {
+public class Menu extends BaseEntity {
   protected static final String TABLE_NAME = "sys_menu";
 
   @Column(length = 20)
@@ -65,17 +64,4 @@ public class Menu extends BaseEntity implements GrantedAuthority {
   /** asc */
   @Column(length = 4)
   private Integer sort = 0;
-
-  // 循环引用
-  //  @ManyToMany(fetch = FetchType.LAZY)
-  //  @JoinTable(
-  //      name = "sys_role_menu",
-  //      joinColumns = {@JoinColumn(name = "menu_id")},
-  //      inverseJoinColumns = {@JoinColumn(name = "role_id")})
-  //  private List<Role> roles;
-
-  @Override
-  public String getAuthority() {
-    return code;
-  }
 }

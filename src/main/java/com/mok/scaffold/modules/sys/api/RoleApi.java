@@ -1,7 +1,6 @@
 package com.mok.scaffold.modules.sys.api;
 
 import com.mok.scaffold.common.Constant;
-import com.mok.scaffold.common.entity.ResultInfo;
 import com.mok.scaffold.modules.sys.entity.Role;
 import com.mok.scaffold.modules.sys.service.RoleService;
 import com.querydsl.core.BooleanBuilder;
@@ -10,7 +9,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.querydsl.binding.QuerydslPredicate;
-import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,37 +22,35 @@ public class RoleApi {
 
   private final RoleService roleService;
 
-  @PreAuthorize("hasAuthority('role_add')")
   @PostMapping
-  public ResultInfo add(@RequestBody @Validated Role role) {
-    return ResultInfo.ok(roleService.add(role));
+  public ResponseEntity<Role> add(@RequestBody @Validated Role role) {
+    return ResponseEntity.ok(roleService.add(role));
   }
 
-  @PreAuthorize("hasAuthority('role_list')")
   @GetMapping
-  public ResultInfo search(
+  public ResponseEntity<Page<Role>> search(
       @QuerydslPredicate(root = Role.class) Predicate predicate, final Pageable pageable) {
     if (predicate == null) predicate = new BooleanBuilder();
     Page<Role> page = roleService.searchPage(predicate, pageable);
-    return ResultInfo.ok(page);
+    return ResponseEntity.ok(page);
   }
 
-  @PreAuthorize("hasAuthority('role_detail')")
   @GetMapping("/{id}")
-  public ResultInfo detail(@PathVariable Long id) {
+  public ResponseEntity<Role> detail(@PathVariable Long id) {
     Optional<Role> role = roleService.get(id);
-    return role.map(ResultInfo::ok).orElseGet(() -> ResultInfo.fail("未找到记录"));
+    return role.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.badRequest().build());
   }
 
-  @PreAuthorize("hasAuthority('role_update')")
   @PutMapping
-  public ResultInfo update(@RequestBody @Validated Role role) {
-    return ResultInfo.ok(roleService.update(role));
+  public ResponseEntity<Role> update(@RequestBody @Validated Role role) {
+    return ResponseEntity.ok(roleService.update(role));
   }
 
-  @PreAuthorize("hasAuthority('role_delete')")
   @DeleteMapping("/{id}")
-  public ResultInfo delete(@PathVariable Long id) {
-    return ResultInfo.ok(roleService.deleteById(id));
+  public ResponseEntity<Boolean> delete(@PathVariable Long id) {
+    if (roleService.deleteById(id)) {
+      return ResponseEntity.ok(true);
+    }
+    return ResponseEntity.badRequest().build();
   }
 }
