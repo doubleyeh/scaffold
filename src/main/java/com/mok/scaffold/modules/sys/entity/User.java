@@ -52,9 +52,6 @@ public class User extends BaseEntity {
   @Column(length = 1, nullable = false)
   private Integer state = 1;
 
-  @Column(length = 32, nullable = false)
-  private String slat;
-
   @ManyToMany(fetch = FetchType.EAGER)
   @JoinTable(
       name = "sys_user_role",

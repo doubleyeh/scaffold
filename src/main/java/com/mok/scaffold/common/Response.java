@@ -35,10 +35,6 @@ public class Response<T> implements Serializable {
         return new Response<>(200, DEFAULT_SUCCESS_MSG, null);
     }
 
-    public static <T> Response<T> success(String message){
-        return new Response<>(200, DEFAULT_SUCCESS_MSG, null);
-    }
-
     public static <T> Response<T> success(T data){
         return success(DEFAULT_SUCCESS_MSG, data);
     }

@@ -102,13 +102,6 @@
             <scope>provided</scope>
         </dependency>
 
-        <!--打印sql-->
-        <dependency>
-            <groupId>com.github.gavlyukovskiy</groupId>
-            <artifactId>p6spy-spring-boot-starter</artifactId>
-            <version>1.8.1</version>
-        </dependency>
-
         <!--java 8 localdatetime-->
         <dependency>
             <groupId>com.fasterxml.jackson.datatype</groupId>
@@ -138,7 +131,11 @@
             <artifactId>guava</artifactId>
             <version>31.1-jre</version>
         </dependency>
-
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>0.4</version>
+        </dependency>
         <dependency>
             <groupId>io.netty</groupId>
             <artifactId>netty-all</artifactId>

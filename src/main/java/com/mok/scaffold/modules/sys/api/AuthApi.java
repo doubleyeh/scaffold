@@ -1,12 +1,12 @@
 package com.mok.scaffold.modules.sys.api;
 
-import cn.dev33.satoken.secure.BCrypt;
 import cn.dev33.satoken.stp.StpUtil;
 import com.mok.scaffold.common.Response;
 import com.mok.scaffold.modules.sys.dto.LoginUserDto;
 import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.service.UserService;
 import lombok.AllArgsConstructor;
+import org.mindrot.jbcrypt.BCrypt;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,13 +26,12 @@ public class AuthApi {
     Optional<User> user = userService.findByUserName(userDto.getUsername());
 
     String msg = "用户名不存在或密码错误";
-    if(!user.isPresent()){
+    if (user.isEmpty()) {
       return Response.error(msg);
     }
 
     User u = user.get();
-    String pwd = BCrypt.hashpw(userDto.getPassword(), u.getSlat());
-    if(!BCrypt.checkpw(u.getPassword(), pwd)){
+    if (!BCrypt.checkpw(userDto.getPassword(), u.getPassword())) {
       return Response.error(msg);
     }
     StpUtil.login(u.getUserName());
