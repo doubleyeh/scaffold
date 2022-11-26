@@ -1,5 +1,6 @@
 package com.mok.scaffold.modules.sys.api;
 
+import cn.dev33.satoken.stp.SaTokenInfo;
 import cn.dev33.satoken.stp.StpUtil;
 import com.mok.scaffold.common.Response;
 import com.mok.scaffold.modules.sys.dto.LoginUserDto;
@@ -22,7 +23,7 @@ public class AuthApi {
   private final UserService userService;
 
   @PostMapping("login")
-  public Response<String> doLogin(@RequestBody LoginUserDto userDto) {
+  public Response<SaTokenInfo> doLogin(@RequestBody LoginUserDto userDto) {
     Optional<User> user = userService.findByUserName(userDto.getUsername());
 
     String msg = "用户名不存在或密码错误";
@@ -36,6 +37,12 @@ public class AuthApi {
     }
     StpUtil.login(u.getUserName());
 
-    return Response.success(StpUtil.getTokenValue());
+    return Response.success(StpUtil.getTokenInfo());
+  }
+
+  @PostMapping("logout")
+  public Response<Boolean> logout() {
+    StpUtil.logout();
+    return Response.success();
   }
 }
