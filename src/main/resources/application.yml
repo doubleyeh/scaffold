@@ -12,19 +12,3 @@ server:
 
 logging:
   config: classpath:logback-spring.xml
-management:
-  endpoint:
-    health:
-      show-details: always
-      enabled: true
-    # actuator 暴露 /actuator/shutdown 接口用于关闭（由于这里开启了优雅关闭所以其实是优雅关闭）
-    shutdown:
-      enabled: true
-  endpoints:
-    jmx:
-      exposure:
-        exclude: '*'
-    web:
-      base-path: /actuator
-      exposure:
-        include: '*'

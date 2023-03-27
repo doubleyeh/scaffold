@@ -23,15 +23,15 @@ public class AuthApi {
   private final UserService userService;
 
   @PostMapping("login")
-  public Response<SaTokenInfo> doLogin(@RequestBody LoginUserDto userDto) {
-    Optional<User> user = userService.findByUserName(userDto.getUsername());
+  public Response<SaTokenInfo> doLogin(@RequestBody final LoginUserDto userDto) {
+    final Optional<User> user = userService.findByUserName(userDto.getUsername());
 
-    String msg = "用户名不存在或密码错误";
-    if (user.isEmpty()) {
+    final String msg = "用户名不存在或密码错误";
+    if (!user.isPresent()) {
       return Response.error(msg);
     }
 
-    User u = user.get();
+    final User u = user.get();
     if (!BCrypt.checkpw(userDto.getPassword(), u.getPassword())) {
       return Response.error(msg);
     }
