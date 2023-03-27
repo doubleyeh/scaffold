@@ -1,7 +1,6 @@
 package com.mok.scaffold.modules.sys.service;
 
 import com.mok.scaffold.common.service.CurdServiceImpl;
-import com.mok.scaffold.modules.sys.convert.UserMapper;
 import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.repository.UserRepository;
 import lombok.AllArgsConstructor;
@@ -17,8 +16,6 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
 
   private final UserRepository userRepository;
 
-  private final UserMapper userMapper;
-
   /**
    * 根据用户名查找用户信息
    *
@@ -26,7 +23,7 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
    * @return 用户
    */
   @Override
-  public Optional<User> findByUserName(@NonNull String userName) {
+  public Optional<User> findByUserName(@NonNull final String userName) {
     return userRepository.findByUserNameEquals(userName);
   }
 
@@ -37,7 +34,7 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
    * @return 用户
    */
   @Override
-  public Optional<User> findByPhone(@NonNull String phone) {
+  public Optional<User> findByPhone(@NonNull final String phone) {
     return userRepository.findByPhoneEquals(phone);
   }
 }
