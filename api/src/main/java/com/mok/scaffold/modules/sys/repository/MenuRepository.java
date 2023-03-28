@@ -18,9 +18,9 @@ public interface MenuRepository
         .bind(menu.name)
         .first(((path, value) -> menu.name.likeIgnoreCase(JpaDslUtil.addLikePercent(value))));
     bindings
-        .bind(menu.code)
-        .first(((path, value) -> menu.code.likeIgnoreCase(JpaDslUtil.addLikePercent(value))));
+        .bind(menu.routerName)
+        .first(((path, value) -> menu.routerName.likeIgnoreCase(JpaDslUtil.addLikePercent(value))));
     bindings.bind(menu.parentId).first(((path, value) -> menu.parentId.eq(value)));
-    bindings.bind(menu.disabled).first(((path, value) -> menu.disabled.eq(value)));
+    bindings.bind(menu.hide).first(((path, value) -> menu.hide.eq(value)));
   }
 }

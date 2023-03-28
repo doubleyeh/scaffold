@@ -18,6 +18,7 @@ const service: AxiosInstance = axios.create({
 // 添加请求拦截器
 service.interceptors.request.use(
 	(config) => {
+		config.url = config.url?config.url.replace('/scaffold',''):config.url;
 		// 在发送请求之前做些什么 token
 		if (Session.get('token')) {
 			config.headers!['Authorization'] = `${Session.get('token')}`;

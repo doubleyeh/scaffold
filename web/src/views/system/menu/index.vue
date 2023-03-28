@@ -3,7 +3,7 @@
 		<el-card shadow="hover">
 			<div class="system-menu-search mb15">
 				<el-input size="default" placeholder="请输入菜单名称" style="max-width: 180px"> </el-input>
-				<el-button size="default" type="primary" class="ml10">
+				<el-button size="default" type="primary" class="ml10" @click="getTableData">
 					<el-icon>
 						<ele-Search />
 					</el-icon>
@@ -67,16 +67,11 @@
 import { defineAsyncComponent, ref, onMounted, reactive } from 'vue';
 import { RouteRecordRaw } from 'vue-router';
 import { ElMessageBox, ElMessage } from 'element-plus';
-import { storeToRefs } from 'pinia';
-import { useRoutesList } from '/@/stores/routesList';
-// import { setBackEndControlRefreshRoutes } from "/@/router/backEnd";
+import { menuApi } from '/@/api/menu';
 
 // 引入组件
 const MenuDialog = defineAsyncComponent(() => import('/@/views/system/menu/dialog.vue'));
 
-// 定义变量内容
-const stores = useRoutesList();
-const { routesList } = storeToRefs(stores);
 const menuDialogRef = ref();
 const state = reactive({
 	tableData: {
@@ -88,10 +83,16 @@ const state = reactive({
 // 获取路由数据，真实请从接口获取
 const getTableData = () => {
 	state.tableData.loading = true;
-	state.tableData.data = routesList.value;
-	setTimeout(() => {
+	// state.tableData.data = routesList.value;
+	// setTimeout(() => {
+	// 	state.tableData.loading = false;
+	// }, 500);
+
+	let params = {}
+	menuApi().searchPage(params).then((res: any)=>{
+		state.tableData.data = res.body;
 		state.tableData.loading = false;
-	}, 500);
+	})
 };
 // 打开新增菜单弹窗
 const onOpenAddMenu = (type: string) => {

@@ -25,43 +25,64 @@ import javax.validation.constraints.NotBlank;
 public class Menu extends BaseEntity {
   protected static final String TABLE_NAME = "sys_menu";
 
-  @Column(length = 20)
-  @Length(max = 20, message = "{sys.menu.max.length}")
-  @NotBlank(message = "{sys.menu.not_empty}")
-  private String name;
-
   @Column(nullable = false)
   private Long parentId = 0L;
-
-  /** 权限编码 唯一 */
-  @Column(nullable = false, unique = true, length = 50)
-  private String code;
-
-  @Column(length = 50)
-  private String path;
-
-  @Column(length = 50)
-  private String component;
-
-  /** 图标 */
-  @Column(length = 200)
-  private String metaIcon;
-
-  /** 显示名称 */
-  @Column(length = 30)
-  private String metaTitle;
-
-  /** 是否缓存 */
-  private Boolean cache;
 
   /** 类型： 0菜单，1按钮 */
   @Column(length = 2)
   private Integer type = 0;
 
-  /** 禁用 启用 */
-  private Boolean disabled;
+  @Column(length = 20)
+  @Length(max = 20, message = "菜单名称最大长度20字符")
+  @NotBlank(message = "菜单名称不允许为空")
+  private String name;
 
-  /** asc */
+  /** 唯一 */
+  @Column(nullable = false, unique = true, length = 50)
+  private String routerName;
+
+  @Column(length = 50)
+  private String routerPath;
+
+  @Column(length = 50)
+  private String redirect;
+
+  /** 图标 */
+  @Column(length = 200)
+  private String icon;
+
+  /**
+   * 组件路径
+   */
+  @Column(length = 30)
+  private String component;
+
+  /**
+   * 链接地址
+   */
+  private String link;
+
+  /** 是否缓存 */
+  private Boolean cache;
+
   @Column(length = 4)
   private Integer sort = 0;
+
+  /** 禁用 启用 */
+  private Boolean hide;
+
+  /**
+   * 是否固定
+   */
+  private Boolean isFixed;
+
+  /**
+   * 是否外部链接
+   */
+  private Boolean isExternalLinks;
+
+  /**
+   * 是否内嵌
+   */
+  private Boolean isEmbedded;
 }

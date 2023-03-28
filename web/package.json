@@ -1,8 +1,8 @@
 {
 	"name": "vue-next-admin",
-	"version": "2.4.32",
-	"description": "vue3 vite next admin template",
-	"author": "lyt_20201208",
+	"version": "0.01",
+	"description": "vue3 vite admin template",
+	"author": "mosg",
 	"license": "MIT",
 	"scripts": {
 		"dev": "vite --force",
@@ -26,6 +26,7 @@
 		"mitt": "^3.0.0",
 		"nprogress": "^0.2.0",
 		"pinia": "^2.0.33",
+    	"pinia-plugin-persist": "^0.0.93",
 		"print-js": "^1.6.0",
 		"qrcodejs2-fixes": "^0.0.2",
 		"qs": "^6.11.1",
@@ -49,7 +50,7 @@
 		"@vue/compiler-sfc": "^3.2.47",
 		"eslint": "^8.36.0",
 		"eslint-plugin-vue": "^9.10.0",
-		"prettier": "^2.8.7",
+		"prettier": "2.8.7",
 		"sass": "^1.60.0",
 		"typescript": "^5.0.2",
 		"vite": "^4.2.1",

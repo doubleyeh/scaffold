@@ -12,6 +12,8 @@ export const useUserInfo = defineStore('userInfo', {
 			userName: '',
 			photo: '',
 			time: 0,
+			phone:'',
+			gender: 1,
 			roles: [],
 			authBtnList: [],
 		},

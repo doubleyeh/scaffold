@@ -17,8 +17,8 @@ public class MenuServiceImpl extends CurdServiceImpl<Menu, Long, MenuRepository>
   private final MenuRepository repository;
 
   @Override
-  public List<Menu> findNotDisabledList() {
+  public List<Menu> findNotHideList() {
     List<Menu> list = repository.findAll();
-    return list.stream().filter(x -> !x.getDisabled()).collect(Collectors.toList());
+    return list.stream().filter(x -> !x.getHide()).collect(Collectors.toList());
   }
 }
