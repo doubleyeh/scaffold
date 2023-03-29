@@ -1,7 +1,7 @@
 package com.mok.scaffold.modules.sys.api;
 
 import com.mok.scaffold.common.Constant;
-import com.mok.scaffold.common.Response;
+import com.mok.scaffold.common.R;
 import com.mok.scaffold.modules.sys.entity.Role;
 import com.mok.scaffold.modules.sys.service.RoleService;
 import com.querydsl.core.BooleanBuilder;
@@ -22,34 +22,34 @@ public class RoleApi {
   private final RoleService roleService;
 
   @PostMapping
-  public Response<Role> add(@RequestBody @Validated final Role role) {
-    return Response.success(roleService.add(role));
+  public R<Role> add(@RequestBody @Validated final Role role) {
+    return R.success(roleService.add(role));
   }
 
   @GetMapping
-  public Response<Page<Role>> search(
+  public R<Page<Role>> search(
       @QuerydslPredicate(root = Role.class) Predicate predicate, final Pageable pageable) {
     if (predicate == null) predicate = new BooleanBuilder();
     final Page<Role> page = roleService.searchPage(predicate, pageable);
-    return Response.success(page);
+    return R.success(page);
   }
 
   @GetMapping("/{id}")
-  public Response<Role> detail(@PathVariable final Long id) {
+  public R<Role> detail(@PathVariable final Long id) {
     final Optional<Role> role = roleService.get(id);
-    return role.map(Response::success).orElseGet(() -> Response.error("未找到信息"));
+    return role.map(R::success).orElseGet(() -> R.error("未找到信息"));
   }
 
   @PutMapping
-  public Response<Role> update(@RequestBody @Validated final Role role) {
-    return Response.success(roleService.update(role));
+  public R<Role> update(@RequestBody @Validated final Role role) {
+    return R.success(roleService.update(role));
   }
 
   @DeleteMapping("/{id}")
-  public Response<Boolean> delete(@PathVariable final Long id) {
+  public R<Boolean> delete(@PathVariable final Long id) {
     if (roleService.deleteById(id)) {
-      return Response.success(true);
+      return R.success(true);
     }
-    return Response.error("删除失败");
+    return R.error("删除失败");
   }
 }

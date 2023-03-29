@@ -1,7 +1,7 @@
 package com.mok.scaffold.config;
 
 import cn.dev33.satoken.exception.NotLoginException;
-import com.mok.scaffold.common.Response;
+import com.mok.scaffold.common.R;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +29,7 @@ public class GlobalExceptionHandler {
    */
   @ExceptionHandler(value = MethodArgumentNotValidException.class)
   @ResponseBody
-  public Response<String> jsonErrorHandler(MethodArgumentNotValidException e) {
+  public R<String> jsonErrorHandler(MethodArgumentNotValidException e) {
     BindingResult br = e.getBindingResult();
     List<FieldError> fieldErrors = br.getFieldErrors();
     List<String> strings = new ArrayList<>(fieldErrors.size());
@@ -39,7 +39,7 @@ public class GlobalExceptionHandler {
     String msg = String.join(",", strings);
 
     log.error("Validated验证失败异常:{}", msg);
-    return Response.error(msg);
+    return R.error(msg);
   }
 
   /**
@@ -50,9 +50,9 @@ public class GlobalExceptionHandler {
    */
   @ExceptionHandler(value = MethodArgumentTypeMismatchException.class)
   @ResponseBody
-  public Response<String> missArgHandler(MethodArgumentTypeMismatchException e) {
+  public R<String> missArgHandler(MethodArgumentTypeMismatchException e) {
     log.error("参数错误:{}", e.getLocalizedMessage());
-    return Response.error("参数错误");
+    return R.error("参数错误");
   }
 
   @ExceptionHandler(value = NotLoginException.class)

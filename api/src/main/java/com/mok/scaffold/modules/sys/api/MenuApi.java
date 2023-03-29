@@ -1,7 +1,7 @@
 package com.mok.scaffold.modules.sys.api;
 
 import com.mok.scaffold.common.Constant;
-import com.mok.scaffold.common.Response;
+import com.mok.scaffold.common.R;
 import com.mok.scaffold.modules.sys.entity.Menu;
 import com.mok.scaffold.modules.sys.service.MenuService;
 import com.querydsl.core.BooleanBuilder;
@@ -22,34 +22,34 @@ public class MenuApi {
   private final MenuService menuService;
 
   @PostMapping
-  public Response<Menu> add(@RequestBody @Validated final Menu menu) {
-    return Response.success(menuService.add(menu));
+  public R<Menu> add(@RequestBody @Validated final Menu menu) {
+    return R.success(menuService.add(menu));
   }
 
   @GetMapping
-  public Response<Page<Menu>> search(
+  public R<Page<Menu>> search(
       @QuerydslPredicate(root = Menu.class) Predicate predicate, final Pageable pageable) {
     if (predicate == null) predicate = new BooleanBuilder();
     final Page<Menu> page = menuService.searchPage(predicate, pageable);
-    return Response.success(page);
+    return R.success(page);
   }
 
   @GetMapping("/{id}")
-  public Response<Menu> detail(@PathVariable final Long id) {
+  public R<Menu> detail(@PathVariable final Long id) {
     final Optional<Menu> Menu = menuService.get(id);
-    return Menu.map(Response::success).orElseGet(() -> Response.error("未找到信息"));
+    return Menu.map(R::success).orElseGet(() -> R.error("未找到信息"));
   }
 
   @PutMapping
-  public Response<Menu> update(@RequestBody @Validated final Menu menu) {
-    return Response.success(menuService.update(menu));
+  public R<Menu> update(@RequestBody @Validated final Menu menu) {
+    return R.success(menuService.update(menu));
   }
 
   @DeleteMapping("/{id}")
-  public Response<Boolean> delete(@PathVariable final Long id) {
+  public R<Boolean> delete(@PathVariable final Long id) {
     if (menuService.deleteById(id)) {
-      return Response.success(true);
+      return R.success(true);
     }
-    return Response.error("删除失败");
+    return R.error("删除失败");
   }
 }

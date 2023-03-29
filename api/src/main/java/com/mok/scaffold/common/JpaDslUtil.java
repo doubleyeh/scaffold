@@ -7,7 +7,7 @@ public final class JpaDslUtil {
    *
    * @param str 值
    */
-  public static final String addLikePercent(String str) {
+  public static String addLikePercent(String str) {
     return "%" + str + "%";
   }
 }
