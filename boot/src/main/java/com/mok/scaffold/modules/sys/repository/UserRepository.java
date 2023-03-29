@@ -1,0 +1,42 @@
+package com.mok.scaffold.modules.sys.repository;
+
+import com.mok.scaffold.common.JpaDslUtil;
+import com.mok.scaffold.common.repository.BaseRepository;
+import com.mok.scaffold.modules.sys.entity.QUser;
+import com.mok.scaffold.modules.sys.entity.User;
+import org.springframework.data.querydsl.binding.QuerydslBinderCustomizer;
+import org.springframework.data.querydsl.binding.QuerydslBindings;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface UserRepository
+    extends BaseRepository<User, Long>, QuerydslBinderCustomizer<QUser> {
+
+  @Override
+  default void customize(QuerydslBindings bindings, QUser user) {
+    bindings
+        .bind(user.userName)
+        .first(((path, value) -> user.userName.likeIgnoreCase(JpaDslUtil.addLikePercent(value))));
+    bindings
+        .bind(user.phone)
+        .first(((path, value) -> user.phone.likeIgnoreCase(JpaDslUtil.addLikePercent(value))));
+  }
+
+  /**
+   * 根据用户名查找 用户
+   *
+   * @param userName 用户
+   * @return 用户
+   */
+  Optional<User> findByUserNameEquals(String userName);
+
+  /**
+   * 根据手机号查找 用户
+   *
+   * @param phone 手机号
+   * @return 用户
+   */
+  Optional<User> findByPhoneEquals(String phone);
+}
