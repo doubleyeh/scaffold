@@ -11,14 +11,14 @@ export function useLoginApi() {
 	return {
 		signIn: (data: object) => {
 			return request({
-				url: '/scaffold/auth/login',
+				url: '/api/auth/login',
 				method: 'post',
 				data,
 			});
 		},
 		signOut: (data: object) => {
 			return request({
-				url: '/scaffold/auth/logout',
+				url: '/api/auth/logout',
 				method: 'post',
 				data,
 			});

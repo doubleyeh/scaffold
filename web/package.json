@@ -1,6 +1,6 @@
 {
 	"name": "vue-next-admin",
-	"version": "0.01",
+	"version": "0.0.1",
 	"description": "vue3 vite admin template",
 	"author": "mosg",
 	"license": "MIT",
@@ -64,22 +64,10 @@
 		"last 2 versions",
 		"not dead"
 	],
-	"bugs": {
-		"url": "https://gitee.com/lyt-top/vue-next-admin/issues"
-	},
 	"engines": {
 		"node": ">=16.0.0",
 		"npm": ">= 7.0.0"
 	},
-	"keywords": [
-		"vue",
-		"vue3",
-		"vuejs/vue-next",
-		"element-ui",
-		"element-plus",
-		"vue-next-admin",
-		"next-admin"
-	],
 	"repository": {
 		"type": "git",
 		"url": "https://gitee.com/lyt-top/vue-next-admin.git"

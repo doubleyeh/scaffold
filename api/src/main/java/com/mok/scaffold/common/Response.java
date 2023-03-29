@@ -1,51 +1,47 @@
 package com.mok.scaffold.common;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import lombok.experimental.Accessors;
+import org.springframework.http.HttpEntity;
 import org.springframework.lang.Nullable;
 
-import java.io.Serializable;
-
 @Data
+@EqualsAndHashCode(callSuper = true)
 @ToString
 @Accessors(chain = true)
-public class Response<T> implements Serializable {
+public class Response<T> extends HttpEntity<T> {
 
-    private final static String DEFAULT_SUCCESS_MSG = "success";
-    
-    private final int code;
+  private static final String DEFAULT_SUCCESS_MSG = "success";
 
-    private final String message;
+  private final boolean status;
 
-    @Nullable
-    private final T content;
+  private final String message;
 
-    private Response(int code, String message, @Nullable T content){
-        this.code = code;
-        this.message = message;
-        this.content = content;
-    }
+  private Response(final boolean status, final String message, @Nullable final T content) {
+    super(content, null);
+    this.status = status;
+    this.message = message;
+  }
 
-    public static <T> Response<T> success(String message, T data){
-        return new Response<>(200, message, data);
-    }
+  public static <T> Response<T> success(final String message, final T data) {
+    return new Response<>(true, message, data);
+  }
 
-    public static <T> Response<T> success(){
-        return new Response<>(200, DEFAULT_SUCCESS_MSG, null);
-    }
+  public static <T> Response<T> success() {
+    return new Response<>(true, DEFAULT_SUCCESS_MSG, null);
+  }
 
-    public static <T> Response<T> success(T data){
-        return success(DEFAULT_SUCCESS_MSG, data);
-    }
+  public static <T> Response<T> success(final T data) {
+    return success(DEFAULT_SUCCESS_MSG, data);
+  }
 
-    public static <T> Response<T> error(String message){
-        return error(400, message);
-    }
+  public static <T> Response<T> error(final String message) {
+    return error(false, message);
+  }
 
-    public static <T> Response<T> error(int code, String message){
-        return new Response<>(code, message, null);
-    }
-
-
+  public static <T> Response<T> error(final boolean status, final String message) {
+    return new Response<>(status, message, null);
+  }
 }

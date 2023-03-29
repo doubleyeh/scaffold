@@ -33,34 +33,34 @@ export function menuApi(){
 	return {
 		searchPage: (params?: object)=>{
 			return request({
-				url: '/scaffold/sys/menu',
+				url: '/api/sys/menu',
 				method: 'get',
 				params,
 			})
 		},
 		detail: (id: number)=>{
 			return request({
-				url:'/scaffold/sys/menu/'+id,
+				url:'/api/sys/menu/'+id,
 				method: 'get',
 			})
 		},
 		create: (data: object)=>{
 			return request({
-				url:'/scaffold/sys/menu',
+				url:'/api/sys/menu',
 				method:'post',
 				data,
 			})
 		},
 		update: (data: object)=>{
 			return request({
-				url:'/scaffold/sys/menu',
+				url:'/api/sys/menu',
 				method:'put',
 				data,
 			})
 		},
 		delete: (id: number) => {
 			return request({
-				url:'/scaffold/sys/menu/'+id,
+				url:'/api/sys/menu/'+id,
 				method:'delete',
 			})
 		}

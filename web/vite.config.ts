@@ -31,6 +31,12 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
 			open: JSON.parse(env.VITE_OPEN),
 			hmr: true,
 			proxy: {
+				'/api': {
+					target: 'http://localhost:8080',
+					ws: false,
+					changeOrigin: true,
+					// rewrite: (path) => path.replace(/^\/scaffold/, ''),
+				},
 				'/gitee': {
 					target: 'https://gitee.com',
 					ws: true,

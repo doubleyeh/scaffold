@@ -1,19 +1,18 @@
 package com.mok.scaffold.modules.sys.api;
 
 import com.mok.scaffold.common.Constant;
+import com.mok.scaffold.common.Response;
 import com.mok.scaffold.modules.sys.entity.Role;
 import com.mok.scaffold.modules.sys.service.RoleService;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
+import java.util.Optional;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.querydsl.binding.QuerydslPredicate;
-import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Optional;
 
 @AllArgsConstructor
 @RestController
@@ -23,34 +22,34 @@ public class RoleApi {
   private final RoleService roleService;
 
   @PostMapping
-  public ResponseEntity<Role> add(@RequestBody @Validated Role role) {
-    return ResponseEntity.ok(roleService.add(role));
+  public Response<Role> add(@RequestBody @Validated final Role role) {
+    return Response.success(roleService.add(role));
   }
 
   @GetMapping
-  public ResponseEntity<Page<Role>> search(
+  public Response<Page<Role>> search(
       @QuerydslPredicate(root = Role.class) Predicate predicate, final Pageable pageable) {
     if (predicate == null) predicate = new BooleanBuilder();
-    Page<Role> page = roleService.searchPage(predicate, pageable);
-    return ResponseEntity.ok(page);
+    final Page<Role> page = roleService.searchPage(predicate, pageable);
+    return Response.success(page);
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<Role> detail(@PathVariable Long id) {
-    Optional<Role> role = roleService.get(id);
-    return role.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.badRequest().build());
+  public Response<Role> detail(@PathVariable final Long id) {
+    final Optional<Role> role = roleService.get(id);
+    return role.map(Response::success).orElseGet(() -> Response.error("未找到信息"));
   }
 
   @PutMapping
-  public ResponseEntity<Role> update(@RequestBody @Validated Role role) {
-    return ResponseEntity.ok(roleService.update(role));
+  public Response<Role> update(@RequestBody @Validated final Role role) {
+    return Response.success(roleService.update(role));
   }
 
   @DeleteMapping("/{id}")
-  public ResponseEntity<Boolean> delete(@PathVariable Long id) {
+  public Response<Boolean> delete(@PathVariable final Long id) {
     if (roleService.deleteById(id)) {
-      return ResponseEntity.ok(true);
+      return Response.success(true);
     }
-    return ResponseEntity.badRequest().build();
+    return Response.error("删除失败");
   }
 }

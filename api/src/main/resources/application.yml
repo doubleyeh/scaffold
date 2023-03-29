@@ -8,7 +8,7 @@ spring:
     timeout-per-shutdown-phase: 30s
 server:
   servlet:
-    context-path: /scaffold
+    context-path: /api
 
 logging:
   config: classpath:logback-spring.xml
