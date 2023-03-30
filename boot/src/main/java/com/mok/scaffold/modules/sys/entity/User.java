@@ -25,23 +25,22 @@ public class User extends BaseEntity {
   protected static final String TABLE_NAME = "sys_user";
 
   @Column(length = 64)
-  @Length(max = 50, message = "{sys.user.username.length}")
-  @NotEmpty(message = "{sys.user.username.empty}")
+  @Length(max = 50, message = "用户名最长50字符")
+  @NotEmpty(message = "用户名不允许为空")
   private String userName;
 
   @Column(length = 64)
-  @Length(max = 64, message = "{sys.user.password.length}")
-  @NotEmpty(message = "{sys.user.password.empty}")
+  @NotEmpty(message = "密码不允许为空")
   private String password;
 
   @Column(length = 20)
-  @Length(max = 20, message = "{sys.user.nickName.length}")
-  @NotEmpty(message = "{sys.user.nickName.empty}")
+  @Length(max = 20, message = "昵称最长20字符")
+  @NotEmpty(message = "昵称不允许为空")
   private String nickName;
 
   @Column(length = 20)
-  @Length(max = 64, message = "{sys.user.phone.length}")
-  @NotEmpty(message = "{sys.user.phone.empty}")
+  @Length(max = 11, message = "手机号最长11字符")
+  @NotEmpty(message = "手机号不允许为空")
   private String phone;
 
   @Column(length = 64)

@@ -24,8 +24,8 @@ public class Role extends BaseEntity {
   protected static final String TABLE_NAME = "sys_role";
 
   @Column(length = 50)
-  @Length(max = 50, message = "{sys.role.max.length}")
-  @NotBlank(message = "{sys.role.not_empty}")
+  @Length(max = 50, message = "角色名称最长50字符")
+  @NotBlank(message = "角色名称不允许为空")
   private String roleName;
 
   /** 禁用 启用 */

@@ -79,6 +79,7 @@ import { Session } from '/@/utils/storage';
 import { formatAxis } from '/@/utils/formatTime';
 import { NextLoading } from '/@/utils/loading';
 import { useLoginApi } from '/@/api/login/index';
+import {Md5} from 'ts-md5/dist/md5';
 
 // 定义变量内容
 const { t } = useI18n();
@@ -105,13 +106,13 @@ const onSignIn = async () => {
   state.loading.signIn = true;
 
   const postData = Object.assign({}, state.ruleForm);
+  postData.password = Md5.hashStr(postData.password);
   useLoginApi()
     .signIn(postData)
     .then(async (res: any) => {
-      console.log(res);
-      if (res.status) {
+      if (res.code == 0) {
         Cookies.set('userName', state.ruleForm.username);
-        Session.set('token', res.body);
+        Session.set('token', res.body.tokenValue);
         const isNoPower = await initBackEndControlRoutes();
         // 执行完 initBackEndControlRoutes，再执行 signInSuccess
         signInSuccess(isNoPower);
@@ -120,8 +121,9 @@ const onSignIn = async () => {
       }
       state.loading.signIn = false;
     })
-    .catch(() => {
+    .catch((res:any) => {
       state.loading.signIn = false;
+      ElMessage.error(res.message ? res.message : '登录失败');
     });
 };
 // 登录成功后的跳转
