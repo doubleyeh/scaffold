@@ -1,7 +1,12 @@
 api/target/
 api/.idea/
 api/logs/
+api/*.iml
 
+boot/target/
+boot/.idea/
+boot/logs/
+boot/*.iml
 
 
 ### frontend ###
