@@ -95,7 +95,7 @@ export default {
 		dropdown2: 'Personal Center',
 		dropdown3: '404',
 		dropdown4: '401',
-		dropdown5: 'Log out',
+		logout: 'Log out',
 		dropdown6: 'Code warehouse',
 		searchPlaceholder: 'Menu search: support Chinese, routing path',
 		newTitle: 'notice',

@@ -1,4 +1,4 @@
-package com.mok.scaffold.common;
+package com.mok.scaffold.common.utils;
 
 public final class JpaDslUtil {
 

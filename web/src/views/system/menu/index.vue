@@ -1,14 +1,14 @@
 <template>
 	<div class="system-menu-container layout-pd">
 		<el-card shadow="hover">
-			<div class="system-menu-search mb15">
-				<el-input size="default" placeholder="请输入菜单名称" style="max-width: 180px"> </el-input>
-				<el-button size="default" type="primary" class="ml10" @click="getTableData">
+			<div class="system-menu-search mb15 flex justify-end">
+				<!-- <el-input size="default" placeholder="请输入菜单名称" style="max-width: 180px"> </el-input> -->
+				<!-- <el-button size="default" type="primary" class="ml10" @click="getTableData">
 					<el-icon>
 						<ele-Search />
 					</el-icon>
 					查询
-				</el-button>
+				</el-button> -->
 				<el-button size="default" type="success" class="ml10" @click="onOpenAddMenu">
 					<el-icon>
 						<ele-FolderAdd />
@@ -25,29 +25,24 @@
 			>
 				<el-table-column label="菜单名称" show-overflow-tooltip>
 					<template #default="scope">
-						<SvgIcon :name="scope.row.meta.icon" />
-						<span class="ml10">{{ $t(scope.row.meta.title) }}</span>
+						<SvgIcon :name="scope.row.icon" />
+						<span class="ml10">{{ $t(scope.row.name) }}</span>
 					</template>
 				</el-table-column>
-				<el-table-column prop="path" label="路由路径" show-overflow-tooltip></el-table-column>
+				<el-table-column prop="routerPath" label="路由路径" show-overflow-tooltip></el-table-column>
 				<el-table-column label="组件路径" show-overflow-tooltip>
 					<template #default="scope">
 						<span>{{ scope.row.component }}</span>
 					</template>
 				</el-table-column>
-				<el-table-column label="权限标识" show-overflow-tooltip>
-					<template #default="scope">
-						<span>{{ scope.row.meta.roles }}</span>
-					</template>
-				</el-table-column>
 				<el-table-column label="排序" show-overflow-tooltip width="80">
 					<template #default="scope">
-						{{ scope.$index }}
+						{{ scope.row.sort }}
 					</template>
 				</el-table-column>
 				<el-table-column label="类型" show-overflow-tooltip width="80">
 					<template #default="scope">
-						<el-tag type="success" size="small">{{ scope.row.xx }}菜单</el-tag>
+						<el-tag type="success" size="small">{{ scope.row.type == 2 ? '按钮': '菜单' }}</el-tag>
 					</template>
 				</el-table-column>
 				<el-table-column label="操作" show-overflow-tooltip width="140">
@@ -83,10 +78,6 @@ const state = reactive({
 // 获取路由数据，真实请从接口获取
 const getTableData = () => {
 	state.tableData.loading = true;
-	// state.tableData.data = routesList.value;
-	// setTimeout(() => {
-	// 	state.tableData.loading = false;
-	// }, 500);
 
 	let params = {}
 	menuApi().searchPage(params).then((res: any)=>{
@@ -112,7 +103,6 @@ const onTabelRowDel = (row: RouteRecordRaw) => {
 		.then(() => {
 			ElMessage.success('删除成功');
 			getTableData();
-			//await setBackEndControlRefreshRoutes() // 刷新菜单，未进行后端接口测试
 		})
 		.catch(() => {});
 };

@@ -44,19 +44,24 @@ service.interceptors.response.use(
 					.then(() => {})
 					.catch(() => {});
 			}else if(res.code >= 400){
+				ElMessage.error(res.message ? res.message : '操作失败');
 				return Promise.reject(res);
 			}
-			return Promise.reject(service.interceptors.response);
+			return res;
+			// return Promise.reject(service.interceptors.response);
 		} else {
 			return res;
 		}
 	},
 	(error) => {
+		console.log(error);
 		// 对响应错误做点什么
 		if (error.message.indexOf('timeout') != -1) {
 			ElMessage.error('网络超时');
 		} else if (error.message == 'Network Error') {
 			ElMessage.error('网络连接错误');
+		} else if(error.status== 401){
+
 		} else {
 			if (error.response.data) ElMessage.error(error.response.statusText);
 			else ElMessage.error('接口路径找不到');

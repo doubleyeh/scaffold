@@ -121,9 +121,8 @@ const onSignIn = async () => {
       }
       state.loading.signIn = false;
     })
-    .catch((res:any) => {
+    .catch(() => {
       state.loading.signIn = false;
-      ElMessage.error(res.message ? res.message : '登录失败');
     });
 };
 // 登录成功后的跳转

@@ -28,7 +28,7 @@ public class Menu extends BaseEntity {
   @Column(nullable = false)
   private Long parentId = 0L;
 
-  /** 类型： 0菜单，1按钮 */
+  /** 类型： 1菜单，2按钮 */
   @Column(length = 2)
   private Integer type = 0;
 

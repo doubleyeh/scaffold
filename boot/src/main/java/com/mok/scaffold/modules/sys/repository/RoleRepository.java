@@ -1,7 +1,7 @@
 package com.mok.scaffold.modules.sys.repository;
 
-import com.mok.scaffold.common.JpaDslUtil;
 import com.mok.scaffold.common.repository.BaseRepository;
+import com.mok.scaffold.common.utils.JpaDslUtil;
 import com.mok.scaffold.modules.sys.entity.QRole;
 import com.mok.scaffold.modules.sys.entity.Role;
 import org.springframework.data.querydsl.binding.QuerydslBinderCustomizer;

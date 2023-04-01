@@ -95,7 +95,7 @@ export default {
 		dropdown2: '個人中心',
 		dropdown3: '404',
 		dropdown4: '401',
-		dropdown5: '登出',
+		logout: '登出',
 		dropdown6: '程式碼倉庫',
 		searchPlaceholder: '選單蒐索：支援中文、路由路徑',
 		newTitle: '通知',
