@@ -5,15 +5,13 @@
 				<el-row :gutter="35">
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						<el-form-item label="上级菜单">
-							<el-cascader
-								:options="state.menuList"
-								:props="{ checkStrictly: true, value: 'id', label: 'name', disabled: 'disabled'}"
-								placeholder="请选择上级菜单"
-								clearable
-								class="w100"
+							<el-tree-select
 								v-model="state.ruleForm.parentId"
-							>
-							</el-cascader>
+								:data="state.menuList"
+								:props="{ checkStrictly: true, value: 'id', label: 'name' }"
+								check-strictly
+								:render-after-expand="false"
+							/>
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
