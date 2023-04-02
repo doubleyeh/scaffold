@@ -61,4 +61,11 @@ public class GlobalExceptionHandler {
     log.error("未登录:{}", e.getLocalizedMessage());
     return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
   }
+
+  @ExceptionHandler(value = Exception.class)
+  @ResponseBody
+  public R<String> missArgHandler(Exception e) {
+    log.error("服务器错误:", e);
+    return R.error("服务器错误");
+  }
 }

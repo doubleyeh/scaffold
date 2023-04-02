@@ -3,7 +3,7 @@ package com.mok.scaffold.modules.sys.api;
 import com.mok.scaffold.common.Constant;
 import com.mok.scaffold.common.R;
 import com.mok.scaffold.common.utils.RouterUtil;
-import com.mok.scaffold.modules.sys.convert.MenuMapper;
+import com.mok.scaffold.modules.sys.convert.MenuConvert;
 import com.mok.scaffold.modules.sys.entity.Menu;
 import com.mok.scaffold.modules.sys.service.MenuService;
 import com.mok.scaffold.modules.sys.vo.MenuVo;
@@ -29,7 +29,7 @@ public class MenuApi {
 
   private final MenuService menuService;
 
-  private final MenuMapper menuMapper;
+  private final MenuConvert menuConvert;
 
   @PostMapping
   public R<Menu> add(@RequestBody @Validated final Menu menu) {
@@ -42,7 +42,7 @@ public class MenuApi {
     if (predicate == null) predicate = new BooleanBuilder();
     final Page<Menu> page = menuService.searchPage(predicate, pageable);
     List<Menu> list = page.getContent();
-    List<MenuVo> voList = menuMapper.toVoList(list);
+    List<MenuVo> voList = menuConvert.toVoList(list);
     return R.success(CollectionUtils.isEmpty(voList) ? Collections.emptyList() : RouterUtil.transToTree(voList));
   }
 

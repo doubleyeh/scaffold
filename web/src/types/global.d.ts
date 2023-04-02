@@ -110,3 +110,6 @@ declare interface TableType<T = any> {
 		[key: string]: T;
 	};
 }
+
+// ts-md5
+declare module 'ts-md5/dist/md5';

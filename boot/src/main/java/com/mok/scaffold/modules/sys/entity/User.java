@@ -24,6 +24,9 @@ public class User extends BaseEntity {
   public static final String CACHE_NAME = "user";
   protected static final String TABLE_NAME = "sys_user";
 
+  @Column
+  private Long deptId;
+
   @Column(length = 64)
   @Length(max = 50, message = "用户名最长50字符")
   @NotEmpty(message = "用户名不允许为空")

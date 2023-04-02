@@ -6,17 +6,13 @@
 					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
 						<el-form-item label="上级菜单">
 							<el-cascader
-								:options="state.menuData"
-								:props="{ checkStrictly: true, value: 'path', label: 'name' }"
+								:options="state.menuList"
+								:props="{ checkStrictly: true, value: 'id', label: 'name', disabled: 'disabled'}"
 								placeholder="请选择上级菜单"
 								clearable
 								class="w100"
 								v-model="state.ruleForm.parentId"
 							>
-								<template #default="{ node, data }">
-									<span>{{ data.title }}</span>
-									<span v-if="!node.isLeaf"> ({{ data.children.length }}) </span>
-								</template>
 							</el-cascader>
 						</el-form-item>
 					</el-col>
@@ -36,7 +32,7 @@
 					<template v-if="state.ruleForm.type === 1">
 						<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 							<el-form-item label="路由名称">
-								<el-input v-model="state.ruleForm.name" placeholder="路由中的 name 值" clearable></el-input>
+								<el-input v-model="state.ruleForm.routerName" placeholder="路由中的 name 值" clearable></el-input>
 							</el-form-item>
 						</el-col>
 						<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
@@ -132,9 +128,6 @@
 
 <script setup lang="ts" name="systemMenuDialog">
 import { defineAsyncComponent, reactive, onMounted, ref, nextTick } from 'vue';
-import { storeToRefs } from 'pinia';
-import { useRoutesList } from '/@/stores/routesList';
-import { i18n } from '/@/i18n/index';
 import { menuApi } from '/@/api/menu/index';
 import { ElMessage } from 'element-plus';
 
@@ -146,11 +139,10 @@ const IconSelector = defineAsyncComponent(() => import('/@/components/iconSelect
 
 // 定义变量内容
 const menuDialogFormRef = ref();
-const stores = useRoutesList();
-const { routesList } = storeToRefs(stores);
 const state = reactive({
 	// 参数请参考 `/src/router/route.ts` 中的 `dynamicRoutes` 路由菜单格式
 	ruleForm: {
+		id:0,
 		parentId: 0, // 上级菜单
 		type: 1, // 菜单类型
 		routerName: '', // 路由名称 系统唯一 如menu
@@ -167,7 +159,7 @@ const state = reactive({
 		link: '', // 外链/内嵌时链接地址（http:xxx.com），开启外链条件，`1、link: 链接地址不为空`
 		isEmbedded: false, // 是否内嵌，开启条件，`1、isEmbedded:true 2、link：链接地址不为空`
 	},
-	menuData: [] as RouteItems, // 上级菜单数据
+	menuList: [] as any[], // 上级菜单数据
 	dialog: {
 		isShowDialog: false,
 		type: '',
@@ -176,15 +168,22 @@ const state = reactive({
 	},
 });
 
-// 获取 pinia 中的路由
-const getMenuData = (routes: RouteItems) => {
-	const arr: RouteItems = [];
-	routes.map((val: RouteItem) => {
-		val['title'] = i18n.global.t(val.meta?.title as string);
-		arr.push({ ...val });
-		if (val.children) getMenuData(val.children);
+// 
+const getMenuData = () => {
+	let params = {}
+	menuApi().searchPage(params).then((res: any)=>{
+		state.menuList = [{
+			id: 0,
+			name:'顶级菜单',
+			children: res.body
+		}];
+	}).catch(()=>{
+		state.menuList = [{
+			id: 0,
+			name:'顶级菜单',
+			children: [],
+		}];
 	});
-	return arr;
 };
 // 打开弹窗
 const openDialog = (type: string, row?: any) => {
@@ -199,6 +198,7 @@ const openDialog = (type: string, row?: any) => {
 				state.dialog.title = '修改菜单';
 				state.dialog.submitTxt = '修 改';
 				state.dialog.isShowDialog = true;
+				addDisabled(state.menuList);
 			}
 		})
 		
@@ -228,19 +228,37 @@ const onCancel = () => {
 };
 // 提交
 const onSubmit = () => {
-	closeDialog(); // 关闭弹窗
 	if (state.dialog.type === 'add') {
-
+		menuApi().create(state.ruleForm).then(()=>{
+			ElMessage.success('新增成功');
+			emit('refresh');
+			closeDialog(); // 关闭弹窗
+		})
 	}else{
 		menuApi().update(state.ruleForm).then(()=>{
 			ElMessage.success('更新成功');
 			emit('refresh');
+			closeDialog(); // 关闭弹窗
 		})
 	}
 };
+
+const addDisabled = (list: any[]) => {
+  for(let e of list){
+	if(e.id == state.ruleForm.id){
+		e.disabled = true;
+	}else{
+		e.disabled = false;
+	}
+	if(e.children && e.children.length > 0){
+		addDisabled(e.children);
+	}
+  }
+}
+
 // 页面加载时
 onMounted(() => {
-	state.menuData = getMenuData(routesList.value);
+	getMenuData();
 });
 
 // 暴露变量

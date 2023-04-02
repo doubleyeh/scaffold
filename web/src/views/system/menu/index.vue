@@ -21,6 +21,7 @@
 				v-loading="state.tableData.loading"
 				style="width: 100%"
 				row-key="path"
+				:default-expand-all="true"
 				:tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
 			>
 				<el-table-column label="菜单名称" show-overflow-tooltip>

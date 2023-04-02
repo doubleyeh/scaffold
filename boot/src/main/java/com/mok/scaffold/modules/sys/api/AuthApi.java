@@ -3,7 +3,7 @@ package com.mok.scaffold.modules.sys.api;
 import cn.dev33.satoken.secure.BCrypt;
 import cn.dev33.satoken.stp.StpUtil;
 import com.mok.scaffold.common.R;
-import com.mok.scaffold.modules.sys.convert.UserMapper;
+import com.mok.scaffold.modules.sys.convert.UserConvert;
 import com.mok.scaffold.modules.sys.dto.LoginUserDto;
 import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.service.UserService;
@@ -23,7 +23,7 @@ public class AuthApi {
 
   private final UserService userService;
 
-  private final UserMapper userMapper;
+  private final UserConvert userConvert;
 
   @PostMapping("/login")
   @ResponseStatus(code = HttpStatus.OK)
@@ -51,7 +51,7 @@ public class AuthApi {
     StpUtil.checkLogin();
     final String userName = StpUtil.getLoginIdAsString();
     final Optional<User> user = userService.findByUserName(userName);
-    return user.map(value -> R.success(userMapper.toInfoVo(value)))
+    return user.map(value -> R.success(userConvert.toInfoVo(value)))
         .orElseGet(() -> R.error("未找到用户信息"));
   }
 

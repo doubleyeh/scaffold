@@ -106,21 +106,16 @@ declare interface SysUserState {
 }
 
 declare type DeptTreeType = {
-	deptName: string;
+	name: string;
 	createTime: string;
-	status: boolean;
+	state: number;
 	sort: number;
-	describe: string;
-	id: number | string;
+	id: number;
 	children?: DeptTreeType[];
 };
 
 // dept
 declare interface RowDeptType extends DeptTreeType {
-	deptLevel: string[];
-	person: string;
-	phone: string;
-	email: string;
 }
 
 interface SysDeptTableType extends TableType {

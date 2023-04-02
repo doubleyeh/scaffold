@@ -5,6 +5,6 @@ import com.mok.scaffold.modules.sys.vo.UserInfoVo;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
-public interface UserMapper {
+public interface UserConvert {
   UserInfoVo toInfoVo(User user);
 }

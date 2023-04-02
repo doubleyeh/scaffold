@@ -1,7 +1,7 @@
 package com.mok.scaffold.modules.sys.service;
 
 import com.mok.scaffold.common.service.CurdServiceImpl;
-import com.mok.scaffold.modules.sys.convert.MenuMapper;
+import com.mok.scaffold.modules.sys.convert.MenuConvert;
 import com.mok.scaffold.modules.sys.entity.Menu;
 import com.mok.scaffold.modules.sys.repository.MenuRepository;
 import com.mok.scaffold.modules.sys.vo.MenuVo;
@@ -18,7 +18,7 @@ public class MenuServiceImpl extends CurdServiceImpl<Menu, Long, MenuRepository>
 
   private final MenuRepository repository;
 
-  private final MenuMapper menuMapper;
+  private final MenuConvert menuConvert;
 
 
   @Override
@@ -30,6 +30,6 @@ public class MenuServiceImpl extends CurdServiceImpl<Menu, Long, MenuRepository>
   @Override
   public List<MenuVo> findUserMenuList(List<Long> roleIdList) {
     List<Menu> list = this.findNotHideList();
-    return menuMapper.toVoList(list);
+    return menuConvert.toVoList(list);
   }
 }
