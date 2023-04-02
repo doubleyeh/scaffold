@@ -95,15 +95,19 @@ const onOpenEditMenu = (type: string, row: RouteRecordRaw) => {
 	menuDialogRef.value.openDialog(type, row);
 };
 // 删除当前行
-const onTabelRowDel = (row: RouteRecordRaw) => {
-	ElMessageBox.confirm(`此操作将永久删除路由：${row.path}, 是否继续?`, '提示', {
+const onTabelRowDel = (row: any) => {
+	ElMessageBox.confirm(`此操作将永久删除路由：${row.name}, 是否继续?`, '提示', {
 		confirmButtonText: '删除',
 		cancelButtonText: '取消',
 		type: 'warning',
 	})
 		.then(() => {
-			ElMessage.success('删除成功');
-			getTableData();
+			menuApi().delete(row.id).then((res:any)=>{
+				if(res.code == 0){
+					ElMessage.success('删除成功');
+					getTableData();
+				}
+			})
 		})
 		.catch(() => {});
 };
