@@ -1,15 +1,18 @@
 package com.mok.scaffold.modules.sys.entity;
 
-import com.mok.scaffold.common.Constant;
-import com.mok.scaffold.common.entity.BaseEntity;
-import lombok.*;
-import lombok.experimental.Accessors;
-import org.hibernate.annotations.Where;
-import org.hibernate.validator.constraints.Length;
+import java.util.List;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotEmpty;
-import java.util.List;
+
+import org.hibernate.annotations.Where;
+import org.hibernate.validator.constraints.Length;
+
+import com.mok.scaffold.common.Constant;
+import com.mok.scaffold.common.entity.BaseEntity;
+
+import lombok.*;
+import lombok.experimental.Accessors;
 
 @Data
 @Accessors(chain = true)
@@ -21,47 +24,45 @@ import java.util.List;
 @Where(clause = Constant.JPA_WHERE_CLAUSE)
 @Entity
 public class User extends BaseEntity {
-  public static final String CACHE_NAME = "user";
-  protected static final String TABLE_NAME = "sys_user";
+    public static final String CACHE_NAME = "user";
+    protected static final String TABLE_NAME = "sys_user";
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "dept_id")
-  private Dept dept;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "dept_id")
+    private Dept dept;
 
-  @Column(length = 64)
-  @Length(max = 50, message = "用户名最长50字符")
-  @NotEmpty(message = "用户名不允许为空")
-  private String userName;
+    @Column(length = 64)
+    @Length(max = 50, message = "用户名最长50字符")
+    @NotEmpty(message = "用户名不允许为空")
+    private String userName;
 
-  @Column(length = 64)
-  @NotEmpty(message = "密码不允许为空")
-  private String password;
+    @Column(length = 64)
+    @NotEmpty(message = "密码不允许为空")
+    private String password;
 
-  @Column(length = 20)
-  @Length(max = 20, message = "昵称最长20字符")
-  @NotEmpty(message = "昵称不允许为空")
-  private String nickName;
+    @Column(length = 20)
+    @Length(max = 20, message = "昵称最长20字符")
+    @NotEmpty(message = "昵称不允许为空")
+    private String nickName;
 
-  @Column(length = 20)
-  @Length(max = 11, message = "手机号最长11字符")
-  @NotEmpty(message = "手机号不允许为空")
-  private String phone;
+    @Column(length = 20)
+    @Length(max = 11, message = "手机号最长11字符")
+    @NotEmpty(message = "手机号不允许为空")
+    private String phone;
 
-  @Column(length = 64)
-  private String openId;
+    @Column(length = 64)
+    private String openId;
 
-  /** 性别：0 女， 1男 */
-  @Column(length = 1)
-  private Integer gender;
+    /** 性别：0 女， 1男 */
+    @Column(length = 1)
+    private Integer gender;
 
-  /** 状态：0 禁用, 1正常 */
-  @Column(length = 1, nullable = false)
-  private Integer state = 1;
+    /** 状态：0 禁用, 1正常 */
+    @Column(length = 1, nullable = false)
+    private Integer state = 1;
 
-  @ManyToMany(fetch = FetchType.EAGER)
-  @JoinTable(
-      name = "sys_user_role",
-      joinColumns = {@JoinColumn(name = "user_id")},
-      inverseJoinColumns = {@JoinColumn(name = "role_id")})
-  private List<Role> roles;
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(name = "sys_user_role", joinColumns = {@JoinColumn(name = "user_id")},
+        inverseJoinColumns = {@JoinColumn(name = "role_id")})
+    private List<Role> roles;
 }

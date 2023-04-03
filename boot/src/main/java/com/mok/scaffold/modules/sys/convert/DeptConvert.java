@@ -1,11 +1,12 @@
 package com.mok.scaffold.modules.sys.convert;
 
-import com.mok.scaffold.modules.sys.entity.Dept;
-import com.mok.scaffold.modules.sys.vo.DeptVo;
+import java.util.List;
+
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 
-import java.util.List;
+import com.mok.scaffold.modules.sys.entity.Dept;
+import com.mok.scaffold.modules.sys.vo.DeptVo;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface DeptConvert {

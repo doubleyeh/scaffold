@@ -1,10 +1,11 @@
 package com.mok.scaffold.modules.sys.vo;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import lombok.Data;
-
 import java.io.Serializable;
 import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import lombok.Data;
 
 /**
  * 用户菜单
@@ -33,7 +34,7 @@ public class Router implements Serializable {
     private List<Router> children;
 
     @Data
-    public static class RouterMeta implements Serializable{
+    public static class RouterMeta implements Serializable {
         /**
          * 显示名称
          */
@@ -49,6 +50,6 @@ public class Router implements Serializable {
 
         private Boolean isFrame;
 
-        private String icon="iconfont icon-caidan";
+        private String icon = "iconfont icon-caidan";
     }
 }

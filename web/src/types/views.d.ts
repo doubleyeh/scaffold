@@ -83,17 +83,15 @@ declare type TreeType = {
 
 // user
 declare type RowUserType<T = any> = {
+	id: number;
 	userName: string;
-	userNickname: string;
+	nickName: string;
 	roleSign: string;
-	department: string[];
+	dept: RowDeptType;
 	phone: string;
-	email: string;
-	sex: string;
+	gender: string;
 	password: string;
-	overdueTime: T;
-	status: boolean;
-	describe: string;
+	state: number;
 	createTime: T;
 };
 

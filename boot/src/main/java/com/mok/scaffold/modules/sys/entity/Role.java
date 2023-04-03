@@ -1,15 +1,18 @@
 package com.mok.scaffold.modules.sys.entity;
 
-import com.mok.scaffold.common.Constant;
-import com.mok.scaffold.common.entity.BaseEntity;
-import lombok.*;
-import lombok.experimental.Accessors;
-import org.hibernate.annotations.Where;
-import org.hibernate.validator.constraints.Length;
+import java.util.List;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotBlank;
-import java.util.List;
+
+import org.hibernate.annotations.Where;
+import org.hibernate.validator.constraints.Length;
+
+import com.mok.scaffold.common.Constant;
+import com.mok.scaffold.common.entity.BaseEntity;
+
+import lombok.*;
+import lombok.experimental.Accessors;
 
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
@@ -21,20 +24,18 @@ import java.util.List;
 @Where(clause = Constant.JPA_WHERE_CLAUSE)
 @Entity
 public class Role extends BaseEntity {
-  protected static final String TABLE_NAME = "sys_role";
+    protected static final String TABLE_NAME = "sys_role";
 
-  @Column(length = 50)
-  @Length(max = 50, message = "角色名称最长50字符")
-  @NotBlank(message = "角色名称不允许为空")
-  private String roleName;
+    @Column(length = 50)
+    @Length(max = 50, message = "角色名称最长50字符")
+    @NotBlank(message = "角色名称不允许为空")
+    private String roleName;
 
-  /** 禁用 启用 */
-  private Boolean disabled;
+    /** 禁用 启用 */
+    private Boolean disabled;
 
-  @ManyToMany(fetch = FetchType.LAZY)
-  @JoinTable(
-      name = "sys_role_menu",
-      joinColumns = {@JoinColumn(name = "role_id")},
-      inverseJoinColumns = {@JoinColumn(name = "menu_id")})
-  private List<Menu> authorities;
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(name = "sys_role_menu", joinColumns = {@JoinColumn(name = "role_id")},
+        inverseJoinColumns = {@JoinColumn(name = "menu_id")})
+    private List<Menu> authorities;
 }

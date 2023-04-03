@@ -10,7 +10,13 @@
 								:data="state.menuList"
 								:props="{ checkStrictly: true, value: 'id', label: 'name' }"
 								check-strictly
+								value-key="id"
+								node-key="id"
+								default-expand-all
 								:render-after-expand="false"
+								highlight-current
+								:default-checked-keys="state.treeDefaultKeys"
+								:default-expanded-keys="state.treeDefaultKeys"
 							/>
 						</el-form-item>
 					</el-col>
@@ -158,6 +164,7 @@ const state = reactive({
 		isEmbedded: false, // 是否内嵌，开启条件，`1、isEmbedded:true 2、link：链接地址不为空`
 	},
 	menuList: [] as any[], // 上级菜单数据
+	treeDefaultKeys: [] as any[],
 	dialog: {
 		isShowDialog: false,
 		type: '',
@@ -197,6 +204,10 @@ const openDialog = (type: string, row?: any) => {
 				state.dialog.submitTxt = '修 改';
 				state.dialog.isShowDialog = true;
 				addDisabled(state.menuList);
+
+				let arr: number[] = [];
+				findAllParent(menu.parentId, state.menuList, arr)
+				state.treeDefaultKeys = arr;
 			}
 		})
 		
@@ -224,6 +235,32 @@ const onSelectIframeChange = () => {
 const onCancel = () => {
 	closeDialog();
 };
+
+// 查找树形的完整keys
+const findAllParent = (parentId: number, menuList: any[], result: number[]) => {
+	if(menuList.length === 0){
+		return;
+	}
+	// 遍历存放树的数组
+    for (let item of menuList) {
+		let id = parseInt(item.id);
+      // 遍历的数组元素存入path参数数组中
+      result.push(id);
+      // 如果目的节点的id值等于当前遍历元素的节点id值
+      if (id === parentId) {
+		result.push(parentId);
+        return;
+      }
+
+      // 当前元素的children是数组
+      const children = Array.isArray(item.children) ? item.children : [];
+      // 递归遍历子数组内容
+      findAllParent(parentId, children, result);
+      // 利用回溯思想，当没有在当前叶树找到目的节点，依次删除存入到的path数组路径
+      result.pop();
+    }
+}
+
 // 提交
 const onSubmit = () => {
 	if (state.dialog.type === 'add') {
@@ -255,8 +292,8 @@ const addDisabled = (list: any[]) => {
 }
 
 // 页面加载时
-onMounted(() => {
-	getMenuData();
+onMounted(async () => {
+	await getMenuData();
 });
 
 // 暴露变量

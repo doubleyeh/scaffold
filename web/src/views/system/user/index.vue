@@ -1,7 +1,7 @@
 <template>
 	<div class="system-user-container layout-padding">
 		<el-card shadow="hover" class="layout-padding-auto">
-			<div class="system-user-search mb15">
+			<div class="system-user-search mb15 flex justify-right">
 				<el-input size="default" placeholder="请输入用户名称" style="max-width: 180px"> </el-input>
 				<el-button size="default" type="primary" class="ml10" @click="getTableData()">
 					<el-icon>
@@ -19,17 +19,17 @@
 			<el-table :data="state.tableData.data" v-loading="state.tableData.loading" style="width: 100%">
 				<el-table-column type="index" label="序号" width="60" />
 				<el-table-column prop="userName" label="账户名称" show-overflow-tooltip></el-table-column>
-				<el-table-column prop="nickname" label="用户昵称" show-overflow-tooltip></el-table-column>
+				<el-table-column prop="nickName" label="用户昵称" show-overflow-tooltip></el-table-column>
 				<!-- <el-table-column prop="roleSign" label="关联角色" show-overflow-tooltip></el-table-column> -->
 				<el-table-column prop="deptName" label="部门" show-overflow-tooltip>
 					<template #default="scope">
-						{{ scope.dept.name }}
+						{{ scope.row.dept?.name }}
 					</template>
 				</el-table-column>
 				<el-table-column prop="phone" label="手机号" show-overflow-tooltip></el-table-column>
 				<el-table-column prop="state" label="用户状态" show-overflow-tooltip>
 					<template #default="scope">
-						<el-tag type="success" v-if="scope.row.status==1">启用</el-tag>
+						<el-tag type="success" v-if="scope.row.state==1">启用</el-tag>
 						<el-tag type="info" v-else>禁用</el-tag>
 					</template>
 				</el-table-column>
@@ -88,9 +88,11 @@ const getTableData = () => {
 	state.tableData.loading = true;
 	userApi().searchPage({}).then((res:any)=>{
 		if(res.code == 0){
-			state.tableData.data = res.body;
+			state.tableData.data = res.body.content;
 			state.tableData.loading = false;
 		}
+	}).catch(()=>{
+		state.tableData.loading = false;
 	});
 };
 // 打开新增用户弹窗

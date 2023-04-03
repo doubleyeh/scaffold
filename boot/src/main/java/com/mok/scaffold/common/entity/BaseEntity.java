@@ -1,5 +1,18 @@
 package com.mok.scaffold.common.entity;
 
+import java.time.LocalDateTime;
+
+import javax.persistence.Column;
+import javax.persistence.EntityListeners;
+import javax.persistence.MappedSuperclass;
+
+import org.springframework.data.annotation.CreatedBy;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedBy;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import org.springframework.format.annotation.DateTimeFormat;
+
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -8,21 +21,11 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import com.mok.scaffold.common.Constant;
+
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import org.springframework.data.annotation.CreatedBy;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedBy;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-import org.springframework.format.annotation.DateTimeFormat;
-
-import javax.persistence.Column;
-import javax.persistence.EntityListeners;
-import javax.persistence.MappedSuperclass;
-import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -33,29 +36,29 @@ import java.time.LocalDateTime;
 @JsonIgnoreProperties(value = {"hibernateLazyInitializer", "handler"})
 public abstract class BaseEntity extends AbstractBaseEntity {
 
-  @CreatedBy
-  @Column(length = 64)
-  private String createdBy = "";
+    @CreatedBy
+    @Column(length = 64)
+    private String createdBy = "";
 
-  @LastModifiedBy
-  @Column(length = 64)
-  private String updatedBy = "";
+    @LastModifiedBy
+    @Column(length = 64)
+    private String updatedBy = "";
 
-  @CreatedDate
-  @JsonDeserialize(using = LocalDateTimeDeserializer.class)
-  @JsonSerialize(using = LocalDateTimeSerializer.class)
-  @DateTimeFormat(pattern = Constant.FMT_YMD_HMS)
-  @JsonFormat(pattern = Constant.FMT_YMD_HMS)
-  private LocalDateTime createdTime;
+    @CreatedDate
+    @JsonDeserialize(using = LocalDateTimeDeserializer.class)
+    @JsonSerialize(using = LocalDateTimeSerializer.class)
+    @DateTimeFormat(pattern = Constant.FMT_YMD_HMS)
+    @JsonFormat(pattern = Constant.FMT_YMD_HMS)
+    private LocalDateTime createdTime;
 
-  @LastModifiedDate
-  @JsonDeserialize(using = LocalDateTimeDeserializer.class)
-  @JsonSerialize(using = LocalDateTimeSerializer.class)
-  @DateTimeFormat(pattern = Constant.FMT_YMD_HMS)
-  @JsonFormat(pattern = Constant.FMT_YMD_HMS)
-  private LocalDateTime updatedTime;
+    @LastModifiedDate
+    @JsonDeserialize(using = LocalDateTimeDeserializer.class)
+    @JsonSerialize(using = LocalDateTimeSerializer.class)
+    @DateTimeFormat(pattern = Constant.FMT_YMD_HMS)
+    @JsonFormat(pattern = Constant.FMT_YMD_HMS)
+    private LocalDateTime updatedTime;
 
-  @JsonIgnore
-  @Column(length = 1, nullable = false)
-  private Integer deleted = 0;
+    @JsonIgnore
+    @Column(length = 1, nullable = false)
+    private Integer deleted = 0;
 }

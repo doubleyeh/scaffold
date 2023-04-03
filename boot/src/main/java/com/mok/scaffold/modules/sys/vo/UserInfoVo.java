@@ -1,22 +1,22 @@
 package com.mok.scaffold.modules.sys.vo;
 
+import java.io.Serializable;
+
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
-
-import java.io.Serializable;
 
 @EqualsAndHashCode
 @ToString
 @Data
 public class UserInfoVo implements Serializable {
 
-  private String userName;
+    private String userName;
 
-  private String nickName;
+    private String nickName;
 
-  private String phone;
+    private String phone;
 
-  /** 性别：0 女， 1男 */
-  private Integer gender;
+    /** 性别：0 女， 1男 */
+    private Integer gender;
 }

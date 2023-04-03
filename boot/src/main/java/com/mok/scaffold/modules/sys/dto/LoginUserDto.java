@@ -1,14 +1,13 @@
 package com.mok.scaffold.modules.sys.dto;
 
-import lombok.Data;
-import lombok.experimental.Accessors;
-
 import java.io.Serializable;
+
+import lombok.Data;
 
 @Data
 public class LoginUserDto implements Serializable {
 
-  private String username;
+    private String username;
 
-  private String password;
+    private String password;
 }

@@ -1,16 +1,18 @@
 package com.mok.scaffold.modules.sys.entity;
 
-import com.mok.scaffold.common.Constant;
-import com.mok.scaffold.common.entity.BaseEntity;
-import lombok.*;
-import lombok.experimental.Accessors;
-import org.hibernate.annotations.Where;
-import org.hibernate.validator.constraints.Length;
-
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.validation.constraints.NotEmpty;
+
+import org.hibernate.annotations.Where;
+import org.hibernate.validator.constraints.Length;
+
+import com.mok.scaffold.common.Constant;
+import com.mok.scaffold.common.entity.BaseEntity;
+
+import lombok.*;
+import lombok.experimental.Accessors;
 
 @Data
 @Accessors(chain = true)

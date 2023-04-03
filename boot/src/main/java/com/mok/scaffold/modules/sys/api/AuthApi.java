@@ -1,19 +1,21 @@
 package com.mok.scaffold.modules.sys.api;
 
-import cn.dev33.satoken.secure.BCrypt;
-import cn.dev33.satoken.stp.StpUtil;
+import java.util.Optional;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
 import com.mok.scaffold.common.R;
 import com.mok.scaffold.modules.sys.convert.UserConvert;
 import com.mok.scaffold.modules.sys.dto.LoginUserDto;
 import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.service.UserService;
 import com.mok.scaffold.modules.sys.vo.UserInfoVo;
+
+import cn.dev33.satoken.secure.BCrypt;
+import cn.dev33.satoken.stp.StpUtil;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.Optional;
 
 @Slf4j
 @AllArgsConstructor
@@ -21,43 +23,42 @@ import java.util.Optional;
 @RequestMapping(value = "/auth")
 public class AuthApi {
 
-  private final UserService userService;
+    private final UserService userService;
 
-  private final UserConvert userConvert;
+    private final UserConvert userConvert;
 
-  @PostMapping("/login")
-  @ResponseStatus(code = HttpStatus.OK)
-  @ResponseBody
-  public Object doLogin(@RequestBody LoginUserDto userDto) {
-    final Optional<User> user = userService.findByUserName(userDto.getUsername());
+    @PostMapping("/login")
+    @ResponseStatus(code = HttpStatus.OK)
+    @ResponseBody
+    public Object doLogin(@RequestBody LoginUserDto userDto) {
+        final Optional<User> user = userService.findByUserName(userDto.getUsername());
 
-    final String msg = "用户名不存在或密码错误";
-    if (!user.isPresent()) {
-      return R.error(msg);
+        final String msg = "用户名不存在或密码错误";
+        if (!user.isPresent()) {
+            return R.error(msg);
+        }
+
+        final User u = user.get();
+        log.debug("密码:{}", BCrypt.hashpw(userDto.getPassword()));
+        if (!BCrypt.checkpw(userDto.getPassword(), u.getPassword())) {
+            return R.error(msg);
+        }
+        StpUtil.login(userDto.getUsername());
+
+        return R.success(StpUtil.getTokenInfo());
     }
 
-    final User u = user.get();
-    log.debug("密码:{}", BCrypt.hashpw(userDto.getPassword()));
-    if (!BCrypt.checkpw(userDto.getPassword(), u.getPassword())) {
-      return R.error(msg);
+    @GetMapping("/userinfo")
+    public R<UserInfoVo> userinfo() {
+        StpUtil.checkLogin();
+        final String userName = StpUtil.getLoginIdAsString();
+        final Optional<User> user = userService.findByUserName(userName);
+        return user.map(value -> R.success(userConvert.toInfoVo(value))).orElseGet(() -> R.error("未找到用户信息"));
     }
-    StpUtil.login(userDto.getUsername());
 
-    return R.success(StpUtil.getTokenInfo());
-  }
-
-  @GetMapping("/userinfo")
-  public R<UserInfoVo> userinfo() {
-    StpUtil.checkLogin();
-    final String userName = StpUtil.getLoginIdAsString();
-    final Optional<User> user = userService.findByUserName(userName);
-    return user.map(value -> R.success(userConvert.toInfoVo(value)))
-        .orElseGet(() -> R.error("未找到用户信息"));
-  }
-
-  @PostMapping("/logout")
-  public R<Boolean> logout() {
-    StpUtil.logout();
-    return R.success();
-  }
+    @PostMapping("/logout")
+    public R<Boolean> logout() {
+        StpUtil.logout();
+        return R.success();
+    }
 }

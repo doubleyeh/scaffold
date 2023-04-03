@@ -1,79 +1,66 @@
 <template>
 	<div class="system-user-dialog-container">
 		<el-dialog :title="state.dialog.title" v-model="state.dialog.isShowDialog" width="769px">
-			<el-form ref="userDialogFormRef" :model="state.ruleForm" size="default" label-width="90px">
+			<el-form ref="userDialogFormRef" :rules="rules" :model="state.ruleForm" size="default" label-width="90px" 
+			:validate-on-rule-change="true" :status-icon="true" :inline-message="true">
 				<el-row :gutter="35">
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="账户名称">
+						<el-form-item label="账户名称" required prop="userName">
 							<el-input v-model="state.ruleForm.userName" placeholder="请输入账户名称" clearable></el-input>
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="用户昵称">
-							<el-input v-model="state.ruleForm.userNickname" placeholder="请输入用户昵称" clearable></el-input>
+						<el-form-item label="账户密码" required prop="password">
+							<el-input v-model="state.ruleForm.password" placeholder="请输入" type="password" clearable></el-input>
 						</el-form-item>
 					</el-col>
-					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+					<!-- <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="关联角色">
 							<el-select v-model="state.ruleForm.roleSign" placeholder="请选择" clearable class="w100">
 								<el-option label="超级管理员" value="admin"></el-option>
 								<el-option label="普通用户" value="common"></el-option>
 							</el-select>
 						</el-form-item>
-					</el-col>
+					</el-col> -->
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="部门">
-							<el-cascader
-								:options="state.deptData"
-								:props="{ checkStrictly: true, value: 'deptName', label: 'deptName' }"
-								placeholder="请选择部门"
-								clearable
-								class="w100"
-								v-model="state.ruleForm.department"
-							>
-								<template #default="{ node, data }">
-									<span>{{ data.deptName }}</span>
-									<span v-if="!node.isLeaf"> ({{ data.children.length }}) </span>
-								</template>
-							</el-cascader>
+						<el-form-item label="部门" required >
+							<el-tree-select
+								v-model="state.ruleForm.dept.id"
+								:data="state.deptData"
+								:props="{ checkStrictly: true, value: 'id', label: 'name' }"
+								check-strictly
+								value-key="id"
+								node-key="id"
+								default-expand-all
+								:render-after-expand="false"
+								highlight-current
+							/>
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="手机号">
+						<el-form-item label="手机号" required prop="phone">
 							<el-input v-model="state.ruleForm.phone" placeholder="请输入手机号" clearable></el-input>
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="邮箱">
-							<el-input v-model="state.ruleForm.email" placeholder="请输入" clearable></el-input>
+						<el-form-item label="用户昵称" required prop="nickName">
+							<el-input v-model="state.ruleForm.nickName" placeholder="请输入用户昵称" clearable></el-input>
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="性别">
-							<el-select v-model="state.ruleForm.sex" placeholder="请选择" clearable class="w100">
-								<el-option label="男" value="男"></el-option>
-								<el-option label="女" value="女"></el-option>
-							</el-select>
-						</el-form-item>
-					</el-col>
-					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="账户密码">
-							<el-input v-model="state.ruleForm.password" placeholder="请输入" type="password" clearable></el-input>
-						</el-form-item>
-					</el-col>
-					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="账户过期">
-							<el-date-picker v-model="state.ruleForm.overdueTime" type="date" placeholder="请选择" class="w100"> </el-date-picker>
+							<el-radio-group v-model="state.ruleForm.gender">
+								<el-radio :label="1">男</el-radio>
+								<el-radio :label="2">女</el-radio>
+							</el-radio-group>
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="用户状态">
-							<el-switch v-model="state.ruleForm.status" inline-prompt active-text="启" inactive-text="禁"></el-switch>
-						</el-form-item>
-					</el-col>
-					<el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-						<el-form-item label="用户描述">
-							<el-input v-model="state.ruleForm.describe" type="textarea" placeholder="请输入用户描述" maxlength="150"></el-input>
+							<el-radio-group v-model="state.ruleForm.state">
+								<el-radio :label="1">正常</el-radio>
+								<el-radio :label="0">禁用</el-radio>
+							</el-radio-group>
 						</el-form-item>
 					</el-col>
 				</el-row>
@@ -81,7 +68,7 @@
 			<template #footer>
 				<span class="dialog-footer">
 					<el-button @click="onCancel" size="default">取 消</el-button>
-					<el-button type="primary" @click="onSubmit" size="default">{{ state.dialog.submitTxt }}</el-button>
+					<el-button type="primary" @click="onSubmit(userDialogFormRef)" size="default" :loading="state.loading">{{ state.dialog.submitTxt }}</el-button>
 				</span>
 			</template>
 		</el-dialog>
@@ -89,28 +76,49 @@
 </template>
 
 <script setup lang="ts" name="systemUserDialog">
-import { reactive, ref } from 'vue';
+import { ElMessage, FormInstance, FormRules } from 'element-plus';
+import { nextTick, reactive, ref } from 'vue';
+import { deptApi } from '/@/api/dept/index';
+import { userApi } from '/@/api/user/index';
+import {Md5} from 'ts-md5/dist/md5';
 
 // 定义子组件向父组件传值/事件
 const emit = defineEmits(['refresh']);
+
+const rules = reactive<FormRules>({
+	userName: [
+		{required: true, message:'请输入用户名', trigger: 'blur'},
+		{min: 4, message:'用户名至少4个字符', trigger: 'blur'}
+	],
+	password: [
+		{required: true, message:'请输入用户密码', trigger: 'blur'},
+	],
+	'dept.id': [
+		{required: true, message:'请选择所属部门', trigger: 'blur'},
+	],
+	phone: [
+		{required: true, message:'请输入用户手机号', trigger: 'blur'},
+	],
+	nickName: [
+		{required: true, message:'请输入用户昵称', trigger: 'blur'},
+	],
+});
 
 // 定义变量内容
 const userDialogFormRef = ref();
 const state = reactive({
 	ruleForm: {
 		userName: '', // 账户名称
-		userNickname: '', // 用户昵称
-		roleSign: '', // 关联角色
-		department: [] as string[], // 部门
+		nickName: '', // 用户昵称
+		// roleSign: '', // 关联角色
+		dept: {} as DeptTreeType,
 		phone: '', // 手机号
-		email: '', // 邮箱
-		sex: '', // 性别
+		gender: 1, // 性别
 		password: '', // 账户密码
-		overdueTime: '', // 账户过期
-		status: true, // 用户状态
-		describe: '', // 用户描述
+		state: 1, // 用户状态
 	},
 	deptData: [] as DeptTreeType[], // 部门数据
+	loading: false,
 	dialog: {
 		isShowDialog: false,
 		type: '',
@@ -121,20 +129,27 @@ const state = reactive({
 
 // 打开弹窗
 const openDialog = (type: string, row: RowUserType) => {
+	getDeptData();
+	state.dialog.type = type;
 	if (type === 'edit') {
-		state.ruleForm = row;
-		state.dialog.title = '修改用户';
-		state.dialog.submitTxt = '修 改';
+		userApi().detail(row.id).then((res:any)=>{
+			if(res.code == 0){
+				state.ruleForm = res.body;
+				state.dialog.title = '修改用户';
+				state.dialog.submitTxt = '修 改';
+				state.dialog.isShowDialog = true;
+			}
+		})
 	} else {
 		state.dialog.title = '新增用户';
 		state.dialog.submitTxt = '新 增';
 		// 清空表单，此项需加表单验证才能使用
-		// nextTick(() => {
-		// 	userDialogFormRef.value.resetFields();
-		// });
+		nextTick(() => {
+			userDialogFormRef.value.resetFields();
+		});
+		
+		state.dialog.isShowDialog = true;
 	}
-	state.dialog.isShowDialog = true;
-	getMenuData();
 };
 // 关闭弹窗
 const closeDialog = () => {
@@ -145,39 +160,45 @@ const onCancel = () => {
 	closeDialog();
 };
 // 提交
-const onSubmit = () => {
-	closeDialog();
-	emit('refresh');
-	// if (state.dialog.type === 'add') { }
+const onSubmit = (formEl: FormInstance | undefined) => {
+	if (state.dialog.type === 'add') {
+		if(!formEl){
+			return;
+		}
+		
+		formEl.validate((valid:boolean)=>{
+			if(valid){
+				const addData = Object.assign({}, state.ruleForm);
+				if(!addData.dept || !addData.dept.id){
+					ElMessage.error('请选择所属部门');
+					return;
+				}
+
+				addData.password = Md5.hashStr(addData.password);
+				state.loading = true;
+				userApi().create(addData).then((res:any)=>{
+					if(res.code == 0){
+						ElMessage.success('新增用户成功');
+						closeDialog();
+						emit('refresh');
+					}
+					state.loading = false;
+				}).catch(()=>{
+					state.loading = false;
+				})
+			}
+		})
+
+		
+	}
 };
 // 初始化部门数据
-const getMenuData = () => {
-	state.deptData.push({
-		deptName: 'vueNextAdmin',
-		createTime: new Date().toLocaleString(),
-		status: true,
-		sort: Math.random(),
-		describe: '顶级部门',
-		id: Math.random(),
-		children: [
-			{
-				deptName: 'IT外包服务',
-				createTime: new Date().toLocaleString(),
-				status: true,
-				sort: Math.random(),
-				describe: '总部',
-				id: Math.random(),
-			},
-			{
-				deptName: '资本控股',
-				createTime: new Date().toLocaleString(),
-				status: true,
-				sort: Math.random(),
-				describe: '分部',
-				id: Math.random(),
-			},
-		],
-	});
+const getDeptData = () => {
+	deptApi().searchPage({}).then((res:any)=>{
+		if(res.code == 0){
+			state.deptData = res.body;
+		}
+	})
 };
 
 // 暴露变量
