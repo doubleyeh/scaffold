@@ -1,5 +1,6 @@
 package com.mok.scaffold.modules.sys.api;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.domain.Page;
@@ -12,6 +13,7 @@ import com.mok.scaffold.common.Constant;
 import com.mok.scaffold.common.R;
 import com.mok.scaffold.modules.sys.entity.Role;
 import com.mok.scaffold.modules.sys.service.RoleService;
+import com.mok.scaffold.modules.sys.vo.RoleMiniVo;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 
@@ -26,7 +28,7 @@ public class RoleApi {
 
     @PostMapping
     public R<Role> add(@RequestBody @Validated final Role role) {
-        return R.success(roleService.add(role));
+        return R.success(roleService.saveOrUpdate(role));
     }
 
     @GetMapping
@@ -45,7 +47,7 @@ public class RoleApi {
 
     @PutMapping
     public R<Role> update(@RequestBody @Validated final Role role) {
-        return R.success(roleService.update(role));
+        return R.success(roleService.saveOrUpdate(role));
     }
 
     @DeleteMapping("/{id}")
@@ -54,5 +56,10 @@ public class RoleApi {
             return R.success(true);
         }
         return R.error("删除失败");
+    }
+
+    @GetMapping("/options")
+    public R<List<RoleMiniVo>> listOptions() {
+        return R.success(roleService.listRoleOptions());
     }
 }

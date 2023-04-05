@@ -40,7 +40,7 @@
         <el-table-column type="index" label="序号" width="60" />
         <el-table-column prop="userName" label="账户名称" show-overflow-tooltip></el-table-column>
         <el-table-column prop="nickName" label="用户昵称" show-overflow-tooltip></el-table-column>
-        <!-- <el-table-column prop="roleSign" label="关联角色" show-overflow-tooltip></el-table-column> -->
+        <el-table-column prop="roleName" label="关联角色" width="120" show-overflow-tooltip></el-table-column>
         <el-table-column prop="deptName" label="部门" show-overflow-tooltip>
           <template #default="scope">
             {{ scope.row.dept?.name }}
@@ -130,6 +130,13 @@ const getTableData = () => {
     .searchPage(params)
     .then((res: any) => {
       if (res.code == 0) {
+        res.body.content.forEach((e: any) => {
+          if (e.roles && e.roles.length > 0) {
+            e.roleName = e.roles.map((x: any) => x.roleName).join(',');
+          } else {
+            e.roleName = '';
+          }
+        });
         state.tableData.data = res.body.content;
         state.tableData.loading = false;
       }

@@ -2,6 +2,8 @@ package com.mok.scaffold.common;
 
 public interface Constant {
 
+    Long ADMIN_ROLE_ID = 1L;
+
     /** 日期时间格式化 */
     String FMT_YMD_HMS = "yyyy-MM-dd HH:mm:ss";
 

@@ -32,7 +32,7 @@ public class Role extends BaseEntity {
     private String roleName;
 
     /** 禁用 启用 */
-    private Boolean disabled;
+    private Boolean state;
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(name = "sys_role_menu", joinColumns = {@JoinColumn(name = "role_id")},

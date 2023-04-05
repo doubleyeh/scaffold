@@ -1,6 +1,7 @@
 package com.mok.scaffold.modules.sys.entity;
 
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotEmpty;
@@ -31,7 +32,7 @@ public class User extends BaseEntity {
     @JoinColumn(name = "dept_id")
     private Dept dept;
 
-    @Column(length = 64)
+    @Column(length = 64, unique = true)
     @Length(max = 50, message = "用户名最长50字符")
     @NotEmpty(message = "用户名不允许为空")
     private String userName;
@@ -62,9 +63,9 @@ public class User extends BaseEntity {
     private Integer state = 1;
 
     @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable(name = "sys_user_role", joinColumns = {@JoinColumn(name = "user_id")},
-        inverseJoinColumns = {@JoinColumn(name = "role_id")})
-    private List<Role> roles;
+    @JoinTable(name = "sys_user_role", joinColumns = {@JoinColumn(name = "user_id", referencedColumnName = "id")},
+        inverseJoinColumns = {@JoinColumn(name = "role_id", referencedColumnName = "id")})
+    private Set<Role> roles = new HashSet<>();
 
     /**
      * 推荐人ID

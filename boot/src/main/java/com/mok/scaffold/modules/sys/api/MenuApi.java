@@ -3,6 +3,7 @@ package com.mok.scaffold.modules.sys.api;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -16,12 +17,16 @@ import com.mok.scaffold.common.R;
 import com.mok.scaffold.common.utils.RouterUtil;
 import com.mok.scaffold.modules.sys.convert.MenuConvert;
 import com.mok.scaffold.modules.sys.entity.Menu;
+import com.mok.scaffold.modules.sys.entity.Role;
+import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.service.MenuService;
+import com.mok.scaffold.modules.sys.service.UserService;
 import com.mok.scaffold.modules.sys.vo.MenuVo;
 import com.mok.scaffold.modules.sys.vo.Router;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 
+import cn.dev33.satoken.stp.StpUtil;
 import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
@@ -30,6 +35,8 @@ import lombok.AllArgsConstructor;
 public class MenuApi {
 
     private final MenuService menuService;
+
+    private final UserService userService;
 
     private final MenuConvert menuConvert;
 
@@ -69,7 +76,12 @@ public class MenuApi {
 
     @GetMapping("/router")
     public R<List<Router>> userRouters() {
-        List<MenuVo> list = menuService.findUserMenuList(Collections.emptyList());
+        Optional<User> user = userService.findByUserName(StpUtil.getLoginId(""));
+        if (!user.isPresent()) {
+            return R.error("用户不存在");
+        }
+        List<MenuVo> list =
+            menuService.findUserMenuList(user.get().getRoles().stream().map(Role::getId).collect(Collectors.toList()));
         return R.success(RouterUtil.buildRouter(list));
     }
 }

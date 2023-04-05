@@ -1,9 +1,12 @@
 package com.mok.scaffold.modules.sys.service;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
+
+import javax.transaction.Transactional;
 
 import org.apache.logging.log4j.util.Strings;
 import org.springframework.data.domain.Page;
@@ -16,7 +19,9 @@ import org.springframework.util.CollectionUtils;
 import com.mok.scaffold.common.service.CurdServiceImpl;
 import com.mok.scaffold.modules.sys.convert.UserConvert;
 import com.mok.scaffold.modules.sys.entity.QUser;
+import com.mok.scaffold.modules.sys.entity.Role;
 import com.mok.scaffold.modules.sys.entity.User;
+import com.mok.scaffold.modules.sys.repository.RoleRepository;
 import com.mok.scaffold.modules.sys.repository.UserRepository;
 import com.mok.scaffold.modules.sys.vo.UserVo;
 import com.querydsl.core.Tuple;
@@ -33,6 +38,8 @@ import lombok.AllArgsConstructor;
 public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository> implements UserService {
 
     private final UserRepository userRepository;
+
+    private final RoleRepository roleRepository;
 
     private final UserConvert userConvert;
 
@@ -83,6 +90,20 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
     }
 
     @Override
+    @Transactional(rollbackOn = Exception.class)
+    public User addUser(User user) {
+        if (!CollectionUtils.isEmpty(user.getRoles())) {
+            List<Role> roleList =
+                roleRepository.findAllById(user.getRoles().stream().map(Role::getId).collect(Collectors.toList()));
+            user.setRoles(new HashSet<>(roleList));
+        }
+
+        user.setPassword(BCrypt.hashpw(user.getPassword()));
+        return saveOrUpdate(user);
+    }
+
+    @Override
+    @Transactional(rollbackOn = Exception.class)
     public User updateUser(User user) {
         User old = get(user.getId()).orElse(null);
         if (Objects.isNull(old)) {
@@ -96,6 +117,14 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
         old.setState(user.getState());
         old.setNickName(user.getNickName());
         old.setDept(user.getDept());
+        old.setRoles(user.getRoles());
+        old.setUserType(user.getUserType());
+
+        if (!CollectionUtils.isEmpty(user.getRoles())) {
+            List<Role> roleList =
+                roleRepository.findAllById(user.getRoles().stream().map(Role::getId).collect(Collectors.toList()));
+            old.setRoles(new HashSet<>(roleList));
+        }
 
         return update(old);
     }

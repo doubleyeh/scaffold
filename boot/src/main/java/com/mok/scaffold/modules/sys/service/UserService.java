@@ -32,5 +32,7 @@ public interface UserService extends CurdService<User, Long> {
      */
     Optional<User> findByPhone(@NonNull final String phone);
 
+    User addUser(User user);
+
     User updateUser(User user);
 }

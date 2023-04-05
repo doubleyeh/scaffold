@@ -32,14 +32,7 @@
               ></el-input>
             </el-form-item>
           </el-col>
-          <!-- <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="关联角色">
-							<el-select v-model="state.ruleForm.roleSign" placeholder="请选择" clearable class="w100">
-								<el-option label="超级管理员" value="admin"></el-option>
-								<el-option label="普通用户" value="common"></el-option>
-							</el-select>
-						</el-form-item>
-					</el-col> -->
+
           <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
             <el-form-item label="部门" required>
               <el-tree-select
@@ -81,6 +74,25 @@
               </el-radio-group>
             </el-form-item>
           </el-col>
+          <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+            <el-form-item label="关联角色" required prop="roleIds">
+              <el-select
+                v-model="state.ruleForm.roleIds"
+                placeholder="请选择"
+                multiple
+                filterable
+                clearable
+                class="w100"
+              >
+                <el-option
+                  v-for="(item, idx) in state.roleData"
+                  :key="idx"
+                  :label="item.label"
+                  :value="item.value"
+                ></el-option>
+              </el-select>
+            </el-form-item>
+          </el-col>
         </el-row>
       </el-form>
       <template #footer>
@@ -101,6 +113,8 @@ import { nextTick, onMounted, reactive, ref } from 'vue';
 import { deptApi } from '/@/api/dept/index';
 import { userApi } from '/@/api/user/index';
 import { Md5 } from 'ts-md5/dist/md5';
+import { roleApi } from '/@/api/role/index';
+import { transToOptions } from '/@/utils/arrayOperation';
 
 // 定义子组件向父组件传值/事件
 const emit = defineEmits(['refresh']);
@@ -113,6 +127,7 @@ const rules = reactive<FormRules>({
   password: [{ required: true, message: '请输入用户密码', trigger: 'blur' }],
   phone: [{ required: true, message: '请输入用户手机号', trigger: 'blur' }],
   nickName: [{ required: true, message: '请输入用户昵称', trigger: 'blur' }],
+  roleIds: [{ required: true, message: '请选择关联角色', trigger: 'blur' }],
 });
 
 // 定义变量内容
@@ -124,7 +139,8 @@ const state = reactive({
     userType: 0,
     userName: '', // 账户名称
     nickName: '', // 用户昵称
-    // roleSign: '', // 关联角色
+    roleIds: [], // 关联角色
+    roles: [] as any[],
     dept: {} as DeptTreeType,
     phone: '', // 手机号
     gender: 1, // 性别
@@ -132,6 +148,7 @@ const state = reactive({
     state: 1, // 用户状态
   },
   deptData: [] as DeptTreeType[], // 部门数据
+  roleData: [] as any[], //角色数据
   loading: false,
   dialog: {
     isShowDialog: false,
@@ -150,7 +167,9 @@ const openDialog = (type: string, row: RowUserType) => {
       .detail(row.id)
       .then((res: any) => {
         if (res.code == 0) {
-          state.ruleForm = res.body;
+          const user = res.body;
+          user.roleIds = user.roles && user.roles.length > 0 ? user.roles.map((x: any) => x.id) : [];
+          state.ruleForm = user;
           state.dialog.title = '修改用户';
           state.dialog.submitTxt = '修 改';
           state.dialog.isShowDialog = true;
@@ -190,6 +209,11 @@ const onSubmit = (formEl: FormInstance | undefined) => {
   }
   formEl.validate((valid: boolean) => {
     if (valid) {
+      const roles = [] as any[];
+      state.ruleForm.roleIds.forEach((e) => {
+        roles.push({ id: e });
+      });
+
       if (state.dialog.type === 'add') {
         const addData = Object.assign({}, state.ruleForm);
         if (!addData.dept || !addData.dept.id) {
@@ -198,6 +222,7 @@ const onSubmit = (formEl: FormInstance | undefined) => {
         }
 
         addData.password = Md5.hashStr(addData.password);
+        addData.roles = roles;
         state.loading = true;
         userApi()
           .create(addData)
@@ -222,6 +247,7 @@ const onSubmit = (formEl: FormInstance | undefined) => {
         if (!postData.password) {
           postData.password = Md5.hashStr(postData.password);
         }
+        postData.roles = roles;
         state.loading = true;
         userApi()
           .update(postData)
@@ -251,6 +277,17 @@ const getDeptData = () => {
     });
 };
 
+const getRoleData = () => {
+  roleApi()
+    .listRoleOptions()
+    .then((res: any) => {
+      if (res.code == 0) {
+        transToOptions(res.body, 'id', 'roleName');
+        state.roleData = res.body;
+      }
+    });
+};
+
 const initData = ref({} as any);
 const inited = ref(false);
 onMounted(() => {
@@ -258,6 +295,7 @@ onMounted(() => {
     inited.value = true;
     initData.value = JSON.parse(JSON.stringify(state.ruleForm));
   }
+  getRoleData();
 });
 
 // 暴露变量

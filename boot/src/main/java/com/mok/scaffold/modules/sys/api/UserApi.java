@@ -27,7 +27,7 @@ public class UserApi {
 
     @PostMapping
     public R<User> add(@RequestBody @Validated final User user) {
-        return R.success(userService.add(user));
+        return R.success(userService.addUser(user));
     }
 
     @GetMapping

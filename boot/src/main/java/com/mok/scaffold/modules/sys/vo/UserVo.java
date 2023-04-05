@@ -2,7 +2,7 @@ package com.mok.scaffold.modules.sys.vo;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
-import java.util.List;
+import java.util.Set;
 
 import com.mok.scaffold.modules.sys.entity.Dept;
 import com.mok.scaffold.modules.sys.entity.Role;
@@ -30,9 +30,9 @@ public class UserVo implements Serializable {
     private Integer gender;
 
     /** 状态：0 禁用, 1正常 */
-    private Integer state = 1;
+    private Integer state;
 
-    private List<Role> roles;
+    private Set<Role> roles;
 
     /**
      * 推荐人ID
