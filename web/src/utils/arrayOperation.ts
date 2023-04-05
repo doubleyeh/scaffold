@@ -88,3 +88,21 @@ export function findTreeParent(parentId: string, list: any[], result: string[]) 
 		result.pop();
 	}
 }
+
+/**
+ * 列表 转 options 属性
+ * @param list 
+ * @param valueField value字段名,默认id
+ * @param labelField label字段名,默认name
+ */
+export function transToOptions(list: any[], valueField: string, labelField: string){
+	const valueFieldName = !valueField ? 'id' : valueField;
+	const labelFieldName = !labelField ? 'name' : labelField;
+	list.forEach(e=>{
+		e.value = e[valueFieldName]+"";
+		e.label = e[labelFieldName];
+		if(e.children && e.children.length > 0){
+			transToOptions(e.children, '', '');
+		}
+	})
+}

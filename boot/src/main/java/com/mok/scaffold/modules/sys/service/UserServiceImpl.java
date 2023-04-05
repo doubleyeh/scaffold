@@ -1,15 +1,29 @@
 package com.mok.scaffold.modules.sys.service;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.apache.logging.log4j.util.Strings;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import com.mok.scaffold.common.service.CurdServiceImpl;
+import com.mok.scaffold.modules.sys.convert.UserConvert;
+import com.mok.scaffold.modules.sys.entity.QUser;
 import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.repository.UserRepository;
+import com.mok.scaffold.modules.sys.vo.UserVo;
+import com.querydsl.core.Tuple;
+import com.querydsl.core.types.ExpressionUtils;
+import com.querydsl.core.types.OrderSpecifier;
+import com.querydsl.core.types.Predicate;
+import com.querydsl.jpa.impl.JPAQueryFactory;
 
 import cn.dev33.satoken.secure.BCrypt;
 import lombok.AllArgsConstructor;
@@ -19,6 +33,32 @@ import lombok.AllArgsConstructor;
 public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository> implements UserService {
 
     private final UserRepository userRepository;
+
+    private final UserConvert userConvert;
+
+    private final JPAQueryFactory jpaQueryFactory;
+
+    @Override
+    public Page<UserVo> selectPage(Predicate predicate, Pageable pageable, OrderSpecifier<?>... orders) {
+        Page<User> page = searchPage(predicate, pageable, orders);
+        List<UserVo> voList = userConvert.toVoList(page.getContent());
+
+        // 推荐人
+        List<Long> referrerIdList =
+            voList.stream().map(UserVo::getReferrerId).filter(Objects::nonNull).collect(Collectors.toList());
+        if (!CollectionUtils.isEmpty(referrerIdList)) {
+            QUser qUser = QUser.user;
+            List<Tuple> tuples = jpaQueryFactory.select(qUser.id, qUser.userName).from(qUser)
+                .where(ExpressionUtils.in(qUser.id, referrerIdList)).fetch();
+            for (UserVo vo : voList) {
+                Optional<Tuple> opt =
+                    tuples.stream().filter(x -> Objects.equals(vo.getReferrerId(), x.get(qUser.id))).findFirst();
+                opt.ifPresent(tuple -> vo.setReferrerName(tuple.get(qUser.userName)));
+            }
+        }
+
+        return new PageImpl<>(voList, pageable, page.getTotalElements());
+    }
 
     /**
      * 根据用户名查找用户信息

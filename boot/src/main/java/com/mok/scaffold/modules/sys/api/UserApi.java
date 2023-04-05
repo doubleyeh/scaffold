@@ -12,6 +12,7 @@ import com.mok.scaffold.common.Constant;
 import com.mok.scaffold.common.R;
 import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.service.UserService;
+import com.mok.scaffold.modules.sys.vo.UserVo;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 
@@ -30,11 +31,10 @@ public class UserApi {
     }
 
     @GetMapping
-    public R<Page<User>> search(@QuerydslPredicate(root = User.class) Predicate predicate, final Pageable pageable) {
+    public R<Page<UserVo>> search(@QuerydslPredicate(root = User.class) Predicate predicate, final Pageable pageable) {
         if (predicate == null)
             predicate = new BooleanBuilder();
-        final Page<User> page = userService.searchPage(predicate, pageable);
-        page.getContent().forEach(u -> u.setPassword(""));
+        final Page<UserVo> page = userService.selectPage(predicate, pageable);
         return R.success(page);
     }
 

@@ -65,4 +65,16 @@ public class User extends BaseEntity {
     @JoinTable(name = "sys_user_role", joinColumns = {@JoinColumn(name = "user_id")},
         inverseJoinColumns = {@JoinColumn(name = "role_id")})
     private List<Role> roles;
+
+    /**
+     * 推荐人ID
+     */
+    @Column()
+    private Long referrerId;
+
+    /**
+     * 用户类型 0员工用户，1客户用户
+     */
+    @Column
+    private Integer userType;
 }
