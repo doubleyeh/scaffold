@@ -6,12 +6,12 @@
 				<el-row :gutter="35">
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="账户名称" required prop="userName">
-							<el-input v-model="state.ruleForm.userName" placeholder="请输入账户名称" clearable></el-input>
+							<el-input v-model="state.ruleForm.userName" :disabled="state.ruleForm.id != 0" placeholder="请输入账户名称" clearable></el-input>
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-						<el-form-item label="账户密码" required prop="password">
-							<el-input v-model="state.ruleForm.password" placeholder="请输入" type="password" clearable></el-input>
+						<el-form-item label="账户密码" :required="state.dialog.type == 'add'" prop="password">
+							<el-input v-model="state.ruleForm.password" placeholder="请输入账号密码" type="password" clearable></el-input>
 						</el-form-item>
 					</el-col>
 					<!-- <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
@@ -77,7 +77,7 @@
 
 <script setup lang="ts" name="systemUserDialog">
 import { ElMessage, FormInstance, FormRules } from 'element-plus';
-import { nextTick, reactive, ref } from 'vue';
+import { nextTick, onMounted, reactive, ref } from 'vue';
 import { deptApi } from '/@/api/dept/index';
 import { userApi } from '/@/api/user/index';
 import {Md5} from 'ts-md5/dist/md5';
@@ -93,9 +93,6 @@ const rules = reactive<FormRules>({
 	password: [
 		{required: true, message:'请输入用户密码', trigger: 'blur'},
 	],
-	'dept.id': [
-		{required: true, message:'请选择所属部门', trigger: 'blur'},
-	],
 	phone: [
 		{required: true, message:'请输入用户手机号', trigger: 'blur'},
 	],
@@ -108,6 +105,7 @@ const rules = reactive<FormRules>({
 const userDialogFormRef = ref();
 const state = reactive({
 	ruleForm: {
+		id:0,
 		userName: '', // 账户名称
 		nickName: '', // 用户昵称
 		// roleSign: '', // 关联角色
@@ -138,36 +136,43 @@ const openDialog = (type: string, row: RowUserType) => {
 				state.dialog.title = '修改用户';
 				state.dialog.submitTxt = '修 改';
 				state.dialog.isShowDialog = true;
+				nextTick(()=>{
+					userDialogFormRef.value.clearValidate();
+				})
 			}
 		})
 	} else {
 		state.dialog.title = '新增用户';
 		state.dialog.submitTxt = '新 增';
+		state.dialog.isShowDialog = true;
+		
 		// 清空表单，此项需加表单验证才能使用
 		nextTick(() => {
 			userDialogFormRef.value.resetFields();
+			state.ruleForm = JSON.parse(JSON.stringify(initData.value));
 		});
-		
-		state.dialog.isShowDialog = true;
 	}
 };
 // 关闭弹窗
-const closeDialog = () => {
+const closeDialog = (formEl: FormInstance | undefined) => {
+	if(formEl){
+		formEl.resetFields();
+		state.ruleForm = JSON.parse(JSON.stringify(initData.value));
+	}
 	state.dialog.isShowDialog = false;
 };
 // 取消
-const onCancel = () => {
-	closeDialog();
+const onCancel = (formEl: FormInstance | undefined) => {
+	closeDialog(formEl);
 };
 // 提交
 const onSubmit = (formEl: FormInstance | undefined) => {
-	if (state.dialog.type === 'add') {
-		if(!formEl){
-			return;
-		}
-		
-		formEl.validate((valid:boolean)=>{
-			if(valid){
+	if(!formEl){
+		return;
+	}
+	formEl.validate((valid:boolean)=>{
+		if(valid){
+			if (state.dialog.type === 'add') {
 				const addData = Object.assign({}, state.ruleForm);
 				if(!addData.dept || !addData.dept.id){
 					ElMessage.error('请选择所属部门');
@@ -179,7 +184,28 @@ const onSubmit = (formEl: FormInstance | undefined) => {
 				userApi().create(addData).then((res:any)=>{
 					if(res.code == 0){
 						ElMessage.success('新增用户成功');
-						closeDialog();
+						closeDialog(formEl);
+						emit('refresh');
+					}
+					state.loading = false;
+				}).catch(()=>{
+					state.loading = false;
+				})
+			}else{
+				const postData = Object.assign({}, state.ruleForm);
+				if(!postData.dept || !postData.dept.id){
+					ElMessage.error('请选择所属部门');
+					return;
+				}
+
+				if(!postData.password){
+					postData.password = Md5.hashStr(postData.password);
+				}
+				state.loading = true;
+				userApi().update(postData).then((res:any)=>{
+					if(res.code == 0){
+						ElMessage.success('更新用户成功');
+						closeDialog(formEl);
 						emit('refresh');
 					}
 					state.loading = false;
@@ -187,10 +213,8 @@ const onSubmit = (formEl: FormInstance | undefined) => {
 					state.loading = false;
 				})
 			}
-		})
-
-		
-	}
+		}
+	})
 };
 // 初始化部门数据
 const getDeptData = () => {
@@ -200,6 +224,15 @@ const getDeptData = () => {
 		}
 	})
 };
+
+const initData = ref({} as any);
+const inited = ref(false);
+onMounted(() => {
+	if(!inited.value){
+		inited.value = true;
+		initData.value = JSON.parse(JSON.stringify(state.ruleForm));
+	}
+});
 
 // 暴露变量
 defineExpose({

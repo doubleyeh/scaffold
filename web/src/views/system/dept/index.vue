@@ -1,15 +1,15 @@
 <template>
 	<div class="system-dept-container layout-padding">
 		<el-card shadow="hover" class="layout-padding-auto">
-			<div class="system-dept-search flex justify-right mb15">
-				<el-input size="default" placeholder="请输入部门名称" style="max-width: 180px"> </el-input>
+			<div class="system-dept-search flex justify-end mb15">
+				<el-input size="default" placeholder="请输入部门名称" clearable v-model="deptName" style="max-width: 180px"> </el-input>
 				<el-button size="default" type="primary" class="ml10" @click="getTableData()">
 					<el-icon>
 						<ele-Search />
 					</el-icon>
 					查询
 				</el-button>
-				<el-button size="default" type="success" class="ml10" @click="onOpenAddDept('add')">
+				<el-button size="default" type="success" class="ml10" @click="onOpenAddDept('add','0')">
 					<el-icon>
 						<ele-FolderAdd />
 					</el-icon>
@@ -40,7 +40,7 @@
 				<el-table-column prop="createdTime" label="创建时间" show-overflow-tooltip></el-table-column>
 				<el-table-column label="操作" show-overflow-tooltip width="140">
 					<template #default="scope">
-						<el-button size="small" text type="primary" @click="onOpenAddDept('add')">新增</el-button>
+						<el-button size="small" text type="primary" @click="onOpenAddDept('add', scope.row.id)">新增</el-button>
 						<el-button size="small" text type="primary" @click="onOpenEditDept('edit', scope.row)">修改</el-button>
 						<el-button size="small" text type="primary" @click="onTabelRowDel(scope.row)">删除</el-button>
 					</template>
@@ -61,6 +61,7 @@ const DeptDialog = defineAsyncComponent(() => import('/@/views/system/dept/dialo
 
 // 定义变量内容
 const deptDialogRef = ref();
+const deptName  = ref('' as string);
 const state = reactive<SysDeptState>({
 	tableData: {
 		data: [],
@@ -76,14 +77,14 @@ const state = reactive<SysDeptState>({
 // 初始化表格数据
 const getTableData = () => {
 	state.tableData.loading = true;
-	deptApi().searchPage({}).then((res:any)=>{
+	deptApi().searchPage({name: deptName.value}).then((res:any)=>{
 		state.tableData.data = res.body;
 		state.tableData.loading = false;
 	})
 };
 // 打开新增菜单弹窗
-const onOpenAddDept = (type: string) => {
-	deptDialogRef.value.openDialog(type);
+const onOpenAddDept = (type: string, parentId: string) => {
+	deptDialogRef.value.openDialog(type, {id: parentId});
 };
 // 打开编辑菜单弹窗
 const onOpenEditDept = (type: string, row: DeptTreeType) => {

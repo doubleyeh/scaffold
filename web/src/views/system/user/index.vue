@@ -1,7 +1,7 @@
 <template>
 	<div class="system-user-container layout-padding">
 		<el-card shadow="hover" class="layout-padding-auto">
-			<div class="system-user-search mb15 flex justify-right">
+			<div class="system-user-search mb15 flex justify-end">
 				<el-input size="default" placeholder="请输入用户名称" style="max-width: 180px"> </el-input>
 				<el-button size="default" type="primary" class="ml10" @click="getTableData()">
 					<el-icon>
@@ -46,7 +46,7 @@
 			<el-pagination
 				@size-change="onHandleSizeChange"
 				@current-change="onHandleCurrentChange"
-				class="mt15"
+				class="flex justify-end mt15"
 				:pager-count="5"
 				:page-sizes="[10, 20, 30]"
 				v-model:current-page="state.tableData.param.pageNum"
