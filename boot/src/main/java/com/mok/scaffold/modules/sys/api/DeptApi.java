@@ -11,7 +11,7 @@ import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import com.mok.scaffold.common.Constant;
+import com.mok.scaffold.common.constant.Sys;
 import com.mok.scaffold.common.R;
 import com.mok.scaffold.common.utils.DeptUtil;
 import com.mok.scaffold.modules.sys.convert.DeptConvert;
@@ -25,7 +25,7 @@ import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping(value = Constant.API_PREFIX + "dept")
+@RequestMapping(value = Sys.API_PREFIX + "dept")
 public class DeptApi {
 
     private final DeptService deptService;

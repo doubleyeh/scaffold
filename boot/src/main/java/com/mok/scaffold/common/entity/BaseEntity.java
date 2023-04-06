@@ -6,6 +6,7 @@ import javax.persistence.Column;
 import javax.persistence.EntityListeners;
 import javax.persistence.MappedSuperclass;
 
+import com.mok.scaffold.common.constant.DateFormat;
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedBy;
@@ -20,7 +21,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
-import com.mok.scaffold.common.Constant;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -47,15 +47,15 @@ public abstract class BaseEntity extends AbstractBaseEntity {
     @CreatedDate
     @JsonDeserialize(using = LocalDateTimeDeserializer.class)
     @JsonSerialize(using = LocalDateTimeSerializer.class)
-    @DateTimeFormat(pattern = Constant.FMT_YMD_HMS)
-    @JsonFormat(pattern = Constant.FMT_YMD_HMS)
+    @DateTimeFormat(pattern = DateFormat.FMT_YMD_HMS)
+    @JsonFormat(pattern = DateFormat.FMT_YMD_HMS)
     private LocalDateTime createdTime;
 
     @LastModifiedDate
     @JsonDeserialize(using = LocalDateTimeDeserializer.class)
     @JsonSerialize(using = LocalDateTimeSerializer.class)
-    @DateTimeFormat(pattern = Constant.FMT_YMD_HMS)
-    @JsonFormat(pattern = Constant.FMT_YMD_HMS)
+    @DateTimeFormat(pattern = DateFormat.FMT_YMD_HMS)
+    @JsonFormat(pattern = DateFormat.FMT_YMD_HMS)
     private LocalDateTime updatedTime;
 
     @JsonIgnore

@@ -8,7 +8,7 @@ import org.springframework.data.querydsl.binding.QuerydslPredicate;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import com.mok.scaffold.common.Constant;
+import com.mok.scaffold.common.constant.Sys;
 import com.mok.scaffold.common.R;
 import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.service.UserService;
@@ -20,7 +20,7 @@ import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping(value = Constant.API_PREFIX + "user")
+@RequestMapping(value = Sys.API_PREFIX + "user")
 public class UserApi {
 
     private final UserService userService;

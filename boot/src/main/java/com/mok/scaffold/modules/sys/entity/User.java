@@ -9,7 +9,7 @@ import javax.validation.constraints.NotEmpty;
 import org.hibernate.annotations.Where;
 import org.hibernate.validator.constraints.Length;
 
-import com.mok.scaffold.common.Constant;
+import com.mok.scaffold.common.constant.Sys;
 import com.mok.scaffold.common.entity.BaseEntity;
 
 import lombok.*;
@@ -22,7 +22,7 @@ import lombok.experimental.Accessors;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = User.TABLE_NAME)
-@Where(clause = Constant.JPA_WHERE_CLAUSE)
+@Where(clause = Sys.JPA_WHERE_CLAUSE)
 @Entity
 public class User extends BaseEntity {
     public static final String CACHE_NAME = "user";

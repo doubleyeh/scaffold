@@ -21,22 +21,18 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import lombok.AllArgsConstructor;
 
-@AllArgsConstructor
 @Configuration
 @EnableCaching
 public class RedisConfig {
 
-    private final Environment env;
-
     @Bean
-    @SuppressWarnings("unchecked")
-    public RedisTemplate<String, Object> redisTemplate(RedisConnectionFactory redisConnectionFactory) {
+    public RedisTemplate redisTemplate(RedisConnectionFactory factory) {
         // 为了开发方便，一般使用<String, Object>
-        RedisTemplate<String, Object> redisTemplate = new RedisTemplate<>();
-        redisTemplate.setConnectionFactory(redisConnectionFactory);
+        RedisTemplate redisTemplate = new RedisTemplate();
+        redisTemplate.setConnectionFactory(factory);
 
         // Json序列化配置
-        Jackson2JsonRedisSerializer jackson2JsonRedisSerializer = new Jackson2JsonRedisSerializer(Object.class);
+        Jackson2JsonRedisSerializer<Object> jackson2JsonRedisSerializer = new Jackson2JsonRedisSerializer<>(Object.class);
         ObjectMapper objectMapper = new ObjectMapper();
         objectMapper.setVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.ANY);
         objectMapper.deactivateDefaultTyping();
@@ -59,39 +55,5 @@ public class RedisConfig {
         redisTemplate.setHashValueSerializer(jackson2JsonRedisSerializer);
 
         return redisTemplate;
-    }
-
-    @Bean("redisCacheManager")
-    @Primary
-    @SuppressWarnings("unchecked")
-    public RedisCacheManager myRedisCacheManager(RedisConnectionFactory redisConnectionFactory) {
-        RedisSerializer<String> redisSerializer = new StringRedisSerializer();
-
-        Jackson2JsonRedisSerializer jackson2JsonRedisSerializer = new Jackson2JsonRedisSerializer(Object.class);
-        ObjectMapper om = new ObjectMapper();
-        om.setVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.ANY);
-        om.deactivateDefaultTyping();
-        jackson2JsonRedisSerializer.setObjectMapper(om);
-
-        String prefixStr = env.getProperty("spring.application.name") + ":";
-        // if (!Constant.ENV_PROD.equals(env.getActiveProfiles()[0])) {
-        // prefixStr += env.getActiveProfiles()[0] + ":";
-        // }
-
-        // 配置序列化（解决乱码的问题）
-        // RedisCacheConfiguration config =
-        // RedisCacheConfiguration.defaultCacheConfig(this.getClass().getClassLoader())
-        RedisCacheConfiguration config = RedisCacheConfiguration.defaultCacheConfig().prefixCacheNameWith(prefixStr)
-            .serializeKeysWith(RedisSerializationContext.SerializationPair.fromSerializer(redisSerializer))
-            .serializeValuesWith(
-                RedisSerializationContext.SerializationPair.fromSerializer(jackson2JsonRedisSerializer))
-            .disableCachingNullValues();
-
-        return RedisCacheManager.builder(redisConnectionFactory).cacheDefaults(config).build();
-    }
-
-    @Bean("defaultCacheManager")
-    public ConcurrentMapCacheManager cacheManager() {
-        return new ConcurrentMapCacheManager();
     }
 }

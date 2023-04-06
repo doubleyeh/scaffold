@@ -12,7 +12,7 @@ import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import com.mok.scaffold.common.Constant;
+import com.mok.scaffold.common.constant.Sys;
 import com.mok.scaffold.common.R;
 import com.mok.scaffold.common.utils.RouterUtil;
 import com.mok.scaffold.modules.sys.convert.MenuConvert;
@@ -31,7 +31,7 @@ import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping(value = Constant.API_PREFIX + "menu")
+@RequestMapping(value = Sys.API_PREFIX + "menu")
 public class MenuApi {
 
     private final MenuService menuService;
