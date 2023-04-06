@@ -8,20 +8,26 @@ import request from '/@/utils/request';
  * @method signOut 用户退出登录
  */
 export function useLoginApi() {
-	return {
-		signIn: (data: object) => {
-			return request({
-				url: '/api/auth/login',
-				method: 'post',
-				data,
-			});
-		},
-		signOut: (data: object) => {
-			return request({
-				url: '/api/auth/logout',
-				method: 'post',
-				data,
-			});
-		},
-	};
+  return {
+    signIn: (data: object) => {
+      return request({
+        url: '/api/auth/login',
+        method: 'post',
+        data,
+      });
+    },
+    signOut: (data: object) => {
+      return request({
+        url: '/api/auth/logout',
+        method: 'post',
+        data,
+      });
+    },
+    userinfo: () => {
+      return request({
+        url: '/api/auth/userinfo',
+        method: 'get',
+      });
+    },
+  };
 }
