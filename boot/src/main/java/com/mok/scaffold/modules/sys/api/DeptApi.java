@@ -11,8 +11,8 @@ import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import com.mok.scaffold.common.constant.Sys;
 import com.mok.scaffold.common.R;
+import com.mok.scaffold.common.constant.Sys;
 import com.mok.scaffold.common.utils.DeptUtil;
 import com.mok.scaffold.modules.sys.convert.DeptConvert;
 import com.mok.scaffold.modules.sys.entity.Dept;

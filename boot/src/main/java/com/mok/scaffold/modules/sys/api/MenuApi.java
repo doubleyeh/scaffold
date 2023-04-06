@@ -3,7 +3,7 @@ package com.mok.scaffold.modules.sys.api;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
+import java.util.Set;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -12,9 +12,11 @@ import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import com.mok.scaffold.common.constant.Sys;
 import com.mok.scaffold.common.R;
+import com.mok.scaffold.common.constant.Sys;
 import com.mok.scaffold.common.utils.RouterUtil;
+import com.mok.scaffold.modules.sys.cache.MenuCache;
+import com.mok.scaffold.modules.sys.cache.RoleCache;
 import com.mok.scaffold.modules.sys.convert.MenuConvert;
 import com.mok.scaffold.modules.sys.entity.Menu;
 import com.mok.scaffold.modules.sys.entity.Role;
@@ -76,12 +78,17 @@ public class MenuApi {
 
     @GetMapping("/router")
     public R<List<Router>> userRouters() {
-        Optional<User> user = userService.findByUserName(StpUtil.getLoginId(""));
-        if (!user.isPresent()) {
-            return R.error("用户不存在");
+        Set<Role> roles = RoleCache.getLoginUserRoles();
+
+        if (CollectionUtils.isEmpty(roles)) {
+            Optional<User> user = userService.findByUserName(StpUtil.getLoginId(""));
+            if (!user.isPresent()) {
+                return R.error("用户不存在");
+            }
+            roles = user.get().getRoles();
         }
-        List<MenuVo> list =
-            menuService.findUserMenuList(user.get().getRoles().stream().map(Role::getId).collect(Collectors.toList()));
+
+        List<MenuVo> list = MenuCache.findUserMenuList(roles);
         return R.success(RouterUtil.buildRouter(list));
     }
 }

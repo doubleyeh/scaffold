@@ -1,43 +1,55 @@
 package com.mok.scaffold.modules.sys.cache;
 
+import static com.mok.scaffold.common.constant.RedisKeys.ALL_ENABLE_ROLE_LIST_KEY;
+import static com.mok.scaffold.common.constant.RedisKeys.LOGIN_USER_ROLES_KEY;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
+
+import org.apache.logging.log4j.util.Strings;
+import org.springframework.data.redis.core.StringRedisTemplate;
+
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.mok.scaffold.common.utils.SpringContextHolder;
+import com.mok.scaffold.modules.sys.entity.Role;
+import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.service.RoleService;
 import com.mok.scaffold.modules.sys.vo.RoleMiniVo;
+
+import cn.dev33.satoken.stp.StpUtil;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.logging.log4j.util.Strings;
-import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.stereotype.Component;
-
-import java.util.List;
-import java.util.concurrent.TimeUnit;
-
-import static com.mok.scaffold.common.constant.RedisKeys.ALL_ENABLE_ROLE_LIST_KEY;
 
 @AllArgsConstructor
-@Component
 @Slf4j
 public class RoleCache {
 
-    private final RoleService roleService;
-    private final StringRedisTemplate redisTemplate;
+    private static final RoleService roleService;
+    private static final StringRedisTemplate redisTemplate;
+    private static final ObjectMapper objectMapper;
 
-    private final ObjectMapper objectMapper;
+    static {
+        objectMapper = SpringContextHolder.getBean(ObjectMapper.class);
+        roleService = SpringContextHolder.getBean(RoleService.class);
+        redisTemplate = SpringContextHolder.getBean(StringRedisTemplate.class);
+    }
 
     /**
      * 查找所有启用状态的角色(从缓存查，没有再从数据库查并存入缓存)
+     * 
      * @return 角色列表
      */
-    public List<RoleMiniVo> findAllEnableRoleList(){
-        if(Boolean.TRUE.equals(redisTemplate.hasKey(ALL_ENABLE_ROLE_LIST_KEY))){
+    public static List<RoleMiniVo> findAllEnableRoleList() {
+        if (Boolean.TRUE.equals(redisTemplate.hasKey(ALL_ENABLE_ROLE_LIST_KEY))) {
             String json = redisTemplate.opsForValue().get(ALL_ENABLE_ROLE_LIST_KEY);
-            if(Strings.isNotBlank(json)){
+            if (Strings.isNotBlank(json)) {
                 try {
-                    return objectMapper.readValue(json, new TypeReference<List<RoleMiniVo>>() {
-                    });
+                    return objectMapper.readValue(json, new TypeReference<List<RoleMiniVo>>() {});
                 } catch (JsonProcessingException e) {
                     log.error("读取缓存角色列表失败:", e);
                 }
@@ -46,7 +58,8 @@ public class RoleCache {
 
         List<RoleMiniVo> roleList = roleService.listRoleOptions();
         try {
-            redisTemplate.opsForValue().set(ALL_ENABLE_ROLE_LIST_KEY, objectMapper.writeValueAsString(roleList), 2, TimeUnit.DAYS);
+            redisTemplate.opsForValue().set(ALL_ENABLE_ROLE_LIST_KEY, objectMapper.writeValueAsString(roleList), 2,
+                TimeUnit.DAYS);
         } catch (JsonProcessingException e) {
             log.error("缓存角色列表失败:", e);
         }
@@ -56,7 +69,42 @@ public class RoleCache {
     /**
      * 删除角色列表缓存
      */
-    public void clearAllEnableRoleList(){
+    public static void clearAllEnableRoleList() {
         redisTemplate.delete(ALL_ENABLE_ROLE_LIST_KEY);
+    }
+
+    public static Set<Role> getLoginUserRoles() {
+        String key = String.format(LOGIN_USER_ROLES_KEY, StpUtil.getLoginId(""));
+        if (!Boolean.TRUE.equals(redisTemplate.hasKey(key))) {
+            return Collections.emptySet();
+        }
+        String json = redisTemplate.opsForValue().get(key);
+        if (Strings.isBlank(json)) {
+            return Collections.emptySet();
+        }
+        try {
+            return objectMapper.readValue(json, new TypeReference<Set<Role>>() {});
+        } catch (JsonProcessingException e) {
+            log.error("读取用户缓存角色列表失败:", e);
+        }
+        return Collections.emptySet();
+    }
+
+    public static void cacheLoginUserRoles(User user) {
+        if (Objects.isNull(user)) {
+            return;
+        }
+
+        String key = String.format(LOGIN_USER_ROLES_KEY, user.getUserName());
+        try {
+            redisTemplate.opsForValue().set(key, objectMapper.writeValueAsString(user.getRoles()), 1, TimeUnit.DAYS);
+        } catch (JsonProcessingException e) {
+            log.error("缓存用户角色列表失败:", e);
+        }
+    }
+
+    public static void clearLoginUserRoles(String userName) {
+        String key = String.format(LOGIN_USER_ROLES_KEY, userName);
+        redisTemplate.delete(key);
     }
 }

@@ -3,15 +3,15 @@ package com.mok.scaffold.modules.sys.api;
 import java.util.List;
 import java.util.Optional;
 
-import com.mok.scaffold.modules.sys.cache.RoleCache;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.querydsl.binding.QuerydslPredicate;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import com.mok.scaffold.common.constant.Sys;
 import com.mok.scaffold.common.R;
+import com.mok.scaffold.common.constant.Sys;
+import com.mok.scaffold.modules.sys.cache.RoleCache;
 import com.mok.scaffold.modules.sys.entity.Role;
 import com.mok.scaffold.modules.sys.service.RoleService;
 import com.mok.scaffold.modules.sys.vo.RoleMiniVo;
@@ -27,12 +27,10 @@ public class RoleApi {
 
     private final RoleService roleService;
 
-    private final RoleCache roleCache;
-
     @PostMapping
     public R<Role> add(@RequestBody @Validated final Role role) {
         Role result = roleService.saveOrUpdate(role);
-        roleCache.clearAllEnableRoleList();
+        RoleCache.clearAllEnableRoleList();
         return R.success(result);
     }
 
@@ -53,14 +51,14 @@ public class RoleApi {
     @PutMapping
     public R<Role> update(@RequestBody @Validated final Role role) {
         Role result = roleService.saveOrUpdate(role);
-        roleCache.clearAllEnableRoleList();
+        RoleCache.clearAllEnableRoleList();
         return R.success(result);
     }
 
     @DeleteMapping("/{id}")
     public R<Boolean> delete(@PathVariable final Long id) {
         if (roleService.deleteById(id)) {
-            roleCache.clearAllEnableRoleList();
+            RoleCache.clearAllEnableRoleList();
             return R.success(true);
         }
         return R.error("删除失败");
@@ -68,6 +66,6 @@ public class RoleApi {
 
     @GetMapping("/options")
     public R<List<RoleMiniVo>> listOptions() {
-        return R.success(roleCache.findAllEnableRoleList());
+        return R.success(RoleCache.findAllEnableRoleList());
     }
 }

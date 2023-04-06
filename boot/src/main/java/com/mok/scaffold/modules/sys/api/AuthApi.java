@@ -1,11 +1,13 @@
 package com.mok.scaffold.modules.sys.api;
 
+import java.util.Objects;
 import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import com.mok.scaffold.common.R;
+import com.mok.scaffold.modules.sys.cache.RoleCache;
 import com.mok.scaffold.modules.sys.convert.UserConvert;
 import com.mok.scaffold.modules.sys.dto.LoginUserDto;
 import com.mok.scaffold.modules.sys.entity.User;
@@ -13,6 +15,7 @@ import com.mok.scaffold.modules.sys.service.UserService;
 import com.mok.scaffold.modules.sys.vo.UserInfoVo;
 
 import cn.dev33.satoken.secure.BCrypt;
+import cn.dev33.satoken.stp.SaTokenInfo;
 import cn.dev33.satoken.stp.StpUtil;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -44,8 +47,11 @@ public class AuthApi {
             return R.error(msg);
         }
         StpUtil.login(userDto.getUsername());
-
-        return R.success(StpUtil.getTokenInfo());
+        SaTokenInfo token = StpUtil.getTokenInfo();
+        if (Objects.nonNull(token)) {
+            RoleCache.cacheLoginUserRoles(u);
+        }
+        return R.success(token);
     }
 
     @GetMapping("/userinfo")
@@ -58,6 +64,7 @@ public class AuthApi {
 
     @PostMapping("/logout")
     public R<Boolean> logout() {
+        RoleCache.clearLoginUserRoles(StpUtil.getLoginId(""));
         StpUtil.logout();
         return R.success();
     }

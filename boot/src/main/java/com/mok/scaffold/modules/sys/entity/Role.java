@@ -34,7 +34,7 @@ public class Role extends BaseEntity {
     /** 禁用 启用 */
     private Boolean state;
 
-    @ManyToMany(fetch = FetchType.LAZY)
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "sys_role_menu", joinColumns = {@JoinColumn(name = "role_id")},
         inverseJoinColumns = {@JoinColumn(name = "menu_id")})
     private List<Menu> authorities;
