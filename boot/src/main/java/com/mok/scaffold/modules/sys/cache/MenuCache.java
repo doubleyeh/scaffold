@@ -67,7 +67,7 @@ public final class MenuCache {
             list = Collections.emptyList();
         } else {
             list = findAllEnableMenuList();
-            if (myRoles.stream().noneMatch(x -> Sys.ADMIN_ROLE_ID.equals(x.getId()))) {
+            if (myRoles.stream().noneMatch(x -> Sys.ADMIN_ROLE_ID.equalsIgnoreCase(x.getCode()))) {
                 List<Long> menuIdList = new ArrayList<>(list.size());
                 for (Role r : myRoles) {
                     if (CollectionUtils.isEmpty(r.getAuthorities())) {

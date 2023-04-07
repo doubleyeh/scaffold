@@ -10,5 +10,7 @@ import lombok.Data;
 public class RoleMiniVo implements Serializable {
     private Long id;
 
+    private String code;
+
     private String roleName;
 }

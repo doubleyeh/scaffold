@@ -18,6 +18,8 @@ import com.mok.scaffold.modules.sys.vo.RoleMiniVo;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 
+import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.dev33.satoken.annotation.SaIgnore;
 import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
@@ -28,6 +30,7 @@ public class RoleApi {
     private final RoleService roleService;
 
     @PostMapping
+    @SaCheckPermission(value = "role:add", orRole = Sys.ADMIN_ROLE_ID)
     public R<Role> add(@RequestBody @Validated final Role role) {
         Role result = roleService.saveOrUpdate(role);
         RoleCache.clearAllEnableRoleList();
@@ -35,6 +38,7 @@ public class RoleApi {
     }
 
     @GetMapping
+    @SaCheckPermission(value = "role:list", orRole = Sys.ADMIN_ROLE_ID)
     public R<Page<Role>> search(@QuerydslPredicate(root = Role.class) Predicate predicate, final Pageable pageable) {
         if (predicate == null)
             predicate = new BooleanBuilder();
@@ -43,12 +47,14 @@ public class RoleApi {
     }
 
     @GetMapping("/{id}")
+    @SaCheckPermission(value = "role:detail", orRole = Sys.ADMIN_ROLE_ID)
     public R<Role> detail(@PathVariable final Long id) {
         final Optional<Role> role = roleService.get(id);
         return role.map(R::success).orElseGet(() -> R.error("未找到信息"));
     }
 
     @PutMapping
+    @SaCheckPermission(value = "role:edit", orRole = Sys.ADMIN_ROLE_ID)
     public R<Role> update(@RequestBody @Validated final Role role) {
         Role result = roleService.saveOrUpdate(role);
         RoleCache.clearAllEnableRoleList();
@@ -56,6 +62,7 @@ public class RoleApi {
     }
 
     @DeleteMapping("/{id}")
+    @SaCheckPermission(value = "role:delete", orRole = Sys.ADMIN_ROLE_ID)
     public R<Boolean> delete(@PathVariable final Long id) {
         if (roleService.deleteById(id)) {
             RoleCache.clearAllEnableRoleList();
@@ -65,6 +72,7 @@ public class RoleApi {
     }
 
     @GetMapping("/options")
+    @SaIgnore
     public R<List<RoleMiniVo>> listOptions() {
         return R.success(RoleCache.findAllEnableRoleList());
     }

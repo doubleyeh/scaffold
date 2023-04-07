@@ -20,6 +20,7 @@ public class SaTokenConfigure implements WebMvcConfigurer {
     public void addInterceptors(final InterceptorRegistry registry) {
         // 跨域拦截器需放在最上面
         registry.addInterceptor(corsInterceptor).addPathPatterns("/**");
+        //registry.addInterceptor(new SaInterceptor()).addPathPatterns("/**");
         // 注册 Sa-Token 拦截器，校验规则为 StpUtil.checkLogin() 登录校验。
         registry.addInterceptor(new SaInterceptor(handle -> StpUtil.checkLogin())).addPathPatterns("/**")
             .excludePathPatterns("/auth/login");

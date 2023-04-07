@@ -17,7 +17,7 @@
         :inline-message="true"
       >
         <el-row :gutter="35">
-          <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+          <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
             <el-form-item label="上级菜单" prop="parentId" required>
               <el-tree-select
                 ref="menuTreeSelect"
@@ -31,7 +31,7 @@
               />
             </el-form-item>
           </el-col>
-          <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+          <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
             <el-form-item label="菜单类型" prop="type" required>
               <el-radio-group v-model="state.ruleForm.type">
                 <el-radio :label="1">菜单</el-radio>
@@ -82,6 +82,11 @@
               </el-form-item>
             </el-col>
           </template>
+          <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+            <el-form-item label="权限标识" prop="permission" required>
+              <el-input v-model="state.ruleForm.permission" placeholder="权限标识" clearable> </el-input>
+            </el-form-item>
+          </el-col>
           <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
             <el-form-item label="菜单排序" prop="sort">
               <el-input-number
@@ -164,6 +169,7 @@ const rules = reactive<FormRules>({
   routerPath: [{ required: true, message: '请输入路由路径', trigger: 'blur' }],
   component: [{ required: true, message: '请输入组件路径', trigger: 'blur' }],
   icon: [{ required: true, message: '请选择菜单图标', trigger: 'blur' }],
+  permission: [{ required: true, message: '请输入权限标识', trigger: 'blur' }],
 });
 
 // 引入组件
@@ -191,6 +197,7 @@ const state = reactive({
     isFixed: false, // 是否固定
     link: '', // 外链/内嵌时链接地址（http:xxx.com），开启外链条件，`1、link: 链接地址不为空`
     isEmbedded: false, // 是否内嵌，开启条件，`1、isEmbedded:true 2、link：链接地址不为空`
+    permission: '',
   },
   menuList: [] as any[], // 上级菜单数据
   treeDefaultKeys: [] as any[],

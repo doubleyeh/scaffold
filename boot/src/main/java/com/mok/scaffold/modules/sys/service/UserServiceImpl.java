@@ -92,6 +92,11 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
     @Override
     @Transactional(rollbackOn = Exception.class)
     public User addUser(User user) {
+        Optional<User> exists = findByUserName(user.getUserName());
+        if (exists.isPresent()) {
+            throw new RuntimeException("用户名[" + user.getUserName() + "]已存在");
+        }
+
         if (!CollectionUtils.isEmpty(user.getRoles())) {
             List<Role> roleList =
                 roleRepository.findAllById(user.getRoles().stream().map(Role::getId).collect(Collectors.toList()));

@@ -17,6 +17,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import com.mok.scaffold.common.R;
 
 import cn.dev33.satoken.exception.NotLoginException;
+import cn.dev33.satoken.exception.NotPermissionException;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -62,6 +63,13 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> notLogin(NotLoginException e) {
         log.error("未登录:{}", e.getLocalizedMessage());
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+    }
+
+    @ExceptionHandler(value = NotPermissionException.class)
+    @ResponseStatus(code = HttpStatus.OK)
+    public R<String> notLogin(NotPermissionException e) {
+        log.error("无权限:", e);
+        return R.error("您没有权限执行当前操作");
     }
 
     @ExceptionHandler(value = Exception.class)

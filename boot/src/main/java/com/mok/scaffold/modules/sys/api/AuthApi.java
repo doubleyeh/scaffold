@@ -14,6 +14,8 @@ import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.service.UserService;
 import com.mok.scaffold.modules.sys.vo.UserInfoVo;
 
+import cn.dev33.satoken.annotation.SaCheckLogin;
+import cn.dev33.satoken.annotation.SaIgnore;
 import cn.dev33.satoken.secure.BCrypt;
 import cn.dev33.satoken.stp.SaTokenInfo;
 import cn.dev33.satoken.stp.StpUtil;
@@ -33,6 +35,7 @@ public class AuthApi {
     @PostMapping("/login")
     @ResponseStatus(code = HttpStatus.OK)
     @ResponseBody
+    @SaIgnore
     public Object doLogin(@RequestBody LoginUserDto userDto) {
         final Optional<User> user = userService.findByUserName(userDto.getUsername());
 
@@ -55,6 +58,7 @@ public class AuthApi {
     }
 
     @GetMapping("/userinfo")
+    @SaCheckLogin
     public R<UserInfoVo> userinfo() {
         StpUtil.checkLogin();
         final String userName = StpUtil.getLoginIdAsString();
@@ -63,6 +67,7 @@ public class AuthApi {
     }
 
     @PostMapping("/logout")
+    @SaCheckLogin
     public R<Boolean> logout() {
         RoleCache.clearLoginUserRoles(StpUtil.getLoginId(""));
         StpUtil.logout();

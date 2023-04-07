@@ -84,7 +84,7 @@ public interface CurdService<T, ID> {
      * 根据主键查询
      *
      * @param id 主键
-     * @return 查询结果,无结果时返回{@code null}
+     * @return 查询结果, 无结果时返回{@code null}
      */
     Optional<T> get(ID id);
 
@@ -92,14 +92,14 @@ public interface CurdService<T, ID> {
      * 根据多个主键查询
      *
      * @param ids 主键集合
-     * @return 查询结果,如果无结果返回空集合
+     * @return 查询结果, 如果无结果返回空集合
      */
     List<T> query(Iterable<ID> ids);
 
     /**
      * 查询所有结果
      *
-     * @return 所有结果,如果无结果则返回空集合
+     * @return 所有结果, 如果无结果则返回空集合
      */
     List<T> queryAll();
 

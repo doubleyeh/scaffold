@@ -36,6 +36,12 @@ public class RoleServiceImpl extends CurdServiceImpl<Role, Long, RoleRepository>
 
     @Override
     public Role saveOrUpdate(Role role) {
+        QRole qRole = QRole.role;
+        Long roleId = jpaQueryFactory.select(qRole.id).from(qRole).where(qRole.code.eq(role.getCode())).fetchOne();
+        if (!Objects.equals(roleId, role.getId())) {
+            throw new RuntimeException("角色编码[" + role.getCode() + "]已存在");
+        }
+
         if (!CollectionUtils.isEmpty(role.getAuthorities())) {
             List<Menu> menus = menuRepository
                 .findAllById(role.getAuthorities().stream().map(Menu::getId).distinct().collect(Collectors.toList()));

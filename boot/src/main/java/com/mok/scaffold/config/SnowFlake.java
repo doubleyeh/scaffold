@@ -24,7 +24,9 @@ public final class SnowFlake implements IdentifierGenerator {
 
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
-    /** 每一部分占用的位数 */
+    /**
+     * 每一部分占用的位数
+     */
     private final long workerIdBits = 5L;
 
     private final long datacenterIdBits = 5L;

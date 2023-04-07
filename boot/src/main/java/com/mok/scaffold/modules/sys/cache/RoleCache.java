@@ -18,6 +18,7 @@ import com.mok.scaffold.common.utils.SpringContextHolder;
 import com.mok.scaffold.modules.sys.entity.Role;
 import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.service.RoleService;
+import com.mok.scaffold.modules.sys.service.UserService;
 import com.mok.scaffold.modules.sys.vo.RoleMiniVo;
 
 import cn.dev33.satoken.stp.StpUtil;
@@ -31,11 +32,13 @@ public class RoleCache {
     private static final RoleService roleService;
     private static final StringRedisTemplate redisTemplate;
     private static final ObjectMapper objectMapper;
+    private static final UserService userService;
 
     static {
         objectMapper = SpringContextHolder.getBean(ObjectMapper.class);
         roleService = SpringContextHolder.getBean(RoleService.class);
         redisTemplate = SpringContextHolder.getBean(StringRedisTemplate.class);
+        userService = SpringContextHolder.getBean(UserService.class);
     }
 
     /**
@@ -85,7 +88,6 @@ public class RoleCache {
                 cursor.close();
             }
         }
-
     }
 
     public static Set<Role> getLoginUserRoles() {
@@ -102,7 +104,14 @@ public class RoleCache {
         } catch (JsonProcessingException e) {
             log.error("读取用户缓存角色列表失败:", e);
         }
-        return Collections.emptySet();
+
+        Optional<User> user = userService.findByUserName(StpUtil.getLoginId(""));
+        if (!user.isPresent()) {
+            return Collections.emptySet();
+        }
+        User u = user.get();
+        RoleCache.cacheLoginUserRoles(u);
+        return u.getRoles();
     }
 
     public static void cacheLoginUserRoles(User user) {

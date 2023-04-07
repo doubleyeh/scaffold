@@ -16,6 +16,7 @@ import com.mok.scaffold.modules.sys.vo.UserVo;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
@@ -26,11 +27,13 @@ public class UserApi {
     private final UserService userService;
 
     @PostMapping
+    @SaCheckPermission(value = "user:add", orRole = Sys.ADMIN_ROLE_ID)
     public R<User> add(@RequestBody @Validated final User user) {
         return R.success(userService.addUser(user));
     }
 
     @GetMapping
+    @SaCheckPermission(value = "user:list", orRole = Sys.ADMIN_ROLE_ID)
     public R<Page<UserVo>> search(@QuerydslPredicate(root = User.class) Predicate predicate, final Pageable pageable) {
         if (predicate == null)
             predicate = new BooleanBuilder();
@@ -39,6 +42,7 @@ public class UserApi {
     }
 
     @GetMapping("/{id}")
+    @SaCheckPermission(value = "user:detail", orRole = Sys.ADMIN_ROLE_ID)
     public R<User> detail(@PathVariable final Long id) {
         final Optional<User> opt = userService.get(id);
         if (!opt.isPresent()) {
@@ -50,6 +54,7 @@ public class UserApi {
     }
 
     @PutMapping
+    @SaCheckPermission(value = "user:edit", orRole = Sys.ADMIN_ROLE_ID)
     public R<User> update(@RequestBody @Validated final User user) {
         User updateUser = userService.updateUser(user);
         updateUser.setPassword("");
@@ -57,6 +62,7 @@ public class UserApi {
     }
 
     @DeleteMapping("/{id}")
+    @SaCheckPermission(value = "user:detail", orRole = Sys.ADMIN_ROLE_ID)
     public R<Boolean> delete(@PathVariable final Long id) {
         if (userService.deleteById(id)) {
             return R.success(true);

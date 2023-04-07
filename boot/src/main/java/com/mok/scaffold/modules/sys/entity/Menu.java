@@ -56,8 +56,14 @@ public class Menu extends BaseEntity {
     /**
      * 组件路径
      */
-    @Column(length = 30)
+    @Column(length = 64)
     private String component;
+
+    /**
+     * 权限标识
+     */
+    @Column(length = 32)
+    private String permission;
 
     /**
      * 链接地址

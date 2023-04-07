@@ -31,6 +31,11 @@ public class Role extends BaseEntity {
     @NotBlank(message = "角色名称不允许为空")
     private String roleName;
 
+    @Column(length = 50)
+    @Length(max = 50, message = "角色编码最长50字符")
+    @NotBlank(message = "角色编码不允许为空")
+    private String code;
+
     /** 禁用 启用 */
     private Boolean state;
 

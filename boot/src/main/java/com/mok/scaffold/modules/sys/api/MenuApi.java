@@ -20,7 +20,6 @@ import com.mok.scaffold.modules.sys.cache.RoleCache;
 import com.mok.scaffold.modules.sys.convert.MenuConvert;
 import com.mok.scaffold.modules.sys.entity.Menu;
 import com.mok.scaffold.modules.sys.entity.Role;
-import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.service.MenuService;
 import com.mok.scaffold.modules.sys.service.UserService;
 import com.mok.scaffold.modules.sys.vo.MenuVo;
@@ -28,7 +27,8 @@ import com.mok.scaffold.modules.sys.vo.Router;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 
-import cn.dev33.satoken.stp.StpUtil;
+import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.dev33.satoken.annotation.SaIgnore;
 import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
@@ -43,11 +43,13 @@ public class MenuApi {
     private final MenuConvert menuConvert;
 
     @PostMapping
+    @SaCheckPermission(value = "menu:add", orRole = Sys.ADMIN_ROLE_ID)
     public R<Menu> add(@RequestBody @Validated final Menu menu) {
         return R.success(menuService.add(menu));
     }
 
     @GetMapping
+    @SaCheckPermission(value = "menu:list", orRole = Sys.ADMIN_ROLE_ID)
     public R<List<MenuVo>> search(@QuerydslPredicate(root = Menu.class) Predicate predicate, final Pageable pageable) {
         if (predicate == null)
             predicate = new BooleanBuilder();
@@ -58,17 +60,20 @@ public class MenuApi {
     }
 
     @GetMapping("/{id}")
+    @SaCheckPermission(value = "menu:detail", orRole = Sys.ADMIN_ROLE_ID)
     public R<Menu> detail(@PathVariable final Long id) {
         final Optional<Menu> Menu = menuService.get(id);
         return Menu.map(R::success).orElseGet(() -> R.error("未找到信息"));
     }
 
     @PutMapping
+    @SaCheckPermission(value = "menu:edit", orRole = Sys.ADMIN_ROLE_ID)
     public R<Menu> update(@RequestBody @Validated final Menu menu) {
         return R.success(menuService.update(menu));
     }
 
     @DeleteMapping("/{id}")
+    @SaCheckPermission(value = "menu:delete", orRole = Sys.ADMIN_ROLE_ID)
     public R<Boolean> delete(@PathVariable final Long id) {
         if (menuService.deleteById(id)) {
             return R.success(true);
@@ -77,18 +82,9 @@ public class MenuApi {
     }
 
     @GetMapping("/router")
+    @SaIgnore
     public R<List<Router>> userRouters() {
         Set<Role> roles = RoleCache.getLoginUserRoles();
-
-        if (CollectionUtils.isEmpty(roles)) {
-            Optional<User> user = userService.findByUserName(StpUtil.getLoginId(""));
-            if (!user.isPresent()) {
-                return R.error("用户不存在");
-            }
-            roles = user.get().getRoles();
-            RoleCache.cacheLoginUserRoles(user.get());
-        }
-
         List<MenuVo> list = MenuCache.findUserMenuList(roles);
         return R.success(RouterUtil.buildRouter(list));
     }

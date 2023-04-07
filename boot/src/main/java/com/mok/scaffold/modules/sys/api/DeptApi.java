@@ -21,6 +21,7 @@ import com.mok.scaffold.modules.sys.vo.DeptVo;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
@@ -33,11 +34,13 @@ public class DeptApi {
     private final DeptConvert deptConvert;
 
     @PostMapping
+    @SaCheckPermission(value = "dept:add", orRole = Sys.ADMIN_ROLE_ID)
     public R<Dept> add(@RequestBody @Validated final Dept dept) {
         return R.success(deptService.add(dept));
     }
 
     @GetMapping
+    @SaCheckPermission(value = "dept:list", orRole = Sys.ADMIN_ROLE_ID)
     public R<List<DeptVo>> search(@QuerydslPredicate(root = Dept.class) Predicate predicate, final Pageable pageable) {
         if (predicate == null)
             predicate = new BooleanBuilder();
@@ -48,17 +51,20 @@ public class DeptApi {
     }
 
     @GetMapping("/{id}")
+    @SaCheckPermission(value = "dept:detail", orRole = Sys.ADMIN_ROLE_ID)
     public R<Dept> detail(@PathVariable final Long id) {
         final Optional<Dept> Menu = deptService.get(id);
         return Menu.map(R::success).orElseGet(() -> R.error("未找到信息"));
     }
 
     @PutMapping
+    @SaCheckPermission(value = "dept:edit", orRole = Sys.ADMIN_ROLE_ID)
     public R<Dept> update(@RequestBody @Validated final Dept dept) {
         return R.success(deptService.update(dept));
     }
 
     @DeleteMapping("/{id}")
+    @SaCheckPermission(value = "dept:delete", orRole = Sys.ADMIN_ROLE_ID)
     public R<Boolean> delete(@PathVariable final Long id) {
         if (deptService.deleteById(id)) {
             return R.success(true);
