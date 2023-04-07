@@ -86,6 +86,7 @@ public class MenuApi {
                 return R.error("用户不存在");
             }
             roles = user.get().getRoles();
+            RoleCache.cacheLoginUserRoles(user.get());
         }
 
         List<MenuVo> list = MenuCache.findUserMenuList(roles);

@@ -3,13 +3,12 @@ package com.mok.scaffold.modules.sys.cache;
 import static com.mok.scaffold.common.constant.RedisKeys.ALL_ENABLE_ROLE_LIST_KEY;
 import static com.mok.scaffold.common.constant.RedisKeys.LOGIN_USER_ROLES_KEY;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 import org.apache.logging.log4j.util.Strings;
+import org.springframework.data.redis.core.Cursor;
+import org.springframework.data.redis.core.ScanOptions;
 import org.springframework.data.redis.core.StringRedisTemplate;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -71,6 +70,22 @@ public class RoleCache {
      */
     public static void clearAllEnableRoleList() {
         redisTemplate.delete(ALL_ENABLE_ROLE_LIST_KEY);
+        // 删除所有登录用户的角色
+        String loginUserKey = "sys:login:user:*";
+        Set<String> keys = new HashSet<>(1000);
+        Cursor<String> cursor = null;
+        try {
+            cursor = redisTemplate.scan(ScanOptions.scanOptions().match(loginUserKey).count(1000).build());
+            while (cursor.hasNext()) {
+                keys.add(cursor.next());
+            }
+            redisTemplate.delete(keys);
+        } finally {
+            if (Objects.nonNull(cursor)) {
+                cursor.close();
+            }
+        }
+
     }
 
     public static Set<Role> getLoginUserRoles() {
