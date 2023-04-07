@@ -7,8 +7,10 @@ boot/target/
 boot/.idea/
 boot/logs/
 boot/*.iml
+boot/.mvn/*
 
 
 ### frontend ###
 web/node_modules/
 web/.git/
+web/**.log

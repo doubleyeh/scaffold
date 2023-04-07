@@ -1,5 +1,6 @@
 package com.mok.scaffold.modules.sys.vo;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.mok.scaffold.modules.sys.entity.Menu;
@@ -13,5 +14,5 @@ import lombok.ToString;
 @ToString(callSuper = true)
 public class MenuVo extends Menu {
 
-    private List<MenuVo> children;
+    private List<MenuVo> children = new ArrayList<>();
 }

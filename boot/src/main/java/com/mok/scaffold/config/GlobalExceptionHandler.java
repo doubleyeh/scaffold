@@ -67,9 +67,9 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(value = NotPermissionException.class)
     @ResponseStatus(code = HttpStatus.OK)
-    public R<String> notLogin(NotPermissionException e) {
+    public ResponseEntity<String> noPerm(NotPermissionException e) {
         log.error("无权限:", e);
-        return R.error("您没有权限执行当前操作");
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
     }
 
     @ExceptionHandler(value = Exception.class)

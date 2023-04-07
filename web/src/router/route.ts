@@ -30,6 +30,25 @@ declare module 'vue-router' {
 	}
 }
 
+export const homeRoutes: Array<any> = [
+  {
+    path: '/home',
+    name: 'home',
+    component: 'home/index.vue',
+    meta: {
+      title: 'message.router.home',
+      isLink: '',
+      isHide: false,
+      isKeepAlive: true,
+      isAffix: true,
+      isIframe: false,
+      roles: [],
+      icon: 'iconfont icon-shouye',
+    },
+    children: [],
+  },
+];
+
 /**
  * 定义动态路由
  * 前端添加路由，请在顶级节点的 `children 数组` 里添加

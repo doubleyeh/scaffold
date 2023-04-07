@@ -38,7 +38,8 @@ public class RouterUtil {
     }
 
     public static List<Router> buildRouter(List<MenuVo> list) {
-        List<MenuVo> treeList = transToTree(list);
+        List<MenuVo> menuList = list.stream().filter(x->Objects.equals(x.getType(), 1)).collect(Collectors.toList());
+        List<MenuVo> treeList = transToTree(menuList);
 
         return menuToRouter(treeList);
     }

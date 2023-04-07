@@ -1,11 +1,14 @@
 package com.mok.scaffold.modules.sys.cache;
 
+import static cn.dev33.satoken.exception.NotLoginException.TOKEN_TIMEOUT;
+import static cn.dev33.satoken.exception.NotLoginException.TOKEN_TIMEOUT_MESSAGE;
 import static com.mok.scaffold.common.constant.RedisKeys.ALL_ENABLE_ROLE_LIST_KEY;
 import static com.mok.scaffold.common.constant.RedisKeys.LOGIN_USER_ROLES_KEY;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
+import cn.dev33.satoken.exception.NotLoginException;
 import org.apache.logging.log4j.util.Strings;
 import org.springframework.data.redis.core.Cursor;
 import org.springframework.data.redis.core.ScanOptions;
@@ -92,22 +95,21 @@ public class RoleCache {
 
     public static Set<Role> getLoginUserRoles() {
         String key = String.format(LOGIN_USER_ROLES_KEY, StpUtil.getLoginId(""));
-        if (!Boolean.TRUE.equals(redisTemplate.hasKey(key))) {
-            return Collections.emptySet();
-        }
-        String json = redisTemplate.opsForValue().get(key);
-        if (Strings.isBlank(json)) {
-            return Collections.emptySet();
-        }
-        try {
-            return objectMapper.readValue(json, new TypeReference<Set<Role>>() {});
-        } catch (JsonProcessingException e) {
-            log.error("读取用户缓存角色列表失败:", e);
+        if (Boolean.TRUE.equals(redisTemplate.hasKey(key))) {
+            String json = redisTemplate.opsForValue().get(key);
+            if (Strings.isBlank(json)) {
+                return Collections.emptySet();
+            }
+            try {
+                return objectMapper.readValue(json, new TypeReference<Set<Role>>() {});
+            } catch (JsonProcessingException e) {
+                log.error("读取用户缓存角色列表失败:", e);
+            }
         }
 
         Optional<User> user = userService.findByUserName(StpUtil.getLoginId(""));
         if (!user.isPresent()) {
-            return Collections.emptySet();
+            throw new NotLoginException(TOKEN_TIMEOUT_MESSAGE, RoleCache.class.getSimpleName() , TOKEN_TIMEOUT);
         }
         User u = user.get();
         RoleCache.cacheLoginUserRoles(u);
