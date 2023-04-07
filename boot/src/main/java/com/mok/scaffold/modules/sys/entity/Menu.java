@@ -40,7 +40,7 @@ public class Menu extends BaseEntity {
     private String name;
 
     /** 唯一 */
-    @Column(nullable = false, unique = true, length = 50)
+    @Column(nullable = false, length = 50)
     private String routerName;
 
     @Column(length = 50)

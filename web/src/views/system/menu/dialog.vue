@@ -8,7 +8,7 @@
     >
       <el-form
         ref="menuDialogFormRef"
-        :rules="rules"
+        :rules="state.rules"
         :model="state.ruleForm"
         size="default"
         label-width="80px"
@@ -154,23 +154,13 @@
 </template>
 
 <script setup lang="ts" name="systemMenuDialog">
-import { defineAsyncComponent, reactive, onMounted, ref, nextTick } from 'vue';
+import { defineAsyncComponent, reactive, onMounted, ref, nextTick, watch } from 'vue';
 import { menuApi } from '/@/api/menu/index';
-import { ElMessage, FormInstance, FormRules } from 'element-plus';
+import { ElMessage, FormInstance } from 'element-plus';
 import { transToOptions } from '/@/utils/arrayOperation';
 
 // 定义子组件向父组件传值/事件
 const emit = defineEmits(['refresh']);
-
-const rules = reactive<FormRules>({
-  parentId: [{ required: true, message: '请选择上级菜单', trigger: 'blur' }],
-  name: [{ required: true, message: '请输入菜单名称', trigger: 'blur' }],
-  routerName: [{ required: true, message: '请输入路由名称', trigger: 'blur' }],
-  routerPath: [{ required: true, message: '请输入路由路径', trigger: 'blur' }],
-  component: [{ required: true, message: '请输入组件路径', trigger: 'blur' }],
-  icon: [{ required: true, message: '请选择菜单图标', trigger: 'blur' }],
-  permission: [{ required: true, message: '请输入权限标识', trigger: 'blur' }],
-});
 
 // 引入组件
 const IconSelector = defineAsyncComponent(() => import('/@/components/iconSelector/index.vue'));
@@ -207,7 +197,33 @@ const state = reactive({
     title: '',
     submitTxt: '',
   },
+  rules: {
+    parentId: [{ required: true, message: '请选择上级菜单', trigger: 'blur' }],
+    name: [{ required: true, message: '请输入菜单名称', trigger: 'blur' }],
+    routerName: [{ required: true, message: '请输入路由名称', trigger: 'blur' }],
+    routerPath: [{ required: true, message: '请输入路由路径', trigger: 'blur' }],
+    component: [{ required: true, message: '请输入组件路径', trigger: 'blur' }],
+    icon: [{ required: true, message: '请选择菜单图标', trigger: 'blur' }],
+    permission: [{ required: true, message: '请输入权限标识', trigger: 'blur' }],
+  },
 });
+
+watch(
+  () => state.ruleForm.type,
+  (nVal: number) => {
+    if (nVal == 2) {
+      state.rules.routerName?.forEach((e: any) => (e.required = false));
+      state.rules.routerPath?.forEach((e: any) => (e.required = false));
+      state.rules.component?.forEach((e: any) => (e.required = false));
+      state.rules.icon?.forEach((e: any) => (e.required = false));
+    } else {
+      state.rules.routerName?.forEach((e: any) => (e.required = true));
+      state.rules.routerPath?.forEach((e: any) => (e.required = true));
+      state.rules.component?.forEach((e: any) => (e.required = true));
+      state.rules.icon?.forEach((e: any) => (e.required = true));
+    }
+  },
+);
 
 //
 const getMenuData = () => {
