@@ -35,7 +35,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/scaffold
     username: postgres
-    password: 123
+    password: postgres
     driver-class-name: org.postgresql.Driver
     type: com.zaxxer.hikari.HikariDataSource
     hikari:
