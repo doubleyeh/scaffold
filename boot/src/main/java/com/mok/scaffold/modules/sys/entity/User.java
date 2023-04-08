@@ -54,6 +54,9 @@ public class User extends BaseEntity {
     @Column(length = 64)
     private String openId;
 
+    @Column(length = 200)
+    private String headPortrait;
+
     /** 性别：0 女， 1男 */
     @Column(length = 1)
     private Integer gender;

@@ -47,6 +47,22 @@ export const homeRoutes: Array<any> = [
     },
     children: [],
   },
+  {
+    path: '/personal',
+    name: 'personal',
+    component: 'personal/index',
+    meta: {
+      title: 'message.router.personal',
+      isLink: '',
+      isHide: true,
+      isKeepAlive: true,
+      isAffix: false,
+      isIframe: false,
+      roles: ['admin', 'common'],
+      icon: 'iconfont icon-gerenzhongxin',
+    },
+    children: [],
+  },
 ];
 
 /**

@@ -133,4 +133,11 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
 
         return update(old);
     }
+
+    @Override
+    public Boolean updatePwd(User user) {
+        user.setPassword(BCrypt.hashpw(user.getPassword()));
+        saveOrUpdate(user);
+        return true;
+    }
 }

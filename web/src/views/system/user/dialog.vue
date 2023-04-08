@@ -1,6 +1,11 @@
 <template>
   <div class="system-user-dialog-container">
-    <el-dialog :title="state.dialog.title" v-model="state.dialog.isShowDialog" width="769px">
+    <el-dialog
+      :title="state.dialog.title"
+      v-model="state.dialog.isShowDialog"
+      width="769px"
+      @close="closeDialog(userDialogFormRef)"
+    >
       <el-form
         ref="userDialogFormRef"
         :rules="rules"
@@ -97,7 +102,7 @@
       </el-form>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="onCancel" size="default">取 消</el-button>
+          <el-button @click="onCancel(userDialogFormRef)" size="default">取 消</el-button>
           <el-button type="primary" @click="onSubmit(userDialogFormRef)" size="default" :loading="state.loading">{{
             state.dialog.submitTxt
           }}</el-button>

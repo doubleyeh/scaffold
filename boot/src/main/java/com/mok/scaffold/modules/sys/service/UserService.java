@@ -35,4 +35,6 @@ public interface UserService extends CurdService<User, Long> {
     User addUser(User user);
 
     User updateUser(User user);
+
+    Boolean updatePwd(User user);
 }

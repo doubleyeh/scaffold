@@ -56,7 +56,7 @@
       </el-form>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="onCancel" size="default">取 消</el-button>
+          <el-button @click="onCancel(deptDialogFormRef)" size="default">取 消</el-button>
           <el-button type="primary" @click="onSubmit(deptDialogFormRef)" size="default">{{
             state.dialog.submitTxt
           }}</el-button>

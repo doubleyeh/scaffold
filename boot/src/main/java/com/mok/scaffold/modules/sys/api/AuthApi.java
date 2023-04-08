@@ -1,9 +1,13 @@
 package com.mok.scaffold.modules.sys.api;
 
+import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.Optional;
 
+import cn.dev33.satoken.exception.NotLoginException;
+import com.mok.scaffold.modules.sys.dto.EditPwdDto;
 import org.springframework.http.HttpStatus;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import com.mok.scaffold.common.R;
@@ -21,6 +25,9 @@ import cn.dev33.satoken.stp.SaTokenInfo;
 import cn.dev33.satoken.stp.StpUtil;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+
+import static cn.dev33.satoken.exception.NotLoginException.TOKEN_TIMEOUT;
+import static cn.dev33.satoken.exception.NotLoginException.TOKEN_TIMEOUT_MESSAGE;
 
 @Slf4j
 @AllArgsConstructor
@@ -60,10 +67,30 @@ public class AuthApi {
     @GetMapping("/userinfo")
     @SaCheckLogin
     public R<UserInfoVo> userinfo() {
-        StpUtil.checkLogin();
         final String userName = StpUtil.getLoginIdAsString();
         final Optional<User> user = userService.findByUserName(userName);
-        return user.map(value -> R.success(userConvert.toInfoVo(value))).orElseGet(() -> R.error("未找到用户信息"));
+        if(user.isPresent()){
+            UserInfoVo userInfoVo = userConvert.toInfoVo(user.get());
+            userInfoVo.setLoginTime(LocalDateTime.now());
+            return R.success(userInfoVo);
+        }
+        return R.error("未找到用户信息");
+    }
+
+    @PostMapping("/update-pwd")
+    @SaCheckLogin
+    public R<Boolean> updatePwd(@Validated @RequestBody EditPwdDto dto) {
+        final Optional<User> user = userService.findByUserName(StpUtil.getLoginIdAsString());
+        if(!user.isPresent()){
+            throw new NotLoginException(TOKEN_TIMEOUT_MESSAGE, this.getClass().getSimpleName(), TOKEN_TIMEOUT);
+        }
+
+        User u = user.get();
+        if (!BCrypt.checkpw(dto.getOldPassword(), u.getPassword())) {
+            return R.error("旧密码错误，请重试");
+        }
+        u.setPassword(dto.getNewPassword());
+        return R.success(userService.updatePwd(u));
     }
 
     @PostMapping("/logout")

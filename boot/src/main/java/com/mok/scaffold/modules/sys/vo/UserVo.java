@@ -44,4 +44,6 @@ public class UserVo implements Serializable {
     private String referrerName;
 
     private LocalDateTime createdTime;
+
+    private String headPortrait;
 }

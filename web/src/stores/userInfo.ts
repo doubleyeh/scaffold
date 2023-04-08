@@ -11,10 +11,12 @@ export const useUserInfo = defineStore('userInfo', {
   state: (): UserInfosState => ({
     userInfos: {
       userName: '',
-      photo: '',
+      headPortrait: '',
+      nickName: '',
       time: 0,
       phone: '',
       gender: 1,
+      loginTime: '',
       roles: [],
       authBtnList: [],
     },

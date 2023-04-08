@@ -10,7 +10,7 @@
         ref="roleDialogFormRef"
         :model="state.ruleForm"
         size="default"
-        :rules="rules"
+        :rules="state.rules"
         label-width="90px"
         :validate-on-rule-change="true"
         :status-icon="true"
@@ -20,6 +20,11 @@
           <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
             <el-form-item label="角色名称" required prop="roleName">
               <el-input v-model="state.ruleForm.roleName" placeholder="请输入角色名称" clearable></el-input>
+            </el-form-item>
+          </el-col>
+          <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+            <el-form-item label="角色编码" required prop="code">
+              <el-input v-model="state.ruleForm.code" placeholder="请输入角色编码" clearable></el-input>
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
@@ -60,7 +65,7 @@
 </template>
 
 <script setup lang="ts" name="systemRoleDialog">
-import { ElMessage, FormInstance, FormRules } from 'element-plus';
+import { ElMessage, FormInstance } from 'element-plus';
 import { nextTick, onMounted, reactive, ref } from 'vue';
 import { roleApi } from '/@/api/role/index';
 import { menuApi } from '/@/api/menu/index';
@@ -69,11 +74,6 @@ import { transToOptions } from '/@/utils/arrayOperation';
 // 定义子组件向父组件传值/事件
 const emit = defineEmits(['refresh']);
 
-const rules = reactive<FormRules>({
-  roleName: [{ required: true, message: '请输入角色名称', trigger: 'blur' }],
-  menuIds: [{ required: true, message: '请选择菜单权限', trigger: 'blur' }],
-});
-
 // 定义变量内容
 const menuTreeSelect = ref();
 const roleDialogFormRef = ref();
@@ -81,6 +81,7 @@ const state = reactive({
   ruleForm: {
     roleName: '', // 角色名称
     state: true, // 角色状态
+    code: '',
     menuIds: [],
     authorities: [] as any[],
   },
@@ -90,6 +91,11 @@ const state = reactive({
     type: '',
     title: '',
     submitTxt: '',
+  },
+  rules: {
+    roleName: [{ required: true, message: '请输入角色名称', trigger: 'blur' }],
+    code: [{ required: true, message: '请输入角色编码', trigger: 'blur' }],
+    menuIds: [{ required: true, message: '请选择菜单权限', trigger: 'blur' }],
   },
 });
 

@@ -29,5 +29,12 @@ export function useLoginApi() {
         method: 'get',
       });
     },
+    editPwd: (data: object) => {
+      return request({
+        url: '/api/auth/update-pwd',
+        method: 'post',
+        data,
+      });
+    },
   };
 }

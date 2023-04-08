@@ -1,6 +1,7 @@
 package com.mok.scaffold.modules.sys.vo;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -19,4 +20,8 @@ public class UserInfoVo implements Serializable {
 
     /** 性别：0 女， 1男 */
     private Integer gender;
+
+    private String headPortrait;
+
+    private LocalDateTime loginTime;
 }
