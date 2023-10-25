@@ -3,14 +3,14 @@ package com.mok.scaffold.common.utils;
 import java.util.Map;
 import java.util.Objects;
 
-import javax.servlet.http.HttpServletRequest;
-
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
+
+import jakarta.servlet.http.HttpServletRequest;
 
 @Component
 public class SpringContextHolder implements ApplicationContextAware {
@@ -34,7 +34,7 @@ public class SpringContextHolder implements ApplicationContextAware {
     @SuppressWarnings("unchecked")
     public static <T> T getBean(String name) {
         checkApplicationContext();
-        return (T)applicationContext.getBean(name);
+        return (T) applicationContext.getBean(name);
     }
 
     // 从静态变量ApplicationContext中取得Bean, 自动转型为所赋值对象的类型.
@@ -45,7 +45,7 @@ public class SpringContextHolder implements ApplicationContextAware {
         @SuppressWarnings("rawtypes")
         Map beanMaps = applicationContext.getBeansOfType(clazz);
         if (!beanMaps.isEmpty()) {
-            return (T)beanMaps.values().iterator().next();
+            return (T) beanMaps.values().iterator().next();
         } else {
             return null;
         }
@@ -59,8 +59,8 @@ public class SpringContextHolder implements ApplicationContextAware {
 
     public static HttpServletRequest getRequest() {
         try {
-            return ((ServletRequestAttributes)Objects.requireNonNull(RequestContextHolder.getRequestAttributes()))
-                .getRequest();
+            return ((ServletRequestAttributes) Objects.requireNonNull(RequestContextHolder.getRequestAttributes()))
+                    .getRequest();
         } catch (Exception e) {
             return null;
         }

@@ -8,10 +8,8 @@ import org.springframework.data.domain.AuditorAware;
 import org.springframework.lang.NonNull;
 
 import cn.dev33.satoken.stp.StpUtil;
-import lombok.extern.slf4j.Slf4j;
 
 @Configuration
-@Slf4j
 public class UserAuditor implements AuditorAware<String> {
     @Override
     public @NonNull Optional<String> getCurrentAuditor() {

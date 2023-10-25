@@ -2,8 +2,6 @@ package com.mok.scaffold.common.repository;
 
 import java.io.Serializable;
 
-import javax.persistence.EntityManager;
-
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.support.JpaRepositoryFactory;
 import org.springframework.data.jpa.repository.support.JpaRepositoryFactoryBean;
@@ -13,8 +11,10 @@ import org.springframework.data.repository.core.RepositoryMetadata;
 import org.springframework.data.repository.core.support.RepositoryFactorySupport;
 import org.springframework.lang.NonNull;
 
+import jakarta.persistence.EntityManager;
+
 public class BaseRepositoryFactoryBean<R extends JpaRepository<T, I>, T, I extends Serializable>
-    extends JpaRepositoryFactoryBean<R, T, I> {
+        extends JpaRepositoryFactoryBean<R, T, I> {
 
     public BaseRepositoryFactoryBean(Class<? extends R> repositoryInterface) {
         super(repositoryInterface);
@@ -36,7 +36,7 @@ public class BaseRepositoryFactoryBean<R extends JpaRepository<T, I>, T, I exten
 
         @Override
         protected @NonNull JpaRepositoryImplementation<?, ?> getTargetRepository(RepositoryInformation information,
-            @NonNull EntityManager entityManager) {
+                @NonNull EntityManager entityManager) {
             return new BaseRepositoryImpl<T, I>(information.getDomainType(), em);
         }
 

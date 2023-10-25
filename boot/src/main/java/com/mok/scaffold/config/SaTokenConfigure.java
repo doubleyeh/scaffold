@@ -1,13 +1,12 @@
 package com.mok.scaffold.config;
 
-import javax.annotation.Resource;
-
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import cn.dev33.satoken.interceptor.SaInterceptor;
 import cn.dev33.satoken.stp.StpUtil;
+import jakarta.annotation.Resource;
 
 @Configuration
 public class SaTokenConfigure implements WebMvcConfigurer {
@@ -20,10 +19,10 @@ public class SaTokenConfigure implements WebMvcConfigurer {
     public void addInterceptors(final InterceptorRegistry registry) {
         // 跨域拦截器需放在最上面
         registry.addInterceptor(corsInterceptor).addPathPatterns("/**");
-        //registry.addInterceptor(new SaInterceptor()).addPathPatterns("/**");
+        // registry.addInterceptor(new SaInterceptor()).addPathPatterns("/**");
         // 注册 Sa-Token 拦截器，校验规则为 StpUtil.checkLogin() 登录校验。
         registry.addInterceptor(new SaInterceptor(handle -> StpUtil.checkLogin())).addPathPatterns("/**")
-            .excludePathPatterns("/auth/login");
+                .excludePathPatterns("/auth/login");
     }
 
 }

@@ -1,17 +1,20 @@
 package com.mok.scaffold.modules.sys.entity;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
-import javax.validation.constraints.NotEmpty;
-
 import org.hibernate.annotations.Where;
 import org.hibernate.validator.constraints.Length;
 
 import com.mok.scaffold.common.constant.Sys;
 import com.mok.scaffold.common.entity.BaseEntity;
 
-import lombok.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotEmpty;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 import lombok.experimental.Accessors;
 
 @Data

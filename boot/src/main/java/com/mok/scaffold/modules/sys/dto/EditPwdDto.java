@@ -1,10 +1,9 @@
 package com.mok.scaffold.modules.sys.dto;
 
-import lombok.Data;
-import org.hibernate.validator.constraints.Length;
-
-import javax.validation.constraints.NotEmpty;
 import java.io.Serializable;
+
+import jakarta.validation.constraints.NotEmpty;
+import lombok.Data;
 
 @Data
 public class EditPwdDto implements Serializable {

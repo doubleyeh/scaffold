@@ -2,16 +2,25 @@ package com.mok.scaffold.modules.sys.entity;
 
 import java.util.List;
 
-import javax.persistence.*;
-import javax.validation.constraints.NotBlank;
-
 import org.hibernate.annotations.Where;
 import org.hibernate.validator.constraints.Length;
 
 import com.mok.scaffold.common.constant.Sys;
 import com.mok.scaffold.common.entity.BaseEntity;
 
-import lombok.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 import lombok.experimental.Accessors;
 
 @EqualsAndHashCode(callSuper = true)
@@ -40,7 +49,7 @@ public class Role extends BaseEntity {
     private Boolean state;
 
     @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable(name = "sys_role_menu", joinColumns = {@JoinColumn(name = "role_id")},
-        inverseJoinColumns = {@JoinColumn(name = "menu_id")})
+    @JoinTable(name = "sys_role_menu", joinColumns = { @JoinColumn(name = "role_id") }, inverseJoinColumns = {
+            @JoinColumn(name = "menu_id") })
     private List<Menu> authorities;
 }

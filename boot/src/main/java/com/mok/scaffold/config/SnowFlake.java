@@ -2,8 +2,6 @@ package com.mok.scaffold.config;
 
 import java.io.Serializable;
 
-import javax.annotation.PostConstruct;
-
 import org.hibernate.HibernateException;
 import org.hibernate.engine.spi.SharedSessionContractImplementor;
 import org.hibernate.id.IdentifierGenerator;
@@ -12,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import jakarta.annotation.PostConstruct;
 import lombok.SneakyThrows;
 
 /**
@@ -60,7 +59,7 @@ public final class SnowFlake implements IdentifierGenerator {
         long timestamp = timeGen();
         if (timestamp < lastTimestamp) {
             throw new Exception(String.format("Clock moved backwards.  Refusing to generate id for %d milliseconds",
-                lastTimestamp - timestamp));
+                    lastTimestamp - timestamp));
         }
         long sequenceBits = 12L;
         if (timestamp == lastTimestamp) {
@@ -80,9 +79,9 @@ public final class SnowFlake implements IdentifierGenerator {
         long datacenterIdShift = sequenceBits + workerIdBits;
         long timestampShift = sequenceBits + workerIdBits + datacenterIdBits;
         return (timestamp - twepoch) << timestampShift // 时间戳部分
-            | datacenterId << datacenterIdShift // 数据中心部分
-            | workerId << sequenceBits // 机器标识部分
-            | sequence; // 序列号部分
+                | datacenterId << datacenterIdShift // 数据中心部分
+                | workerId << sequenceBits // 机器标识部分
+                | sequence; // 序列号部分
     }
 
     private long tilNextMillis() {

@@ -6,8 +6,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import javax.transaction.Transactional;
-
 import org.apache.logging.log4j.util.Strings;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -31,6 +29,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 
 import cn.dev33.satoken.secure.BCrypt;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 
 @Service
@@ -51,15 +50,15 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
         List<UserVo> voList = userConvert.toVoList(page.getContent());
 
         // 推荐人
-        List<Long> referrerIdList =
-            voList.stream().map(UserVo::getReferrerId).filter(Objects::nonNull).collect(Collectors.toList());
+        List<Long> referrerIdList = voList.stream().map(UserVo::getReferrerId).filter(Objects::nonNull)
+                .collect(Collectors.toList());
         if (!CollectionUtils.isEmpty(referrerIdList)) {
             QUser qUser = QUser.user;
             List<Tuple> tuples = jpaQueryFactory.select(qUser.id, qUser.userName).from(qUser)
-                .where(ExpressionUtils.in(qUser.id, referrerIdList)).fetch();
+                    .where(ExpressionUtils.in(qUser.id, referrerIdList)).fetch();
             for (UserVo vo : voList) {
-                Optional<Tuple> opt =
-                    tuples.stream().filter(x -> Objects.equals(vo.getReferrerId(), x.get(qUser.id))).findFirst();
+                Optional<Tuple> opt = tuples.stream().filter(x -> Objects.equals(vo.getReferrerId(), x.get(qUser.id)))
+                        .findFirst();
                 opt.ifPresent(tuple -> vo.setReferrerName(tuple.get(qUser.userName)));
             }
         }
@@ -98,8 +97,8 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
         }
 
         if (!CollectionUtils.isEmpty(user.getRoles())) {
-            List<Role> roleList =
-                roleRepository.findAllById(user.getRoles().stream().map(Role::getId).collect(Collectors.toList()));
+            List<Role> roleList = roleRepository
+                    .findAllById(user.getRoles().stream().map(Role::getId).collect(Collectors.toList()));
             user.setRoles(new HashSet<>(roleList));
         }
 
@@ -126,8 +125,8 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
         old.setUserType(user.getUserType());
 
         if (!CollectionUtils.isEmpty(user.getRoles())) {
-            List<Role> roleList =
-                roleRepository.findAllById(user.getRoles().stream().map(Role::getId).collect(Collectors.toList()));
+            List<Role> roleList = roleRepository
+                    .findAllById(user.getRoles().stream().map(Role::getId).collect(Collectors.toList()));
             old.setRoles(new HashSet<>(roleList));
         }
 
