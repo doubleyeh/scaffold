@@ -1,17 +1,18 @@
 # scaffold
 
 #### 介绍
-spring boot 2.7.x  jpa querydsl-jpa sa-token 练习项目
+spring boot 3.1.x  jpa querydsl-jpa5.0 sa-token 练习项目 jdk17+
 
 #### 软件架构
-spring boot2.7 + postgresql + vue-next-admin
+spring boot3.1.5 + postgresql + vue-next-admin
 
 
 #### 使用说明
 
 1.  暂未导出数据库脚本
 2.  boot 接口
-3.  web  前端
+3.  接口瘦身运行 java -Dloader.path =./lib -jar app.jar
+4.  web  前端
 
 #### 参与贡献
 
@@ -23,6 +24,6 @@ spring boot2.7 + postgresql + vue-next-admin
 
 #### 组件
 
-1. SpringBoot 2.7.x
+1. SpringBoot 3.1.x
 2. Sa-Token 权限验证
 3. 前端vue-next-admin[https://gitee.com/lyt-top/vue-next-admin]
