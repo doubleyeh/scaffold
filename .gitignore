@@ -8,6 +8,7 @@ boot/.idea/
 boot/logs/
 boot/*.iml
 boot/.mvn/*
+.idea/*
 
 
 ### frontend ###
