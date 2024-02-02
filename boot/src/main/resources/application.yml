@@ -20,18 +20,17 @@ spring:
     redis:
       repositories:
         enabled: false
-  redis:
-    database: 9
-    host: localhost
-    port: 6379
-    password:
-    timeout: 3000
-    lettuce:
-      pool:
-        max-active: 20
-        max-wait: -1
-        max-idle: 8
-        min-idle: 0
+      database: 9
+      host: localhost
+      port: 6379
+      password:
+      timeout: 3000
+      lettuce:
+        pool:
+          max-active: 20
+          max-wait: -1
+          max-idle: 8
+          min-idle: 0
   datasource:
     url: jdbc:postgresql://localhost:5432/scaffold
     username: postgres
@@ -67,8 +66,6 @@ sa-token:
   token-name: Authorization
   # token有效期，单位s 默认30天, -1代表永不过期
   timeout: 2592000
-  # token临时有效期 (指定时间内无操作就视为token过期) 单位: 秒
-  activity-timeout: -1
   # 是否允许同一账号并发登录 (为true时允许一起登录, 为false时新登录挤掉旧登录)
   is-concurrent: true
   # 在多人登录同一账号时，是否共用一个token (为true时所有登录共用一个token, 为false时每次登录新建一个token)
