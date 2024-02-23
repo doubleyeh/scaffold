@@ -34,11 +34,6 @@ public class UserVo implements Serializable {
 
     private Set<Role> roles;
 
-    /**
-     * 推荐人ID
-     */
-    private Long referrerId;
-
     private Integer userType;
 
     private String referrerName;

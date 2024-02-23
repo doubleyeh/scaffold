@@ -1,13 +1,13 @@
 package com.mok.scaffold.common.service;
 
-import java.util.List;
-import java.util.Optional;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.relational.core.query.Query;
+import org.springframework.data.relational.core.sql.Select;
 
-import com.querydsl.core.types.OrderSpecifier;
-import com.querydsl.core.types.Predicate;
+import java.util.List;
+import java.util.Optional;
 
 public interface CurdService<T, ID> {
 
@@ -103,5 +103,5 @@ public interface CurdService<T, ID> {
      */
     List<T> queryAll();
 
-    Page<T> searchPage(Predicate predicate, Pageable pageable, OrderSpecifier<?>... orders);
+    Page<T> searchPage(Select select, Pageable pageable, Sort.Order... orders);
 }

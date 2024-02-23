@@ -2,14 +2,13 @@ package com.mok.scaffold;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
-import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.data.jdbc.repository.config.EnableJdbcAuditing;
+import org.springframework.data.jdbc.repository.config.EnableJdbcRepositories;
 
-import com.mok.scaffold.common.repository.BaseRepositoryFactoryBean;
 
-@EnableJpaAuditing
+@EnableJdbcAuditing
 @SpringBootApplication(scanBasePackages = "com.mok.scaffold")
-@EnableJpaRepositories(repositoryFactoryBeanClass = BaseRepositoryFactoryBean.class)
+@EnableJdbcRepositories
 public class App {
 
     public static void main(String[] args) {

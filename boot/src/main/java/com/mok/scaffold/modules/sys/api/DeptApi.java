@@ -18,8 +18,6 @@ import com.mok.scaffold.modules.sys.convert.DeptConvert;
 import com.mok.scaffold.modules.sys.entity.Dept;
 import com.mok.scaffold.modules.sys.service.DeptService;
 import com.mok.scaffold.modules.sys.vo.DeptVo;
-import com.querydsl.core.BooleanBuilder;
-import com.querydsl.core.types.Predicate;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import lombok.AllArgsConstructor;

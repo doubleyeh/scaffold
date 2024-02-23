@@ -1,36 +1,35 @@
 package com.mok.scaffold.modules.sys.service;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.stream.Collectors;
-
-import org.apache.logging.log4j.util.Strings;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
-import org.springframework.lang.NonNull;
-import org.springframework.stereotype.Service;
-import org.springframework.util.CollectionUtils;
-
+import cn.dev33.satoken.secure.BCrypt;
 import com.mok.scaffold.common.service.CurdServiceImpl;
 import com.mok.scaffold.modules.sys.convert.UserConvert;
-import com.mok.scaffold.modules.sys.entity.QUser;
+import com.mok.scaffold.modules.sys.dto.UserDto;
 import com.mok.scaffold.modules.sys.entity.Role;
 import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.repository.RoleRepository;
 import com.mok.scaffold.modules.sys.repository.UserRepository;
 import com.mok.scaffold.modules.sys.vo.UserVo;
-import com.querydsl.core.Tuple;
-import com.querydsl.core.types.ExpressionUtils;
-import com.querydsl.core.types.OrderSpecifier;
-import com.querydsl.core.types.Predicate;
-import com.querydsl.jpa.impl.JPAQueryFactory;
-
-import cn.dev33.satoken.secure.BCrypt;
-import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
+import org.apache.logging.log4j.util.Strings;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.relational.core.query.Query;
+import org.springframework.data.relational.core.sql.Expression;
+import org.springframework.data.relational.core.sql.SQL;
+import org.springframework.data.relational.core.sql.Select;
+import org.springframework.data.relational.core.sql.StatementBuilder;
+import org.springframework.lang.NonNull;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @Service
 @AllArgsConstructor
@@ -42,26 +41,16 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
 
     private final UserConvert userConvert;
 
-    private final JPAQueryFactory jpaQueryFactory;
-
     @Override
-    public Page<UserVo> selectPage(Predicate predicate, Pageable pageable, OrderSpecifier<?>... orders) {
-        Page<User> page = searchPage(predicate, pageable, orders);
-        List<UserVo> voList = userConvert.toVoList(page.getContent());
+    public Page<UserVo> selectPage(UserDto dto, Pageable pageable, Sort.Order... orders) {
+        Select select = StatementBuilder.select()
+                .select()
+                .from(SQL.table(User.TABLE_NAME))
+                .where(dto.toSqlFilter())
+                .build();
 
-        // 推荐人
-        List<Long> referrerIdList = voList.stream().map(UserVo::getReferrerId).filter(Objects::nonNull)
-                .collect(Collectors.toList());
-        if (!CollectionUtils.isEmpty(referrerIdList)) {
-            QUser qUser = QUser.user;
-            List<Tuple> tuples = jpaQueryFactory.select(qUser.id, qUser.userName).from(qUser)
-                    .where(ExpressionUtils.in(qUser.id, referrerIdList)).fetch();
-            for (UserVo vo : voList) {
-                Optional<Tuple> opt = tuples.stream().filter(x -> Objects.equals(vo.getReferrerId(), x.get(qUser.id)))
-                        .findFirst();
-                opt.ifPresent(tuple -> vo.setReferrerName(tuple.get(qUser.userName)));
-            }
-        }
+        Page<User> page = searchPage(select, pageable, orders);
+        List<UserVo> voList = userConvert.toVoList(page.getContent());
 
         return new PageImpl<>(voList, pageable, page.getTotalElements());
     }
@@ -89,7 +78,7 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
     }
 
     @Override
-    @Transactional(rollbackOn = Exception.class)
+    @Transactional(rollbackFor = Exception.class)
     public User addUser(User user) {
         Optional<User> exists = findByUserName(user.getUserName());
         if (exists.isPresent()) {
@@ -97,9 +86,9 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
         }
 
         if (!CollectionUtils.isEmpty(user.getRoles())) {
-            List<Role> roleList = roleRepository
+            Iterable<Role> roleList = roleRepository
                     .findAllById(user.getRoles().stream().map(Role::getId).collect(Collectors.toList()));
-            user.setRoles(new HashSet<>(roleList));
+            user.setRoles(StreamSupport.stream(roleList.spliterator(), false).collect(Collectors.toSet()));
         }
 
         user.setPassword(BCrypt.hashpw(user.getPassword()));
@@ -107,7 +96,7 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
     }
 
     @Override
-    @Transactional(rollbackOn = Exception.class)
+    @Transactional(rollbackFor = Exception.class)
     public User updateUser(User user) {
         User old = get(user.getId()).orElse(null);
         if (Objects.isNull(old)) {
@@ -120,14 +109,14 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
         old.setGender(user.getGender());
         old.setState(user.getState());
         old.setNickName(user.getNickName());
-        old.setDept(user.getDept());
+        old.setDeptId(user.getDeptId());
         old.setRoles(user.getRoles());
         old.setUserType(user.getUserType());
 
         if (!CollectionUtils.isEmpty(user.getRoles())) {
-            List<Role> roleList = roleRepository
+            Iterable<Role> roleList = roleRepository
                     .findAllById(user.getRoles().stream().map(Role::getId).collect(Collectors.toList()));
-            old.setRoles(new HashSet<>(roleList));
+            old.setRoles(StreamSupport.stream(roleList.spliterator(), false).collect(Collectors.toSet()));
         }
 
         return update(old);

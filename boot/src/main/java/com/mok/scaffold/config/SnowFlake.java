@@ -1,10 +1,5 @@
 package com.mok.scaffold.config;
 
-import java.io.Serializable;
-
-import org.hibernate.HibernateException;
-import org.hibernate.engine.spi.SharedSessionContractImplementor;
-import org.hibernate.id.IdentifierGenerator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -19,7 +14,7 @@ import lombok.SneakyThrows;
  * @date 2016/11/26
  */
 @Component
-public final class SnowFlake implements IdentifierGenerator {
+public final class SnowFlake {
 
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
@@ -96,9 +91,4 @@ public final class SnowFlake implements IdentifierGenerator {
         return System.currentTimeMillis();
     }
 
-    @SneakyThrows
-    @Override
-    public Serializable generate(SharedSessionContractImplementor session, Object o) throws HibernateException {
-        return nextId();
-    }
 }

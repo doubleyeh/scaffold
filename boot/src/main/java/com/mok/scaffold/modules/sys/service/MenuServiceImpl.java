@@ -1,17 +1,14 @@
 package com.mok.scaffold.modules.sys.service;
 
-import java.util.List;
-import java.util.stream.Collectors;
-
-import org.springframework.stereotype.Service;
-
 import com.mok.scaffold.common.service.CurdServiceImpl;
-import com.mok.scaffold.modules.sys.convert.MenuConvert;
 import com.mok.scaffold.modules.sys.entity.Menu;
 import com.mok.scaffold.modules.sys.repository.MenuRepository;
-import com.mok.scaffold.modules.sys.repository.RoleRepository;
-
 import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @Service
 @AllArgsConstructor
@@ -19,12 +16,9 @@ public class MenuServiceImpl extends CurdServiceImpl<Menu, Long, MenuRepository>
 
     private final MenuRepository repository;
 
-    private final RoleRepository roleRepository;
-    private final MenuConvert menuConvert;
-
     @Override
     public List<Menu> findNotHideList() {
-        List<Menu> list = repository.findAll();
-        return list.stream().filter(x -> !x.getHide()).collect(Collectors.toList());
+        Iterable<Menu> list = repository.findAll();
+        return StreamSupport.stream(list.spliterator(), false).filter(x -> !x.getHide()).collect(Collectors.toList());
     }
 }

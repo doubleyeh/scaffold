@@ -1,19 +1,26 @@
 package com.mok.scaffold.common.service;
 
-import java.io.Serializable;
-import java.util.List;
-import java.util.Optional;
-
+import com.fasterxml.classmate.GenericType;
+import com.mok.scaffold.common.entity.BaseEntity;
+import com.mok.scaffold.common.repository.BaseRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.relational.core.query.Query;
+import org.springframework.data.relational.core.sql.Select;
+import org.springframework.data.relational.core.sql.StatementBuilder;
+import org.springframework.data.relational.core.sql.render.SqlRenderer;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
+import org.springframework.jdbc.core.RowMapper;
 
-import com.mok.scaffold.common.entity.BaseEntity;
-import com.mok.scaffold.common.repository.BaseRepository;
-import com.querydsl.core.types.OrderSpecifier;
-import com.querydsl.core.types.Predicate;
-
-import lombok.extern.slf4j.Slf4j;
+import java.io.Serializable;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @SuppressWarnings("unchecked")
 @Slf4j
@@ -137,7 +144,8 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
      */
     @Override
     public List<T> query(Iterable<ID> ids) {
-        return repository.findAllById(ids);
+        Iterable<T> iterable = repository.findAllById(ids);
+        return StreamSupport.stream(iterable.spliterator(), false).collect(Collectors.toList());
     }
 
     /**
@@ -147,11 +155,11 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
      */
     @Override
     public List<T> queryAll() {
-        return repository.findAll();
+        return (List<T>) repository.findAll();
     }
 
     @Override
-    public Page<T> searchPage(Predicate predicate, Pageable pageable, OrderSpecifier<?>... orders) {
-        return repository.selectPage(predicate, pageable, orders);
+    public Page<T> searchPage(Select select, Pageable pageable, Sort.Order... orders) {
+        return repository.listPage(select, pageable);
     }
 }

@@ -1,18 +1,17 @@
 package com.mok.scaffold.modules.sys.service;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.stream.Collectors;
-
-import org.springframework.stereotype.Service;
-
 import com.mok.scaffold.common.service.CurdServiceImpl;
 import com.mok.scaffold.modules.sys.convert.DeptConvert;
 import com.mok.scaffold.modules.sys.entity.Dept;
 import com.mok.scaffold.modules.sys.repository.DeptRepository;
 import com.mok.scaffold.modules.sys.vo.DeptVo;
-
 import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @Service
 @AllArgsConstructor
@@ -24,8 +23,8 @@ public class DeptServiceImpl extends CurdServiceImpl<Dept, Long, DeptRepository>
 
     @Override
     public List<DeptVo> findDeptTreeList() {
-        List<Dept> list = repository.findAll();
+        Iterable<Dept> list = repository.findAll();
         return deptConvert
-            .toVoList(list.stream().filter(x -> Objects.equals(0, x.getDeleted())).collect(Collectors.toList()));
+            .toVoList(StreamSupport.stream(list.spliterator(), false).filter(x -> Objects.equals(0, x.getDeleted())).collect(Collectors.toList()));
     }
 }
