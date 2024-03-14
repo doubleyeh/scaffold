@@ -5,7 +5,6 @@ import com.mok.scaffold.modules.sys.convert.DeptConvert;
 import com.mok.scaffold.modules.sys.entity.Dept;
 import com.mok.scaffold.modules.sys.repository.DeptRepository;
 import com.mok.scaffold.modules.sys.vo.DeptVo;
-import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,12 +13,16 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @Service
-@AllArgsConstructor
 public class DeptServiceImpl extends CurdServiceImpl<Dept, Long, DeptRepository> implements DeptService {
 
     private final DeptRepository repository;
 
     private final DeptConvert deptConvert;
+
+    public DeptServiceImpl(DeptRepository repository, DeptConvert deptConvert) {
+        this.repository = repository;
+        this.deptConvert = deptConvert;
+    }
 
     @Override
     public List<DeptVo> findDeptTreeList() {

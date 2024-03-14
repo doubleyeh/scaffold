@@ -1,15 +1,15 @@
 package com.mok.scaffold.common.service;
 
+import com.mok.scaffold.common.entity.BaseEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.relational.core.query.Query;
-import org.springframework.data.relational.core.sql.Select;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
-public interface CurdService<T, ID> {
+public interface CurdService<T extends BaseEntity, ID> {
 
     /**
      * 新增
@@ -103,5 +103,11 @@ public interface CurdService<T, ID> {
      */
     List<T> queryAll();
 
-    Page<T> searchPage(Select select, Pageable pageable, Sort.Order... orders);
+    Page<T> searchPage(String tableName, Map<String, Object> conditions, Sort sort, Pageable pageable);
+
+    Map<String,Object> toMap(Object object);
+
+    //Page<T> selectPage(String tableName, Map<String, Object> conditions, Sort sort, Pageable pageable);
+    //
+    //Page<T> selectPage(String sql, String countSql, MapSqlParameterSource parameters, Pageable pageable);
 }

@@ -1,20 +1,19 @@
 package com.mok.scaffold.modules.sys.service;
 
 import com.mok.scaffold.common.service.CurdService;
-import com.mok.scaffold.modules.sys.dto.UserDto;
+import com.mok.scaffold.modules.sys.dto.UserQueryDto;
 import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.vo.UserVo;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.relational.core.query.Query;
 import org.springframework.lang.NonNull;
 
 import java.util.Optional;
 
 public interface UserService extends CurdService<User, Long> {
 
-    Page<UserVo> selectPage(UserDto dto, Pageable pageable, Sort.Order... orders);
+    Page<UserVo> selectPage(UserQueryDto dto, Sort sort, Pageable pageable);
 
     /**
      * 根据用户名查找用户信息

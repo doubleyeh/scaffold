@@ -1,14 +1,11 @@
 package com.mok.scaffold.modules.sys.api;
 
 import java.util.Optional;
-import java.util.function.Predicate;
 
-import com.mok.scaffold.modules.sys.dto.UserDto;
-import com.mok.scaffold.modules.sys.entity.Menu;
+import com.mok.scaffold.modules.sys.dto.UserQueryDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.querydsl.binding.QuerydslPredicate;
-import org.springframework.data.relational.core.query.Query;
+import org.springframework.data.domain.Sort;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,8 +33,8 @@ public class UserApi {
 
     @GetMapping
     @SaCheckPermission(value = "user:list", orRole = Sys.ADMIN_ROLE_ID)
-    public R<Page<UserVo>> search(UserDto queryDto, final Pageable pageable) {
-        final Page<UserVo> page = userService.selectPage(queryDto, pageable);
+    public R<Page<UserVo>> search(UserQueryDto queryDto, final Pageable pageable) {
+        final Page<UserVo> page = userService.selectPage(queryDto, Sort.by(Sort.Direction.DESC,"created_at"), pageable);
         return R.success(page);
     }
 

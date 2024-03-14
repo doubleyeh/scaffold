@@ -1,26 +1,23 @@
 package com.mok.scaffold.modules.sys.api;
 
-import java.util.List;
-import java.util.Optional;
-
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.querydsl.binding.QuerydslPredicate;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
-
+import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.dev33.satoken.annotation.SaIgnore;
 import com.mok.scaffold.common.R;
 import com.mok.scaffold.common.constant.Sys;
 import com.mok.scaffold.modules.sys.cache.RoleCache;
+import com.mok.scaffold.modules.sys.dto.RoleQueryDto;
 import com.mok.scaffold.modules.sys.entity.Role;
 import com.mok.scaffold.modules.sys.service.RoleService;
 import com.mok.scaffold.modules.sys.vo.RoleMiniVo;
-import com.querydsl.core.BooleanBuilder;
-import com.querydsl.core.types.Predicate;
-
-import cn.dev33.satoken.annotation.SaCheckPermission;
-import cn.dev33.satoken.annotation.SaIgnore;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Optional;
 
 @AllArgsConstructor
 @RestController
@@ -39,10 +36,8 @@ public class RoleApi {
 
     @GetMapping
     @SaCheckPermission(value = "role:list", orRole = Sys.ADMIN_ROLE_ID)
-    public R<Page<Role>> search(@QuerydslPredicate(root = Role.class) Predicate predicate, final Pageable pageable) {
-        if (predicate == null)
-            predicate = new BooleanBuilder();
-        final Page<Role> page = roleService.searchPage(predicate, pageable);
+    public R<Page<Role>> search(RoleQueryDto dto, Sort sort, final Pageable pageable) {
+        final Page<Role> page = roleService.searchPage(Role.getTableName(), roleService.toMap(dto), sort, pageable);
         return R.success(page);
     }
 

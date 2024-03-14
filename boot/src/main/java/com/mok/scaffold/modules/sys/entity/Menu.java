@@ -80,4 +80,8 @@ public class Menu extends BaseEntity {
      * 是否内嵌
      */
     private Boolean isEmbedded;
+
+    public static String getTableName() {
+        return TABLE_NAME;
+    }
 }

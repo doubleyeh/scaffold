@@ -20,7 +20,7 @@ import java.util.Set;
 @Table(name = User.TABLE_NAME)
 public class User extends BaseEntity {
     public static final String CACHE_NAME = "user";
-    public static final String TABLE_NAME = "sys_user";
+    protected static final String TABLE_NAME = "sys_user";
 
     private Long deptId;
 
@@ -57,4 +57,7 @@ public class User extends BaseEntity {
     @Transient
     private Set<Role> roles = new HashSet<>();
 
+    public static String getTableName() {
+        return TABLE_NAME;
+    }
 }

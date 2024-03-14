@@ -38,4 +38,8 @@ public class Role extends BaseEntity {
 
     @Transient
     private List<Menu> authorities;
+
+    public static String getTableName() {
+        return TABLE_NAME;
+    }
 }

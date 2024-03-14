@@ -36,4 +36,8 @@ public class Dept extends BaseEntity {
 
     /** 状态：0 禁用, 1正常 */
     private Boolean state;
+
+    public static String getTableName() {
+        return TABLE_NAME;
+    }
 }

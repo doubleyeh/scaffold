@@ -6,7 +6,6 @@ import com.mok.scaffold.modules.sys.entity.Role;
 import com.mok.scaffold.modules.sys.repository.MenuRepository;
 import com.mok.scaffold.modules.sys.repository.RoleRepository;
 import com.mok.scaffold.modules.sys.vo.RoleMiniVo;
-import lombok.AllArgsConstructor;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
@@ -18,13 +17,18 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @Service
-@AllArgsConstructor
 public class RoleServiceImpl extends CurdServiceImpl<Role, Long, RoleRepository> implements RoleService {
 
     private final JdbcClient jdbcClient;
 
     private final MenuRepository menuRepository;
     private final RoleRepository roleRepository;
+
+    public RoleServiceImpl(JdbcClient jdbcClient, MenuRepository menuRepository, RoleRepository roleRepository) {
+        this.jdbcClient = jdbcClient;
+        this.menuRepository = menuRepository;
+        this.roleRepository = roleRepository;
+    }
 
     @Override
     public List<RoleMiniVo> listRoleOptions() {

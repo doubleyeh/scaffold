@@ -1,35 +1,32 @@
 package com.mok.scaffold.modules.sys.api;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
-
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.querydsl.binding.QuerydslPredicate;
-import org.springframework.util.CollectionUtils;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
-
+import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.dev33.satoken.annotation.SaIgnore;
 import com.mok.scaffold.common.R;
 import com.mok.scaffold.common.constant.Sys;
 import com.mok.scaffold.common.utils.RouterUtil;
 import com.mok.scaffold.modules.sys.cache.MenuCache;
 import com.mok.scaffold.modules.sys.cache.RoleCache;
 import com.mok.scaffold.modules.sys.convert.MenuConvert;
+import com.mok.scaffold.modules.sys.dto.DeptQueryDto;
 import com.mok.scaffold.modules.sys.entity.Menu;
 import com.mok.scaffold.modules.sys.entity.Role;
 import com.mok.scaffold.modules.sys.service.MenuService;
 import com.mok.scaffold.modules.sys.service.UserService;
 import com.mok.scaffold.modules.sys.vo.MenuVo;
 import com.mok.scaffold.modules.sys.vo.Router;
-import com.querydsl.core.BooleanBuilder;
-import com.querydsl.core.types.Predicate;
-
-import cn.dev33.satoken.annotation.SaCheckPermission;
-import cn.dev33.satoken.annotation.SaIgnore;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.util.CollectionUtils;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
 @AllArgsConstructor
 @RestController
@@ -50,10 +47,8 @@ public class MenuApi {
 
     @GetMapping
     @SaCheckPermission(value = "menu:list", orRole = Sys.ADMIN_ROLE_ID)
-    public R<List<MenuVo>> search(@QuerydslPredicate(root = Menu.class) Predicate predicate, final Pageable pageable) {
-        if (predicate == null)
-            predicate = new BooleanBuilder();
-        final Page<Menu> page = menuService.searchPage(predicate, pageable);
+    public R<List<MenuVo>> search(DeptQueryDto dto, Sort sort, final Pageable pageable) {
+        final Page<Menu> page = menuService.searchPage(Menu.getTableName(), menuService.toMap(dto), sort, pageable);
         List<Menu> list = page.getContent();
         List<MenuVo> voList = menuConvert.toVoList(list);
         return R.success(CollectionUtils.isEmpty(voList) ? Collections.emptyList() : RouterUtil.transToTree(voList));

@@ -1,26 +1,25 @@
 package com.mok.scaffold.modules.sys.api;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
-
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.querydsl.binding.QuerydslPredicate;
-import org.springframework.util.CollectionUtils;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
-
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.mok.scaffold.common.R;
 import com.mok.scaffold.common.constant.Sys;
 import com.mok.scaffold.common.utils.DeptUtil;
 import com.mok.scaffold.modules.sys.convert.DeptConvert;
+import com.mok.scaffold.modules.sys.dto.DeptQueryDto;
 import com.mok.scaffold.modules.sys.entity.Dept;
 import com.mok.scaffold.modules.sys.service.DeptService;
 import com.mok.scaffold.modules.sys.vo.DeptVo;
-
-import cn.dev33.satoken.annotation.SaCheckPermission;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.util.CollectionUtils;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
 
 @AllArgsConstructor
 @RestController
@@ -39,10 +38,8 @@ public class DeptApi {
 
     @GetMapping
     @SaCheckPermission(value = "dept:list", orRole = Sys.ADMIN_ROLE_ID)
-    public R<List<DeptVo>> search(@QuerydslPredicate(root = Dept.class) Predicate predicate, final Pageable pageable) {
-        if (predicate == null)
-            predicate = new BooleanBuilder();
-        final Page<Dept> page = deptService.searchPage(predicate, pageable);
+    public R<List<DeptVo>> search(DeptQueryDto dto, Sort sort, final Pageable pageable) {
+        final Page<Dept> page = deptService.searchPage(Dept.getTableName(), deptService.toMap(dto), sort, pageable);
         List<Dept> list = page.getContent();
         List<DeptVo> voList = deptConvert.toVoList(list);
         return R.success(CollectionUtils.isEmpty(voList) ? Collections.emptyList() : DeptUtil.transToTree(voList));
