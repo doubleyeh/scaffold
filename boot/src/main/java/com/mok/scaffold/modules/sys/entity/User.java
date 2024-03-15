@@ -26,7 +26,7 @@ public class User extends BaseEntity {
 
     @Length(max = 50, message = "用户名最长50字符")
     @NotEmpty(message = "用户名不允许为空")
-    private String userName;
+    private String username;
 
     @NotEmpty(message = "密码不允许为空")
     private String password;

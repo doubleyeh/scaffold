@@ -6,22 +6,21 @@ import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.vo.UserVo;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.lang.NonNull;
 
 import java.util.Optional;
 
 public interface UserService extends CurdService<User, Long> {
 
-    Page<UserVo> selectPage(UserQueryDto dto, Sort sort, Pageable pageable);
+    Page<UserVo> selectPage(UserQueryDto dto, Pageable pageable);
 
     /**
      * 根据用户名查找用户信息
      *
-     * @param userName 用户名
+     * @param username 用户名
      * @return 用户
      */
-    Optional<User> findByUserName(@NonNull final String userName);
+    Optional<User> findByUsername(@NonNull final String username);
 
     /**
      * 根据手机号查找用户信息

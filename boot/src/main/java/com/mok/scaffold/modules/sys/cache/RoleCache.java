@@ -1,19 +1,7 @@
 package com.mok.scaffold.modules.sys.cache;
 
-import static cn.dev33.satoken.exception.NotLoginException.TOKEN_TIMEOUT;
-import static cn.dev33.satoken.exception.NotLoginException.TOKEN_TIMEOUT_MESSAGE;
-import static com.mok.scaffold.common.constant.RedisKeys.ALL_ENABLE_ROLE_LIST_KEY;
-import static com.mok.scaffold.common.constant.RedisKeys.LOGIN_USER_ROLES_KEY;
-
-import java.util.*;
-import java.util.concurrent.TimeUnit;
-
 import cn.dev33.satoken.exception.NotLoginException;
-import org.apache.logging.log4j.util.Strings;
-import org.springframework.data.redis.core.Cursor;
-import org.springframework.data.redis.core.ScanOptions;
-import org.springframework.data.redis.core.StringRedisTemplate;
-
+import cn.dev33.satoken.stp.StpUtil;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -23,10 +11,20 @@ import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.service.RoleService;
 import com.mok.scaffold.modules.sys.service.UserService;
 import com.mok.scaffold.modules.sys.vo.RoleMiniVo;
-
-import cn.dev33.satoken.stp.StpUtil;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.logging.log4j.util.Strings;
+import org.springframework.data.redis.core.Cursor;
+import org.springframework.data.redis.core.ScanOptions;
+import org.springframework.data.redis.core.StringRedisTemplate;
+
+import java.util.*;
+import java.util.concurrent.TimeUnit;
+
+import static cn.dev33.satoken.exception.NotLoginException.TOKEN_TIMEOUT;
+import static cn.dev33.satoken.exception.NotLoginException.TOKEN_TIMEOUT_MESSAGE;
+import static com.mok.scaffold.common.constant.RedisKeys.ALL_ENABLE_ROLE_LIST_KEY;
+import static com.mok.scaffold.common.constant.RedisKeys.LOGIN_USER_ROLES_KEY;
 
 @AllArgsConstructor
 @Slf4j
@@ -107,8 +105,8 @@ public class RoleCache {
             }
         }
 
-        Optional<User> user = userService.findByUserName(StpUtil.getLoginId(""));
-        if (!user.isPresent()) {
+        Optional<User> user = userService.findByUsername(StpUtil.getLoginId(""));
+        if (user.isEmpty()) {
             throw new NotLoginException(TOKEN_TIMEOUT_MESSAGE, RoleCache.class.getSimpleName() , TOKEN_TIMEOUT);
         }
         User u = user.get();
@@ -121,7 +119,7 @@ public class RoleCache {
             return;
         }
 
-        String key = String.format(LOGIN_USER_ROLES_KEY, user.getUserName());
+        String key = String.format(LOGIN_USER_ROLES_KEY, user.getUsername());
         try {
             redisTemplate.opsForValue().set(key, objectMapper.writeValueAsString(user.getRoles()), 1, TimeUnit.DAYS);
         } catch (JsonProcessingException e) {

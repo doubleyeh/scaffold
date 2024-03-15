@@ -12,7 +12,6 @@ import com.mok.scaffold.modules.sys.vo.RoleMiniVo;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,8 +35,8 @@ public class RoleApi {
 
     @GetMapping
     @SaCheckPermission(value = "role:list", orRole = Sys.ADMIN_ROLE_ID)
-    public R<Page<Role>> search(RoleQueryDto dto, Sort sort, final Pageable pageable) {
-        final Page<Role> page = roleService.searchPage(Role.getTableName(), roleService.toMap(dto), sort, pageable);
+    public R<Page<Role>> search(RoleQueryDto dto, final Pageable pageable) {
+        final Page<Role> page = roleService.selectPage(Role.getTableName(), Role.class, roleService.toMap(dto), pageable);
         return R.success(page);
     }
 

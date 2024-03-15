@@ -1,22 +1,19 @@
 package com.mok.scaffold.modules.sys.api;
 
-import java.util.Optional;
-
-import com.mok.scaffold.modules.sys.dto.UserQueryDto;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
-
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.mok.scaffold.common.R;
 import com.mok.scaffold.common.constant.Sys;
+import com.mok.scaffold.modules.sys.dto.UserQueryDto;
 import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.service.UserService;
 import com.mok.scaffold.modules.sys.vo.UserVo;
-
-import cn.dev33.satoken.annotation.SaCheckPermission;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Optional;
 
 @AllArgsConstructor
 @RestController
@@ -34,7 +31,7 @@ public class UserApi {
     @GetMapping
     @SaCheckPermission(value = "user:list", orRole = Sys.ADMIN_ROLE_ID)
     public R<Page<UserVo>> search(UserQueryDto queryDto, final Pageable pageable) {
-        final Page<UserVo> page = userService.selectPage(queryDto, Sort.by(Sort.Direction.DESC,"created_at"), pageable);
+        final Page<UserVo> page = userService.selectPage(queryDto, pageable);
         return R.success(page);
     }
 

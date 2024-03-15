@@ -44,16 +44,7 @@ spring:
       idle-timeout: 500000
       max-lifetime: 540000
       connection-test-query: SELECT 1
-#  jpa:
-#    database: postgresql
-#    database-platform: org.hibernate.dialect.PostgreSQLDialect
-#    show-sql: true
-#    hibernate:
-#      ddl-auto: update
-#    open-in-view: true
-#    properties:
-#      hibernate:
-#        enable_lazy_load_no_trans: true
+
 # 雪花算法配置
 snowflake:
   # 数据中心ID
@@ -74,3 +65,11 @@ sa-token:
   token-style: uuid
   # 是否输出操作日志
   is-log: false
+logging:
+  level:
+    org:
+      springframework:
+        jdbc:
+          core:
+            StatementCreatorUtils: TRACE
+            JdbcTemplate: DEBUG

@@ -13,7 +13,7 @@ public class UserQueryDto implements Serializable {
 
     private Long deptId;
 
-    private String userName;
+    private String username;
 
     private String nickName;
 

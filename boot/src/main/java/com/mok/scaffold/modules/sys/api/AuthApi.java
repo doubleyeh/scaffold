@@ -1,30 +1,28 @@
 package com.mok.scaffold.modules.sys.api;
 
-import java.time.LocalDateTime;
-import java.util.Objects;
-import java.util.Optional;
-
+import cn.dev33.satoken.annotation.SaCheckLogin;
+import cn.dev33.satoken.annotation.SaIgnore;
 import cn.dev33.satoken.exception.NotLoginException;
-import com.mok.scaffold.modules.sys.dto.EditPwdDto;
-import org.springframework.http.HttpStatus;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
-
+import cn.dev33.satoken.secure.BCrypt;
+import cn.dev33.satoken.stp.SaTokenInfo;
+import cn.dev33.satoken.stp.StpUtil;
 import com.mok.scaffold.common.R;
 import com.mok.scaffold.modules.sys.cache.RoleCache;
 import com.mok.scaffold.modules.sys.convert.UserConvert;
+import com.mok.scaffold.modules.sys.dto.EditPwdDto;
 import com.mok.scaffold.modules.sys.dto.LoginUserDto;
 import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.service.UserService;
 import com.mok.scaffold.modules.sys.vo.UserInfoVo;
-
-import cn.dev33.satoken.annotation.SaCheckLogin;
-import cn.dev33.satoken.annotation.SaIgnore;
-import cn.dev33.satoken.secure.BCrypt;
-import cn.dev33.satoken.stp.SaTokenInfo;
-import cn.dev33.satoken.stp.StpUtil;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
+import java.util.Objects;
+import java.util.Optional;
 
 import static cn.dev33.satoken.exception.NotLoginException.TOKEN_TIMEOUT;
 import static cn.dev33.satoken.exception.NotLoginException.TOKEN_TIMEOUT_MESSAGE;
@@ -44,10 +42,10 @@ public class AuthApi {
     @ResponseBody
     @SaIgnore
     public Object doLogin(@RequestBody LoginUserDto userDto) {
-        final Optional<User> user = userService.findByUserName(userDto.getUsername());
+        final Optional<User> user = userService.findByUsername(userDto.getUsername());
 
         final String msg = "用户名不存在或密码错误";
-        if (!user.isPresent()) {
+        if (user.isEmpty()) {
             return R.error(msg);
         }
 
@@ -68,7 +66,7 @@ public class AuthApi {
     @SaCheckLogin
     public R<UserInfoVo> userinfo() {
         final String userName = StpUtil.getLoginIdAsString();
-        final Optional<User> user = userService.findByUserName(userName);
+        final Optional<User> user = userService.findByUsername(userName);
         if(user.isPresent()){
             UserInfoVo userInfoVo = userConvert.toInfoVo(user.get());
             userInfoVo.setLoginTime(LocalDateTime.now());
@@ -80,8 +78,8 @@ public class AuthApi {
     @PostMapping("/update-pwd")
     @SaCheckLogin
     public R<Boolean> updatePwd(@Validated @RequestBody EditPwdDto dto) {
-        final Optional<User> user = userService.findByUserName(StpUtil.getLoginIdAsString());
-        if(!user.isPresent()){
+        final Optional<User> user = userService.findByUsername(StpUtil.getLoginIdAsString());
+        if(user.isEmpty()){
             throw new NotLoginException(TOKEN_TIMEOUT_MESSAGE, this.getClass().getSimpleName(), TOKEN_TIMEOUT);
         }
 

@@ -3,7 +3,6 @@ package com.mok.scaffold.common.service;
 import com.mok.scaffold.common.entity.BaseEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 
 import java.util.List;
 import java.util.Map;
@@ -103,11 +102,11 @@ public interface CurdService<T extends BaseEntity, ID> {
      */
     List<T> queryAll();
 
-    Page<T> searchPage(String tableName, Map<String, Object> conditions, Sort sort, Pageable pageable);
-
     Map<String,Object> toMap(Object object);
 
-    //Page<T> selectPage(String tableName, Map<String, Object> conditions, Sort sort, Pageable pageable);
-    //
-    //Page<T> selectPage(String sql, String countSql, MapSqlParameterSource parameters, Pageable pageable);
+    List<T> findAllById(List<ID> ids);
+
+    Page<T> selectPage(String tableName, Class<T> clazz, Map<String, Object> conditions, Pageable pageable);
+
+    Page<T> selectPage(String sql, String countSql, Class<T> clazz, Map<String, Object> parameters, Pageable pageable);
 }

@@ -12,13 +12,11 @@ import com.mok.scaffold.modules.sys.dto.DeptQueryDto;
 import com.mok.scaffold.modules.sys.entity.Menu;
 import com.mok.scaffold.modules.sys.entity.Role;
 import com.mok.scaffold.modules.sys.service.MenuService;
-import com.mok.scaffold.modules.sys.service.UserService;
 import com.mok.scaffold.modules.sys.vo.MenuVo;
 import com.mok.scaffold.modules.sys.vo.Router;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -35,8 +33,6 @@ public class MenuApi {
 
     private final MenuService menuService;
 
-    private final UserService userService;
-
     private final MenuConvert menuConvert;
 
     @PostMapping
@@ -47,8 +43,8 @@ public class MenuApi {
 
     @GetMapping
     @SaCheckPermission(value = "menu:list", orRole = Sys.ADMIN_ROLE_ID)
-    public R<List<MenuVo>> search(DeptQueryDto dto, Sort sort, final Pageable pageable) {
-        final Page<Menu> page = menuService.searchPage(Menu.getTableName(), menuService.toMap(dto), sort, pageable);
+    public R<List<MenuVo>> search(DeptQueryDto dto, final Pageable pageable) {
+        final Page<Menu> page = menuService.selectPage(Menu.getTableName(), Menu.class, menuService.toMap(dto),pageable);
         List<Menu> list = page.getContent();
         List<MenuVo> voList = menuConvert.toVoList(list);
         return R.success(CollectionUtils.isEmpty(voList) ? Collections.emptyList() : RouterUtil.transToTree(voList));

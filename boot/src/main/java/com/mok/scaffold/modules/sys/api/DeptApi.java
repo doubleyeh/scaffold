@@ -12,7 +12,6 @@ import com.mok.scaffold.modules.sys.vo.DeptVo;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.util.CollectionUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -38,8 +37,8 @@ public class DeptApi {
 
     @GetMapping
     @SaCheckPermission(value = "dept:list", orRole = Sys.ADMIN_ROLE_ID)
-    public R<List<DeptVo>> search(DeptQueryDto dto, Sort sort, final Pageable pageable) {
-        final Page<Dept> page = deptService.searchPage(Dept.getTableName(), deptService.toMap(dto), sort, pageable);
+    public R<List<DeptVo>> search(DeptQueryDto dto,  final Pageable pageable) {
+        final Page<Dept> page = deptService.selectPage(Dept.getTableName(), Dept.class, deptService.toMap(dto), pageable);
         List<Dept> list = page.getContent();
         List<DeptVo> voList = deptConvert.toVoList(list);
         return R.success(CollectionUtils.isEmpty(voList) ? Collections.emptyList() : DeptUtil.transToTree(voList));
