@@ -10,6 +10,8 @@ import com.mok.scaffold.modules.sys.repository.UserRepository;
 import com.mok.scaffold.modules.sys.vo.UserVo;
 import lombok.AllArgsConstructor;
 import org.apache.logging.log4j.util.Strings;
+import org.springframework.cache.annotation.CacheConfig;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -26,6 +28,7 @@ import java.util.stream.StreamSupport;
 
 @Service
 @AllArgsConstructor
+@CacheConfig(cacheNames = {"users"})
 public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository> implements UserService {
 
     private final UserRepository userRepository;
@@ -35,6 +38,7 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
     private final UserConvert userConvert;
 
     @Override
+    @Cacheable(key = "#dto")
     public Page<UserVo> selectPage(UserQueryDto dto, Pageable pageable) {
 
         Page<User> page = selectPage(User.getTableName(), User.class, this.toMap(dto), pageable);

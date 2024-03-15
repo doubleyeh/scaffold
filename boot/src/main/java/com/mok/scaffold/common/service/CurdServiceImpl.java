@@ -8,6 +8,10 @@ import com.mok.scaffold.common.repository.BaseRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheConfig;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -22,6 +26,7 @@ import java.util.stream.StreamSupport;
 
 
 @Slf4j
+@CacheConfig(cacheNames = {"curdService"})
 public abstract class CurdServiceImpl<T extends BaseEntity, ID extends Serializable, R extends BaseRepository<T, ID>>
     implements CurdService<T, ID> {
 
@@ -53,6 +58,7 @@ public abstract class CurdServiceImpl<T extends BaseEntity, ID extends Serializa
      * @param entity 记录
      */
     @Override
+    @CacheEvict(key = "#entity.id")
     public boolean delete(T entity) {
         entity.setDeleted(1);
         entity.setUpdatedTime(LocalDateTime.now());
@@ -60,6 +66,7 @@ public abstract class CurdServiceImpl<T extends BaseEntity, ID extends Serializa
     }
 
     @Override
+    @CacheEvict(key = "#id")
     public boolean deleteById(ID id) {
         Optional<T> entity = repository.findById(id);
         return entity.filter(this::delete).isPresent();
@@ -71,6 +78,7 @@ public abstract class CurdServiceImpl<T extends BaseEntity, ID extends Serializa
      * @param ids ID集合
      */
     @Override
+    @CacheEvict(allEntries = true)
     public boolean deleteByIds(Iterable<ID> ids) {
         List<T> list = (List<T>) repository.findAllById(ids);
         if(!list.isEmpty()){
@@ -91,6 +99,7 @@ public abstract class CurdServiceImpl<T extends BaseEntity, ID extends Serializa
      * @return 删除数
      */
     @Override
+    @CacheEvict(key = "#entity.id")
     public boolean realDelete(T entity) {
         repository.delete(entity);
         return true;
@@ -103,6 +112,7 @@ public abstract class CurdServiceImpl<T extends BaseEntity, ID extends Serializa
      * @return 删除数
      */
     @Override
+    @CacheEvict(allEntries = true)
     public boolean realDelete(Iterable<ID> ids) {
         repository.deleteAllById(ids);
         return true;
@@ -114,6 +124,7 @@ public abstract class CurdServiceImpl<T extends BaseEntity, ID extends Serializa
      * @return 删除数
      */
     @Override
+    @CacheEvict(allEntries = true)
     public boolean realDeleteAll() {
         repository.deleteAll();
         return true;
@@ -126,6 +137,7 @@ public abstract class CurdServiceImpl<T extends BaseEntity, ID extends Serializa
      * @return 返回修改的记录
      */
     @Override
+    @CachePut(key = "#record.id")
     public T update(T record) {
         return repository.save(record);
     }
@@ -137,6 +149,7 @@ public abstract class CurdServiceImpl<T extends BaseEntity, ID extends Serializa
      * @return 返回添加或修改的记录
      */
     @Override
+    @CachePut(key = "#record.id")
     public T saveOrUpdate(T record) {
         return repository.save(record);
     }
@@ -148,6 +161,7 @@ public abstract class CurdServiceImpl<T extends BaseEntity, ID extends Serializa
      * @return 查询结果
      */
     @Override
+    @Cacheable(key = "#id")
     public Optional<T> get(ID id) {
         return repository.findById(id);
     }
@@ -159,6 +173,7 @@ public abstract class CurdServiceImpl<T extends BaseEntity, ID extends Serializa
      * @return 查询结果, 如果无结果返回空集合
      */
     @Override
+    @Cacheable(key = "#ids")
     public List<T> query(Iterable<ID> ids) {
         Iterable<T> iterable = repository.findAllById(ids);
         return StreamSupport.stream(iterable.spliterator(), false).collect(Collectors.toList());
@@ -195,6 +210,7 @@ public abstract class CurdServiceImpl<T extends BaseEntity, ID extends Serializa
     }
 
     @Override
+    @Cacheable(key = "#ids")
     public List<T> findAllById(List<ID> ids){
         return (List<T>) repository.findAllById(ids);
     }
@@ -239,7 +255,7 @@ public abstract class CurdServiceImpl<T extends BaseEntity, ID extends Serializa
         }
 
         parameters.put("limit", pageable.getPageSize());
-        parameters.put("offset", pageable.getPageNumber() * pageable.getPageSize());
+        parameters.put("offset", (pageable.getPageNumber()-1) * pageable.getPageSize());
 
         String _sql = sql + " LIMIT :limit OFFSET :offset";
         List<T> entities = jdbcClient.sql(_sql)
