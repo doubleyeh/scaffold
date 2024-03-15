@@ -73,3 +73,6 @@ logging:
           core:
             StatementCreatorUtils: TRACE
             JdbcTemplate: DEBUG
+scaffold:
+  # guava RateLimiter 速度每秒
+  rate-num: 100
