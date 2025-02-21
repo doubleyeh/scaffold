@@ -201,7 +201,7 @@ public abstract class CurdServiceImpl<T extends BaseEntity, ID extends Serializa
 
         Map<String,Object> res = new TreeMap<>();
         for(Map.Entry<String,Object> entry : map.sequencedEntrySet()){
-            if(Objects.nonNull(entry.getValue())){
+            if(Objects.nonNull(entry.getValue()) && StringUtils.isNotBlank(entry.getValue().toString())){
                 res.put(CaseFormat.LOWER_CAMEL.to(CaseFormat.LOWER_UNDERSCORE, entry.getKey()), entry.getValue());
             }
         }
@@ -254,10 +254,15 @@ public abstract class CurdServiceImpl<T extends BaseEntity, ID extends Serializa
             return new PageImpl<>(Collections.emptyList(), pageable, total);
         }
 
-        parameters.put("limit", pageable.getPageSize());
-        parameters.put("offset", (pageable.getPageNumber()-1) * pageable.getPageSize());
+        // postgresql
+        //parameters.put("limit", pageable.getPageSize());
+        //parameters.put("offset", (pageable.getPageNumber()-1) * pageable.getPageSize());
+        //String _sql = sql + " LIMIT :limit OFFSET :offset";
 
-        String _sql = sql + " LIMIT :limit OFFSET :offset";
+        // mysql
+        parameters.put("offset", (pageable.getPageNumber() > 0 ? pageable.getPageNumber()-1 : pageable.getPageNumber()) * pageable.getPageSize());
+        parameters.put("limit", pageable.getPageSize());
+        String _sql = sql + " LIMIT :offset,:limit";
         List<T> entities = jdbcClient.sql(_sql)
                 .params(parameters)
                 .query(clazz).list();

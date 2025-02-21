@@ -1,6 +1,7 @@
 package com.mok.scaffold.config;
 
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
@@ -13,6 +14,11 @@ public class SaTokenConfigure implements WebMvcConfigurer {
 
     @Resource
     private CorsInterceptor corsInterceptor;
+
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/**");
+    }
 
     // 注册拦截器
     @Override
