@@ -18,7 +18,7 @@ public interface UserRepository extends BaseRepository<User, Long>, QuerydslBind
     default void customize(QuerydslBindings bindings, QUser user) {
         bindings.bind(user.userType).first((((path, value) -> user.userType.eq(value))));
         bindings.bind(user.state).first((((path, value) -> user.state.eq(value))));
-        bindings.bind(user.referrerId).first((((path, value) -> user.referrerId.eq(value))));
+
         bindings.bind(user.gender).first((((path, value) -> user.gender.eq(value))));
         bindings.bind(user.userName)
             .first(((path, value) -> user.userName.likeIgnoreCase(JpaDslUtil.addLikePercent(value))));

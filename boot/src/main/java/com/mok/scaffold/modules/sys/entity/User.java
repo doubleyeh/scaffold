@@ -82,12 +82,6 @@ public class User extends BaseEntity {
     private Set<Role> roles = new HashSet<>();
 
     /**
-     * 推荐人ID
-     */
-    @Column()
-    private Long referrerId;
-
-    /**
      * 用户类型 0员工用户，1客户用户
      */
     @Column
