@@ -2,6 +2,7 @@ package com.mok.scaffold.common.entity;
 
 import java.io.Serializable;
 
+import com.mok.scaffold.common.annotation.SnowFlakeId;
 import com.mok.scaffold.config.SnowFlake;
 import lombok.Getter;
 import lombok.Setter;
@@ -23,8 +24,9 @@ import lombok.ToString;
 public class AbstractBaseEntity implements Serializable {
 
     @Id
-    @GenericGenerator(name = "snowFlakeIdGenerator", type = SnowFlake.class)
-    @GeneratedValue(generator = "snowFlakeIdGenerator")
+    @SnowFlakeId
+    //@GenericGenerator(name = "snowFlakeIdGenerator", type = SnowFlake.class)
+    //@GeneratedValue(generator = "snowFlakeIdGenerator")
     @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long id;
 
